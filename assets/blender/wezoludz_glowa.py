@@ -320,7 +320,7 @@ def _mouth(M):
         M.tube(fork, [0.018, 0.013, 0.008, 0.002], 4, w, 1, 3, vv=0.6)
 
 
-def _fit_hood(M, first, hood, margin):
+def _fit_hood(M, first, hood, margin, join=False):
     """Chowa wierzchołki od `first` pod kaptur użytkownika (kaptur się nie zmienia): od dołu pod jego dach,
     z tyłu do wnętrza jego ścianki."""
     for i in range(first, len(M.v)):
@@ -329,6 +329,8 @@ def _fit_hood(M, first, hood, margin):
             hit = hood.ray_cast(Vector((p.x, p.y, 1.75)), Vector((0, 0, 1)))[0]
             if hit is not None and p.z > hit.z - margin:
                 p.z = hit.z - margin
+            elif hit is not None and join and p.x < 0.25 and p.z > 2.0 and hit.z - p.z < 0.16:
+                p.z = hit.z - margin  # czubek czaszki dochodzi do dachu kaptura, bez prześwitu z boku
         if p.x < -0.10:
             o = Vector((0, FY, p.z))
             d = Vector((p.x, p.y - FY, 0))
@@ -348,7 +350,8 @@ def _fit_hood(M, first, hood, margin):
 
 # kark pod kapturem: (wysokość, x z tyłu, x z przodu, pół szerokości)
 NAPE = [(0.78, -0.36, 0.20, 0.33), (0.95, -0.43, 0.09, 0.40), (1.15, -0.48, 0.08, 0.47), (1.40, -0.51, 0.06, 0.50),
-        (1.62, -0.50, 0.05, 0.47), (1.80, -0.42, 0.00, 0.36)]
+        (1.62, -0.50, 0.05, 0.47), (1.82, -0.47, 0.02, 0.43),
+        (2.00, -0.40, 0.02, 0.36), (2.12, -0.33, 0.00, 0.24)]
 
 
 def _nape(M):
@@ -370,7 +373,7 @@ def build_head(skin_slot_material, mouth_material, hood):
           0.87, 0.95, 1.02, 1.07, 1.11, 1.14]
     _loft(head, SKULL, SKULL_RING, xs, lambda x: {"Head": 1.0}, False)
     _sculpt_skull(head, len(head.v))
-    _fit_hood(head, 0, hood, 0.045)
+    _fit_hood(head, 0, hood, 0.012, True)
     skull_tree = head.tree()
 
     def jaw_w(x):
@@ -398,6 +401,6 @@ def build_head(skin_slot_material, mouth_material, hood):
     _mouth(head)
     plates = Mesh()
     _plates(plates, skull_tree)
-    _fit_hood(plates, 0, hood, 0.012)
+    _fit_hood(plates, 0, hood, 0.008)
     mats = [skin_slot_material, mouth_material]
     return head.object("cz_glowa", mats), plates.object("cz_tarcze", [skin_slot_material]), eyes
