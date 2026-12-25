@@ -1,0 +1,436 @@
+{
+  "note": "Eksport węzła Wrogowie z scenes/world/world_map.tscn — nie edytować ręcznie.",
+  "groups": [
+    {
+      "name": "ZAMEK_Dziedziniec",
+      "template": "Patrol",
+      "level": 9,
+      "band": [
+        8,
+        10
+      ],
+      "patrol": [
+        [
+          12.0,
+          0.0,
+          8.0
+        ],
+        [
+          16.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          -6.0
+        ],
+        [
+          -12.0,
+          0.0,
+          -4.0
+        ],
+        [
+          2.0,
+          0.0,
+          -6.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_Z01",
+          "class": "Zbir",
+          "level": 10,
+          "weapon": "axe",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 1.571
+        },
+        {
+          "name": "ENEMY_Bandyta_Z01",
+          "class": "Bandyta",
+          "level": 9,
+          "weapon": "sword_1h",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            12.8,
+            0.0,
+            -1.0
+          ],
+          "yaw": 1.571
+        },
+        {
+          "name": "ENEMY_Bandyta_Z02",
+          "class": "Bandyta",
+          "level": 9,
+          "weapon": "crossbow",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            12.8,
+            0.0,
+            1.0
+          ],
+          "yaw": 1.571
+        }
+      ]
+    },
+    {
+      "name": "ZAMEK_Mury",
+      "template": "Patrol",
+      "level": 8,
+      "band": [
+        8,
+        9
+      ],
+      "patrol": [
+        [
+          -4.8,
+          8.0,
+          24.3
+        ],
+        [
+          -16.0,
+          8.0,
+          22.0
+        ],
+        [
+          -26.9,
+          8.0,
+          17.2
+        ],
+        [
+          -16.0,
+          8.0,
+          22.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Bandyta_Z03",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -4.8,
+            8.0,
+            24.3
+          ],
+          "yaw": 1.571
+        },
+        {
+          "name": "ENEMY_Bandyta_Z04",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "sword_1h",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -3.4,
+            8.0,
+            24.4
+          ],
+          "yaw": 1.571
+        }
+      ]
+    },
+    {
+      "name": "ZAMEK_Sala",
+      "template": "Straz",
+      "level": 10,
+      "band": [
+        9,
+        10
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_Z02",
+          "class": "Zbir",
+          "level": 10,
+          "weapon": "sword_2h",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -6.4,
+            0.4,
+            12.5
+          ],
+          "yaw": -1.571
+        },
+        {
+          "name": "ENEMY_Bandyta_Z05",
+          "class": "Bandyta",
+          "level": 10,
+          "weapon": "sword_1h",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -1.0,
+            0.0,
+            9.2
+          ],
+          "yaw": -1.571
+        },
+        {
+          "name": "ENEMY_Lotr_Z01",
+          "class": "Lotr",
+          "level": 10,
+          "weapon": "dagger",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -1.0,
+            0.0,
+            16.6
+          ],
+          "yaw": -1.571
+        }
+      ]
+    },
+    {
+      "name": "ZAMEK_Koszary",
+      "template": "Oboz",
+      "level": 8,
+      "band": [
+        8,
+        9
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Bandyta_Z06",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "sword_1h",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -9.2,
+            0.0,
+            -12.4
+          ],
+          "yaw": -1.571
+        },
+        {
+          "name": "ENEMY_Lotr_Z02",
+          "class": "Lotr",
+          "level": 8,
+          "weapon": "dagger",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -6.0,
+            0.0,
+            -12.4
+          ],
+          "yaw": 1.571
+        },
+        {
+          "name": "ENEMY_Bandyta_Z07",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -11.6,
+            0.0,
+            -13.2
+          ],
+          "yaw": -1.571
+        }
+      ],
+      "trigger": {
+        "pos": [
+          -8.0,
+          0.0,
+          -11.0
+        ],
+        "radius": 16.0
+      }
+    },
+    {
+      "name": "ZAMEK_Donzon",
+      "template": "Straz",
+      "level": 9,
+      "band": [
+        9,
+        10
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Bandyta_Z08",
+          "class": "Bandyta",
+          "level": 9,
+          "weapon": "sword_1h",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -20.0,
+            4.0,
+            4.7
+          ],
+          "yaw": -3.142
+        },
+        {
+          "name": "ENEMY_Zbir_Z03",
+          "class": "Zbir",
+          "level": 10,
+          "weapon": "axe",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -20.8,
+            20.0,
+            4.7
+          ],
+          "yaw": 0.0
+        }
+      ]
+    },
+    {
+      "name": "ZAMEK_Loch",
+      "template": "Straz",
+      "level": 9,
+      "band": [
+        9,
+        10
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Wezoludz_Z01",
+          "class": "Wezoludz",
+          "level": 9,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            0.6,
+            -4.0,
+            12.5
+          ],
+          "yaw": 1.571
+        },
+        {
+          "name": "ENEMY_Wezoludz_Z02",
+          "class": "Wezoludz",
+          "level": 9,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -12.3,
+            -4.0,
+            15.6
+          ],
+          "yaw": -1.571
+        }
+      ]
+    },
+    {
+      "name": "ZAMEK_Cysterna",
+      "template": "Straz",
+      "level": 9,
+      "band": [
+        9,
+        10
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Wezoludz_Z03",
+          "class": "Wezoludz",
+          "level": 9,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            6.2,
+            -4.0,
+            -0.7
+          ],
+          "yaw": -3.142
+        },
+        {
+          "name": "ENEMY_Wezoludz_Z04",
+          "class": "Wezoludz",
+          "level": 9,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            12.6,
+            -4.0,
+            -0.7
+          ],
+          "yaw": -3.142
+        }
+      ]
+    },
+    {
+      "name": "ZAMEK_Skarbiec",
+      "template": "Straz",
+      "level": 10,
+      "band": [
+        10,
+        10
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Wezoludz_Z05",
+          "class": "Wezoludz",
+          "level": 10,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -18.2,
+            -4.0,
+            13.9
+          ],
+          "yaw": -1.571
+        },
+        {
+          "name": "ENEMY_Wezoludz_Z06",
+          "class": "Wezoludz",
+          "level": 10,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -20.6,
+            -4.0,
+            11.5
+          ],
+          "yaw": -0.785
+        },
+        {
+          "name": "ENEMY_Wezoludz_Z07",
+          "class": "Wezoludz",
+          "level": 10,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -20.6,
+            -4.0,
+            14.7
+          ],
+          "yaw": -2.356
+        }
+      ]
+    }
+  ]
+}

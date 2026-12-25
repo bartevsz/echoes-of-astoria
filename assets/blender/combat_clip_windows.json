@@ -1,0 +1,313 @@
+{
+ "heavy_variants": {
+  "Axe_Heavy_Overhead": [
+   "Axe_Heavy_Overhead",
+   "Axe_Heavy_Overhead_02",
+   "Axe_Heavy_Overhead_03",
+   "Axe_Heavy_Overhead_04"
+  ],
+  "Dagger_Heavy_Flurry4": [
+   "Dagger_Heavy_Flurry4",
+   "Dagger_Heavy_Flurry4_02",
+   "Dagger_Heavy_Flurry4_03"
+  ],
+  "Sword_Heavy_Thrust": [
+   "Sword_Heavy_Thrust",
+   "Sword_Heavy_Thrust_02",
+   "Sword_Heavy_Thrust_03",
+   "Sword_Heavy_Thrust_04"
+  ],
+  "TwoHand_Heavy_Thrust": [
+   "TwoHand_Heavy_Thrust",
+   "TwoHand_Heavy_Thrust_02",
+   "TwoHand_Heavy_Thrust_03",
+   "TwoHand_Heavy_Thrust_04"
+  ]
+ },
+ "hit_windows": {
+  "Axe_Light_01": [
+   [
+    0.477,
+    0.614
+   ]
+  ],
+  "Axe_Light_02": [
+   [
+    0.477,
+    0.614
+   ]
+  ],
+  "Axe_Light_03": [
+   [
+    0.477,
+    0.614
+   ]
+  ],
+  "Axe_Light_04": [
+   [
+    0.477,
+    0.614
+   ]
+  ],
+  "Axe_Light_05": [
+   [
+    0.477,
+    0.614
+   ]
+  ],
+  "Dagger_Heavy_Flurry4": [
+   [
+    0.096,
+    0.19
+   ],
+   [
+    0.31,
+    0.42
+   ],
+   [
+    0.54,
+    0.65
+   ],
+   [
+    0.77,
+    0.87
+   ]
+  ],
+  "Dagger_Heavy_Flurry4_02": [
+   [
+    0.096,
+    0.19
+   ],
+   [
+    0.31,
+    0.42
+   ],
+   [
+    0.54,
+    0.65
+   ],
+   [
+    0.77,
+    0.87
+   ]
+  ],
+  "Dagger_Heavy_Flurry4_03": [
+   [
+    0.096,
+    0.19
+   ],
+   [
+    0.31,
+    0.42
+   ],
+   [
+    0.54,
+    0.65
+   ],
+   [
+    0.77,
+    0.87
+   ]
+  ],
+  "Dagger_Light_01": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "Dagger_Light_02": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "Dagger_Light_03": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "Dagger_Light_04": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "Dagger_Light_05": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "Dagger_Light_R": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "Sword1H_Light_01": [
+   [
+    0.361,
+    0.528
+   ]
+  ],
+  "Sword1H_Light_02": [
+   [
+    0.361,
+    0.528
+   ]
+  ],
+  "Sword1H_Light_03": [
+   [
+    0.361,
+    0.528
+   ]
+  ],
+  "Sword1H_Light_04": [
+   [
+    0.361,
+    0.528
+   ]
+  ],
+  "Sword1H_Light_05": [
+   [
+    0.361,
+    0.528
+   ]
+  ],
+  "TwoHand_Light_01": [
+   [
+    0.393,
+    0.571
+   ]
+  ],
+  "TwoHand_Light_02": [
+   [
+    0.393,
+    0.571
+   ]
+  ],
+  "TwoHand_Light_03": [
+   [
+    0.393,
+    0.571
+   ]
+  ],
+  "TwoHand_Light_04": [
+   [
+    0.393,
+    0.571
+   ]
+  ],
+  "TwoHand_Light_05": [
+   [
+    0.393,
+    0.571
+   ]
+  ],
+  "TwoHand_Light_Slash": [
+   [
+    0.393,
+    0.571
+   ]
+  ]
+ },
+ "tpp": {
+  "crossbow": {
+   "fpp": {
+    "aim_clip": "Crossbow_Aim",
+    "fire_clip": "Crossbow_Fire",
+    "idle_clip": "Crossbow_Idle",
+    "reload_clip": "Crossbow_Reload"
+   },
+   "reload_events": {
+    "bolt_in_hand": [
+     0.698,
+     0.849
+    ],
+    "bolt_loaded": 0.849,
+    "string_drawn": 0.594
+   },
+   "tpp_aim_clip": "Crossbow_Aim_TPP",
+   "tpp_fire_clip": "Crossbow_Fire_TPP",
+   "tpp_reload_clip": "Crossbow_Reload_TPP"
+  },
+  "death": [
+   "Death_Back",
+   "Death_Forward",
+   "Death_Side"
+  ],
+  "hit_heavy": [
+   "Sword1H_Hit_Heavy_01",
+   "Sword1H_Hit_Heavy_02"
+  ],
+  "hit_light": [
+   "Sword1H_Hit_Light_01",
+   "Sword1H_Hit_Light_02"
+  ],
+  "reactions_by_weapon": {
+   "axe": {
+    "hit_heavy": [
+     "Axe_Hit_Heavy_01",
+     "Axe_Hit_Heavy_02"
+    ],
+    "hit_light": [
+     "Axe_Hit_Light_01",
+     "Axe_Hit_Light_02"
+    ]
+   },
+   "crossbow": {
+    "death": [
+     "Crossbow_Death_Back",
+     "Crossbow_Death_Forward",
+     "Crossbow_Death_Side"
+    ],
+    "hit_heavy": [
+     "Crossbow_Hit_Heavy_01",
+     "Crossbow_Hit_Heavy_02"
+    ],
+    "hit_light": [
+     "Crossbow_Hit_Light_01",
+     "Crossbow_Hit_Light_02"
+    ]
+   },
+   "dagger": {
+    "hit_heavy": [
+     "Dagger_Hit_Heavy_01",
+     "Dagger_Hit_Heavy_02"
+    ],
+    "hit_light": [
+     "Dagger_Hit_Light_01",
+     "Dagger_Hit_Light_02"
+    ]
+   },
+   "sword_1h": {
+    "hit_heavy": [
+     "Sword1H_Hit_Heavy_01",
+     "Sword1H_Hit_Heavy_02"
+    ],
+    "hit_light": [
+     "Sword1H_Hit_Light_01",
+     "Sword1H_Hit_Light_02"
+    ]
+   },
+   "sword_2h": {
+    "hit_heavy": [
+     "TwoHand_Hit_Heavy_01",
+     "TwoHand_Hit_Heavy_02"
+    ],
+    "hit_light": [
+     "TwoHand_Hit_Light_01",
+     "TwoHand_Hit_Light_02"
+    ]
+   }
+  },
+  "tpp_idle_clip": {
+   "axe": "Axe_Idle_TPP",
+   "crossbow": "Crossbow_Idle_TPP",
+   "dagger": "Dagger_Idle_TPP",
+   "sword_1h": "Sword1H_Idle_TPP",
+   "sword_2h": "TwoHand_Idle_TPP"
+  }
+ }
+}

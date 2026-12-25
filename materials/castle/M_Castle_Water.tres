@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgb4gueltnel3"]
+
+[ext_resource type="Texture2D" uid="uid://bpgkfq34ovowv" path="res://assets/textures/castle/water_albedo.png" id="a"]
+[ext_resource type="Texture2D" uid="uid://cradgii57p2c0" path="res://assets/textures/castle/water_normal.png" id="n"]
+[ext_resource type="Texture2D" uid="uid://cmh7ci8v48y1g" path="res://assets/textures/castle/water_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Castle_Water"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+normal_enabled = true
+normal_texture = ExtResource("n")
+uv1_scale = Vector3(0.6667, 0.6667, 1)
+texture_filter = 5

@@ -1,0 +1,85 @@
+{
+ "note": "Niewidoczne rampy przy progach (scripts/world/step_ramps.gd). edge: środek górnej krawędzi progu, up: kierunek wchodzenia (x, z), run: długość pochylni; metry, układ węzła bez jego skali.",
+ "rampy": [
+  {
+   "edge": [
+    -13.908,
+    0.016,
+    0.83
+   ],
+   "height": 0.36,
+   "nazwa": "klasztor_3",
+   "run": 0.9,
+   "up": [
+    1.0,
+    -0.002
+   ],
+   "wezel": "KlasztorAlaSol/Monastery",
+   "width": 4.7
+  },
+  {
+   "edge": [
+    -4.18,
+    0.026,
+    9.722
+   ],
+   "height": 0.2,
+   "nazwa": "klasztor_4",
+   "run": 0.48,
+   "up": [
+    -0.022,
+    -1.0
+   ],
+   "wezel": "KlasztorAlaSol/Monastery",
+   "width": 3.48
+  },
+  {
+   "edge": [
+    -9.324,
+    0.016,
+    8.323
+   ],
+   "height": 0.3,
+   "nazwa": "klasztor_5",
+   "run": 0.72,
+   "up": [
+    1.0,
+    0.001
+   ],
+   "wezel": "KlasztorAlaSol/Monastery",
+   "width": 2.04
+  },
+  {
+   "edge": [
+    -7.623,
+    0.026,
+    9.801
+   ],
+   "height": 0.21,
+   "nazwa": "klasztor_6",
+   "run": 0.5,
+   "up": [
+    0.032,
+    -0.999
+   ],
+   "wezel": "KlasztorAlaSol/Monastery",
+   "width": 2.73
+  },
+  {
+   "edge": [
+    0.0,
+    0.765,
+    4.05
+   ],
+   "height": 0.06,
+   "nazwa": "mostek_zachod",
+   "run": 0.75,
+   "up": [
+    0.0,
+    -1.0
+   ],
+   "wezel": "bridge",
+   "width": 2.0
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "note": "Praca calego ciala w atakach (scripts/animation/attack_body_modifier.gd). Katy w stopniach przy pelnym zamachu/uderzeniu, odleglosci w metrach. lead_sec: o ile biodra i kregoslup wyprzedzaja klip. TODO(blocker: B46) do strojenia.",
+  "weapons": {
+    "dagger":   {"hips_yaw": 16, "spine_yaw": 8,  "chest_yaw": 7,  "pitch": 8,  "crouch": 0.05, "shift": 0.05},
+    "sword_1h": {"hips_yaw": 18, "spine_yaw": 12, "chest_yaw": 10, "pitch": 13, "crouch": 0.08, "shift": 0.09},
+    "sword_2h": {"hips_yaw": 24, "spine_yaw": 15, "chest_yaw": 12, "pitch": 18, "crouch": 0.11, "shift": 0.12},
+    "axe":      {"hips_yaw": 26, "spine_yaw": 16, "chest_yaw": 13, "pitch": 23, "crouch": 0.13, "shift": 0.14}
+  },
+  "light_mult": 0.85,
+  "heavy_mult": 1.15,
+  "behaviour_mult": 0.5,
+  "behaviour_skip": ["spin", "whiff"],
+  "fpp": {"yaw": 0.6, "pitch": 0.0, "shift": 0.0, "crouch": 0.7},
+  "lead_sec": {"hips": 0.06, "spine": 0.03, "chest": 0.0},
+  "coil_at": 0.6,
+  "drive_at": 0.6,
+  "recover_keep": 0.8,
+  "rate_per_sec": 14.0,
+  "fade_sec": 0.16,
+  "step_lift": 0.08,
+  "foot_drag_max": 0.25,
+  "walk_from": 0.3,
+  "walk_full": 1.2
+}

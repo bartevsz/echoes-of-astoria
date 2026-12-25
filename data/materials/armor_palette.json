@@ -1,0 +1,68 @@
+{
+ "source": "procedural (build_armor_library.py)",
+ "tiles": {
+  "M_Metal_WroughtIron": {
+   "material": "M_Metal_WroughtIron",
+   "title": "Hammered wrought iron",
+   "texture_prefix": "assets/textures/armor/metal_wroughtiron",
+   "metres_per_tile": [
+    0.3,
+    0.3
+   ]
+  },
+  "M_Metal_BlackenedSteel": {
+   "material": "M_Metal_BlackenedSteel",
+   "title": "Blackened steel",
+   "texture_prefix": "assets/textures/armor/metal_blackenedsteel",
+   "metres_per_tile": [
+    0.35,
+    0.35
+   ]
+  },
+  "M_Metal_WornPlate": {
+   "material": "M_Metal_WornPlate",
+   "title": "Worn steel plate, rust in recesses",
+   "texture_prefix": "assets/textures/armor/metal_wornplate",
+   "metres_per_tile": [
+    0.45,
+    0.45
+   ]
+  },
+  "M_Metal_Chainmail": {
+   "material": "M_Metal_Chainmail",
+   "title": "Riveted chainmail 4-in-1",
+   "texture_prefix": "assets/textures/armor/metal_chainmail",
+   "metres_per_tile": [
+    0.16,
+    0.16
+   ]
+  },
+  "M_Metal_TarnishedBronze": {
+   "material": "M_Metal_TarnishedBronze",
+   "title": "Tarnished bronze with verdigris",
+   "texture_prefix": "assets/textures/armor/metal_tarnishedbronze",
+   "metres_per_tile": [
+    0.3,
+    0.3
+   ]
+  },
+  "M_Metal_Brass": {
+   "material": "M_Metal_Brass",
+   "title": "Dull old brass",
+   "texture_prefix": "assets/textures/armor/metal_brass",
+   "metres_per_tile": [
+    0.25,
+    0.25
+   ]
+  },
+  "M_Metal_AgedGold": {
+   "material": "M_Metal_AgedGold",
+   "title": "Matte aged gold trim",
+   "texture_prefix": "assets/textures/armor/metal_agedgold",
+   "metres_per_tile": [
+    0.2,
+    0.2
+   ]
+  }
+ }
+}

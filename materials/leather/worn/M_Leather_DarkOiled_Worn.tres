@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/leather_character.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_darkoiled_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_darkoiled_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_darkoiled_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Leather_DarkOiled"
+shader = ExtResource("s")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/roughness_tex = ExtResource("r")
+shader_parameter/metres_per_tile = Vector2(0.346, 0.394)
+shader_parameter/tex_mean = Vector3(0.0421, 0.0353, 0.0303)
+shader_parameter/grime_amount = 1.00

@@ -1,0 +1,128 @@
+{
+ "note": "Zwierzęta na scenes/world/world_map.tscn (200 x 200 m). Gatunki i AI: data/wildlife.json. Liczebności to propozycje: TODO(blocker: B210).",
+ "director": {
+  "activate_radius": 95.0,
+  "despawn_radius": 125.0,
+  "max_active": 21,
+  "sleep_radius": 60.0,
+  "respawn_sec": 300.0,
+  "respawn_min_distance": 70.0
+ },
+ "village_center": [
+  -36.0,
+  -50.0
+ ],
+ "village_radius": 30.0,
+ "monastery_radius": 30.0,
+ "patrol_every_sec": 45.0,
+ "groups": [
+  {
+   "id": "jelenie_las",
+   "species": "deer",
+   "count": 4,
+   "pos": [
+    -12,
+    90
+   ],
+   "habitat": "polana w lesie"
+  },
+  {
+   "id": "jelenie_wschod",
+   "species": "deer",
+   "count": 4,
+   "pos": [
+    88,
+    8
+   ],
+   "habitat": "skraj lasu na wschodnich stokach"
+  },
+  {
+   "id": "jelenie_zachod",
+   "species": "deer",
+   "count": 3,
+   "pos": [
+    -90,
+    -6
+   ],
+   "habitat": "łąka przy zachodnim zagajniku"
+  },
+  {
+   "id": "wilki_poludnie",
+   "species": "black_wolf",
+   "count": 3,
+   "pos": [
+    76,
+    76
+   ],
+   "habitat": "ostępy na południowym wschodzie",
+   "patrol": [
+    [
+     76,
+     76
+    ],
+    [
+     90,
+     74
+    ],
+    [
+     80,
+     92
+    ]
+   ]
+  },
+  {
+   "id": "wilki_wschod",
+   "species": "black_wolf",
+   "count": 2,
+   "pos": [
+    84,
+    -20
+   ],
+   "habitat": "dzikie stoki na wschodzie",
+   "patrol": [
+    [
+     84,
+     -20
+    ],
+    [
+     88,
+     8
+    ],
+    [
+     82,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "niedzwiedzie",
+   "species": "bear",
+   "count": 2,
+   "pos": [
+    67,
+    75.5
+   ],
+   "habitat": "ruina wieży obok opuszczonego fortu"
+  },
+  {
+   "id": "rys",
+   "species": "lynx",
+   "count": 1,
+   "pos": [
+    92,
+    33
+   ],
+   "habitat": "najdalszy gęsty las"
+  },
+  {
+   "id": "kozy",
+   "species": "goat",
+   "count": 3,
+   "pos": [
+    58,
+    -3
+   ],
+   "habitat": "skały na wschodniej grani"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Environment" load_steps=3 format=3]
+
+[ext_resource type="Sky" path="res://environment/sky_world.tres" id="1_sky"]
+
+[ext_resource type="Texture3D" path="res://data/world/grade_lut.png" id="2_lut"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_sky")
+ambient_light_source = 3
+ambient_light_energy = 1.25
+ambient_light_sky_contribution = 1.0
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.8
+ssao_intensity = 1.5
+ssao_power = 1.4
+ssao_light_affect = 0.12
+ssil_enabled = true
+ssil_radius = 8.0
+ssil_intensity = 0.6
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_energy = 0.6
+sdfgi_cascades = 4
+sdfgi_min_cell_size = 0.4
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.05
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(0.54, 0.60, 0.70, 1)
+fog_light_energy = 0.95
+fog_sun_scatter = 0.14
+fog_density = 0.0014
+fog_aerial_perspective = 0.65
+fog_sky_affect = 0.18
+fog_height = 5.5
+fog_height_density = 0.11
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.007
+volumetric_fog_albedo = Color(0.72, 0.77, 0.84, 1)
+volumetric_fog_length = 175.0
+volumetric_fog_anisotropy = 0.45
+volumetric_fog_ambient_inject = 0.65
+volumetric_fog_sky_affect = 0.22
+adjustment_enabled = true
+adjustment_color_correction = ExtResource("2_lut")

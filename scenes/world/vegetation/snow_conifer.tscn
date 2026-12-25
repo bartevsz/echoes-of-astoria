@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/vegetation/snow_conifer.res" id="1_5o5a7"]
+
+[node name="SnowConifer" type="MeshInstance3D" unique_id=1226628427]
+mesh = ExtResource("1_5o5a7")

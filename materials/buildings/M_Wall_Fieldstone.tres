@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cprcsjydkra56"]
+
+[ext_resource type="Texture2D" uid="uid://brwqcummxtwy7" path="res://assets/textures/buildings/wall_fieldstone_albedo.png" id="a"]
+[ext_resource type="Texture2D" uid="uid://fpns2oxqsxg6" path="res://assets/textures/buildings/wall_fieldstone_normal.png" id="n"]
+[ext_resource type="Texture2D" uid="uid://crw4bjtd62pet" path="res://assets/textures/buildings/wall_fieldstone_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Wall_Fieldstone"
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+normal_enabled = true
+normal_texture = ExtResource("n")
+uv1_scale = Vector3(0.8861, 0.8861, 1)
+texture_filter = 5

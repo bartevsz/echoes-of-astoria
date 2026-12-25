@@ -1,0 +1,44 @@
+{
+  "version": "2026-12-21",
+  "categories": {
+    "light": {
+      "label": "Manekin lekki",
+      "weight_class": "light",
+      "model": "res://assets/models/character_rig_clips.glb",
+      "appearance": "rogue",
+      "default_level": 1,
+      "knockback_speed": 7.8,
+      "knockback_upward": 3.4,
+      "collateral_radius": 0.95,
+      "collateral_damage": 25.0,
+      "slide_friction": 12.0,
+      "stagger_duration": 0.25
+    },
+    "medium": {
+      "label": "Manekin średni",
+      "weight_class": "medium",
+      "model": "res://assets/models/character_rig_clips.glb",
+      "appearance": "bandit",
+      "default_level": 3,
+      "knockback_speed": 5.2,
+      "knockback_upward": 0.0,
+      "collateral_radius": 0.0,
+      "collateral_damage": 0.0,
+      "slide_friction": 10.5,
+      "stagger_duration": 0.35
+    },
+    "heavy": {
+      "label": "Manekin ciężki / boss",
+      "weight_class": "heavy",
+      "model": "res://assets/models/character_rig_clips.glb",
+      "appearance": "thug",
+      "default_level": 10,
+      "knockback_speed": 0.0,
+      "knockback_upward": 0.0,
+      "collateral_radius": 0.0,
+      "collateral_damage": 0.0,
+      "slide_friction": 20.0,
+      "stagger_duration": 1.40
+    }
+  }
+}

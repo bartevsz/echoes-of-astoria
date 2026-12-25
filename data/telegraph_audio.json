@@ -1,0 +1,41 @@
+{
+  "note": "Dźwięki zapowiedzi ataków (telegraf). Czasy w sekundach, głośność w dB. Wartości do testów. lead_sec.light / swing_heavy = o ile świst ciosu wyprzedza okno trafienia; lead_sec.heavy = najmniejsze wyprzedzenie ostrzeżenia przed ciężkim atakiem (okrzyk heavy_warning na początku ładowania lub zamachu). TODO(blocker: B265).",
+  "lead_sec": {"light": 0.25, "heavy": 0.6, "swing_heavy": 0.5},
+  "lead_range": {"light": [0.2, 0.3], "heavy": [0.6, 2.5]},
+  "heavy_warning": "warn_heavy",
+  "heavy_warning_db": 4.0,
+  "aim_lead_sec": 0.25,
+  "pitch_jitter": 0.05,
+  "group_window_sec": 0.15,
+  "group_duck_db": -12.0,
+  "ref_anim_speed": 1.3,
+  "indicator_enabled": false,
+  "bus": {"volume_db": 0.0, "duck_threshold_db": -30.0, "duck_ratio": 3.0, "duck_attack_us": 2000.0, "duck_release_ms": 250.0},
+  "player": {"unit_size": 6.0, "max_distance": 40.0, "max_db": 3.0},
+  "sounds": {
+    "warn_heavy": ["voice/shout_1", "voice/shout_3"],
+    "swish_heavy": ["swish_heavy"],
+    "swish_mid": ["swish_mid"],
+    "swish_dry": ["swish_dry"],
+    "scrape": ["leather_scrape"],
+    "inhale": ["voice/inhale_1", "voice/inhale_2"],
+    "exhale": ["voice/exhale_1", "voice/exhale_2", "voice/exhale_3"],
+    "shout": ["voice/shout_1", "voice/shout_2", "voice/shout_3"],
+    "click": ["crossbow_click"],
+    "draw_loop": ["crossbow_draw_loop"],
+    "whoosh_loop": ["bolt_whoosh_loop"]
+  },
+  "classes": {
+    "thug": {"pitch": 0.82, "volume_db": 1.0, "light": "swish_heavy", "heavy": "swish_heavy", "thrust_voice": "",
+      "step": {"volume_db": 5.0, "pitch": 0.75}},
+    "bandit": {"pitch": 1.1, "volume_db": 0.0, "light": "swish_mid", "heavy": "swish_mid", "thrust_voice": "exhale",
+      "step": {"volume_db": 1.0, "pitch": 1.0}},
+    "rogue": {"pitch": 1.15, "volume_db": -1.0, "light": "scrape", "heavy": "scrape", "thrust_voice": "exhale",
+      "step": {"volume_db": -3.0, "pitch": 1.2}}
+  },
+  "weapon_swish": {"axe": "swish_heavy"},
+  "voice_volume_db": {"inhale": 0.0, "exhale": -2.0, "shout": 2.0},
+  "crossbow": {"draw_db": [-24.0, -12.0], "draw_pitch": [0.95, 1.12], "click_db": 0.0, "aim_db": -6.0, "aim_pitch": 1.5,
+    "whoosh_db": 2.0, "whoosh_unit_size": 3.0, "whoosh_max_distance": 45.0},
+  "charge_step_intervals_sec": [0.2, 0.15, 0.11]
+}

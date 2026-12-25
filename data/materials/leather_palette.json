@@ -1,0 +1,241 @@
+{
+ "source": "assets/concepts/tekstury_skory_atlas.png",
+ "atlas_strip": [
+  "#d3c9b9",
+  "#b59a78",
+  "#a68762",
+  "#836042",
+  "#715037",
+  "#5e4233",
+  "#462f23",
+  "#2e221b"
+ ],
+ "tiles": {
+  "01": {
+   "material": "M_Leather_Worn",
+   "title": "Worn brown leather",
+   "texture_prefix": "assets/textures/leather/leather_worn",
+   "tile_rect_px": [
+    74,
+    74,
+    269,
+    256
+   ],
+   "metres_per_tile": [
+    0.416,
+    0.316
+   ],
+   "colors": [
+    "#6e4734",
+    "#533628",
+    "#774e39",
+    "#63402f",
+    "#5e3e2d",
+    "#684331",
+    "#593a2a",
+    "#482f22"
+   ]
+  },
+  "02": {
+   "material": "M_Leather_Studded",
+   "title": "Studded armor leather",
+   "texture_prefix": "assets/textures/leather/leather_studded",
+   "tile_rect_px": [
+    377,
+    74,
+    269,
+    256
+   ],
+   "metres_per_tile": [
+    0.374,
+    0.374
+   ],
+   "colors": [
+    "#544238",
+    "#4e3d34",
+    "#3e312a",
+    "#43352d",
+    "#47382f",
+    "#4a3b32",
+    "#69594d",
+    "#312721"
+   ]
+  },
+  "03": {
+   "material": "M_Leather_Patched",
+   "title": "Stitched & patched hide",
+   "texture_prefix": "assets/textures/leather/leather_patched",
+   "tile_rect_px": [
+    681,
+    74,
+    269,
+    256
+   ],
+   "metres_per_tile": [
+    0.454,
+    0.407
+   ],
+   "colors": [
+    "#72523d",
+    "#6a4c39",
+    "#513a2c",
+    "#5e4332",
+    "#583f2f",
+    "#644735",
+    "#846048",
+    "#463225"
+   ]
+  },
+  "04": {
+   "material": "M_Leather_DarkOiled",
+   "title": "Dark oiled leather",
+   "texture_prefix": "assets/textures/leather/leather_darkoiled",
+   "tile_rect_px": [
+    74,
+    378,
+    269,
+    255
+   ],
+   "metres_per_tile": [
+    0.346,
+    0.394
+   ],
+   "colors": [
+    "#3c3632",
+    "#36312d",
+    "#403a36",
+    "#2f2b27",
+    "#332e2a",
+    "#48413c",
+    "#38332f",
+    "#292522"
+   ]
+  },
+  "05": {
+   "material": "M_Leather_Suede",
+   "title": "Rough suede / rawhide",
+   "texture_prefix": "assets/textures/leather/leather_suede",
+   "tile_rect_px": [
+    377,
+    378,
+    269,
+    255
+   ],
+   "metres_per_tile": [
+    0.268,
+    0.256
+   ],
+   "colors": [
+    "#7b5f45",
+    "#a7815e",
+    "#9e7a58",
+    "#8e6e50",
+    "#85674b",
+    "#967454",
+    "#b88e67",
+    "#664f39"
+   ]
+  },
+  "06": {
+   "material": "M_Leather_Quilted",
+   "title": "Quilted padded leather",
+   "texture_prefix": "assets/textures/leather/leather_quilted",
+   "tile_rect_px": [
+    681,
+    378,
+    269,
+    255
+   ],
+   "metres_per_tile": [
+    0.338,
+    0.34
+   ],
+   "colors": [
+    "#714b38",
+    "#503628",
+    "#644332",
+    "#583b2c",
+    "#6a4835",
+    "#5f3f2f",
+    "#7b543e",
+    "#422c20"
+   ]
+  },
+  "07": {
+   "material": "M_Leather_Cracked",
+   "title": "Cracked aged leather",
+   "texture_prefix": "assets/textures/leather/leather_cracked",
+   "tile_rect_px": [
+    74,
+    681,
+    269,
+    256
+   ],
+   "metres_per_tile": [
+    0.357,
+    0.335
+   ],
+   "colors": [
+    "#79553c",
+    "#805a40",
+    "#5f432f",
+    "#684934",
+    "#6e4e37",
+    "#735139",
+    "#916648",
+    "#402d20"
+   ]
+  },
+  "08": {
+   "material": "M_Leather_Woven",
+   "title": "Woven leather straps",
+   "texture_prefix": "assets/textures/leather/leather_woven",
+   "tile_rect_px": [
+    377,
+    681,
+    269,
+    256
+   ],
+   "metres_per_tile": [
+    0.296,
+    0.294
+   ],
+   "colors": [
+    "#654738",
+    "#493429",
+    "#3e2c23",
+    "#51392d",
+    "#5d4234",
+    "#755241",
+    "#573d31",
+    "#1b130f"
+   ]
+  },
+  "09": {
+   "material": "M_Leather_Scarred",
+   "title": "Scarred & weathered hide",
+   "texture_prefix": "assets/textures/leather/leather_scarred",
+   "tile_rect_px": [
+    681,
+    681,
+    269,
+    256
+   ],
+   "metres_per_tile": [
+    0.409,
+    0.32
+   ],
+   "colors": [
+    "#805740",
+    "#6d4a37",
+    "#5f4130",
+    "#664633",
+    "#78523d",
+    "#8c5f46",
+    "#734e3a",
+    "#523729"
+   ]
+  }
+ },
+ "note": "Tekstury rysowane proceduralnie; source i tile_rect_px to tylko odniesienie palety."
+}

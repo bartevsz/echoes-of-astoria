@@ -1,0 +1,83 @@
+{
+  "version": "2026-12-22",
+  "source": "claude/../Zdolności.md (dokument użytkownika 22.12); decyzje użytkownika 22.12: start zdolności od 10, perki za punkty nauki, XP za pokonanych wrogów i zwierzęta",
+  "note": "Wartości procentowe zapisane jako ułamki (0.0025 = 0,25%). TODO(blocker: B35): wartości oznaczone w polu placeholders nie mają liczby w dokumentach użytkownika.",
+  "max_character_level": 50,
+  "points_per_level": 5,
+  "perk_points_per_level": 1,
+  "ability_start": 10,
+  "ability_max": 70,
+  "order": ["sprawnosc", "sila", "atletyka", "aparycja", "budowa", "koncentracja", "wiara"],
+  "abilities": {
+    "sprawnosc": {
+      "name": "Sprawność",
+      "group": "main",
+      "description": "Biegłość w posługiwaniu się bronią białą. Wpływa na skuteczność i technikę walki.",
+      "weapon_skill_u": {"from": [1, 70], "to": [0, 100]}
+    },
+    "sila": {
+      "name": "Siła",
+      "group": "main",
+      "description": "Siła fizyczna postaci. Wpływa na obrażenia fizyczne oraz możliwość używania ciężkiego uzbrojenia."
+    },
+    "atletyka": {
+      "name": "Atletyka",
+      "group": "main",
+      "description": "Szybkość ruchu, dystans uniku i regeneracja kondycji.",
+      "per_level": {"move_speed": 0.0025, "dodge_distance": 0.01, "stamina_regen_time": -0.0005}
+    },
+    "aparycja": {
+      "name": "Aparycja",
+      "group": "perk",
+      "description": "Wpływ społeczny, perswazja, relacje z towarzyszami i zastraszanie przeciwników.",
+      "per_level": {"price_discount": 0.01}
+    },
+    "budowa": {
+      "name": "Budowa",
+      "group": "perk",
+      "description": "Wytrzymałość organizmu, odporność na obrażenia i skuteczność defensywna.",
+      "per_level": {"damage_reduction": 0.007}
+    },
+    "koncentracja": {
+      "name": "Koncentracja",
+      "group": "perk",
+      "description": "Precyzja, trafienia krytyczne i wykorzystywanie słabości przeciwników.",
+      "per_level": {"crit_chance": 0.007}
+    },
+    "wiara": {
+      "name": "Wiara",
+      "group": "perk",
+      "description": "Kontrola istot, moc żywiołów i ochrona przed magią.",
+      "per_level": {"magic_protection": 0.007}
+    }
+  },
+  "heavy_weapon_strength": {
+    "note": "TODO(blocker: B35): Zdolności.md: Siła wpływa na możliwość używania ciężkiego uzbrojenia, bez progów. Próg = 10 (wartość startowa) nie blokuje niczego, dopóki użytkownik nie poda liczb. Poniżej progu broń jest zablokowana do wyboru.",
+    "sword_2h": 10,
+    "axe": 10
+  },
+  "placeholders": {
+    "note": "TODO(blocker: B35): liczby, których nie ma w dokumentach użytkownika (do potwierdzenia).",
+    "crit_base_multiplier": 1.5,
+    "damage_reduction_cap": 0.8,
+    "price_discount_cap": 0.7,
+    "backstab_cone_dot": -0.5,
+    "failed_attack_window_sec": 2.0,
+    "out_of_combat_sec": 8.0,
+    "explosion_radius_m": 3.5,
+    "intimidate_flee_sec": 8.0,
+    "intimidate_radius_m": 25.0,
+    "intimidate_reroll_sec": 30.0,
+    "strong_level_margin": 5,
+    "strong_species": ["bear"]
+  },
+  "xp": {
+    "note": "TODO(blocker: B35): krzywa i nagrody XP bez liczb w dokumentach (decyzja 22.12: XP za pokonanych wrogów i zwierzęta).",
+    "next_level_base": 100.0,
+    "next_level_exponent": 1.6,
+    "enemy_kills_per_level": 12,
+    "enemy_xp_note": "23.12: XP za zabójstwo przeciwnika = next_level_base * L^next_level_exponent / enemy_kills_per_level (L = enemy_level), czyli ~12 zabójstw przeciwnika z poziomu postaci na awans. TODO(blocker: B38) liczba zabójstw na poziom do potwierdzenia.",
+    "species": {"deer": 15.0, "goat": 15.0, "lynx": 35.0, "black_wolf": 30.0, "bear": 80.0},
+    "species_default": 20.0
+  }
+}

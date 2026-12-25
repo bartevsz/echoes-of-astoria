@@ -1,0 +1,53 @@
+[gd_resource type="Terrain3DMaterial" format=3 uid="uid://cuh3m7vmuld6"]
+
+[ext_resource type="Shader" uid="uid://dba3jqwc1b2mm" path="res://shaders/terrain_wet.gdshader" id="1_r0xxu"]
+[ext_resource type="Texture2D" uid="uid://cfbn5x8wu340t" path="res://assets/textures/rocks/rock_albedo.png" id="cd_a"]
+[ext_resource type="Texture2D" uid="uid://bc5pq76x83ar6" path="res://assets/textures/rocks/rock_normal.png" id="cd_n"]
+
+[resource]
+_shader_parameters = {
+&"bias_distance": 512.0,
+&"blend_sharpness": 0.5,
+&"cliff_detail_albedo": ExtResource("cd_a"),
+&"cliff_detail_normal": ExtResource("cd_n"),
+&"cliff_detail_strength": null,
+&"depth_blur": 0.0,
+&"distant_normal_scale": 2.0,
+&"flat_terrain_normals": false,
+&"general_uniforms": null,
+&"ground_level": 0.0,
+&"mipmap_bias": 1.0,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": 0.25,
+&"riverbed_depth_m": 0.6,
+&"riverbed_edge_ao": 0.35,
+&"riverbed_mask": null,
+&"riverbed_silt_color": Color(0.2, 0.18, 0.14, 1),
+&"riverbed_stone_layer": 7,
+&"riverbed_stone_uv": 0.35,
+&"riverbed_tile_m": 25.0,
+&"terrain_albedo_gamma": 0.78,
+&"wetness_amount": 0.55,
+&"wetness_contrast": 1.3,
+&"wetness_darken": 0.12,
+&"wetness_dry_min_rough": 0.85,
+&"wetness_mask": null,
+&"wetness_min_rough": 0.45,
+&"wetness_puddle_rough": 0.45,
+&"wetness_rough_drop": 0.3,
+&"wetness_saturate": 0.15,
+&"wetness_scale_m": 90.0,
+&"wetness_shore_amount": 1.0,
+&"wetness_shore_height_m": 2.25,
+&"wetness_shore_noise_m": 0.75,
+&"wetness_threshold": 0.6,
+&"wetness_veg_layers": 515,
+&"wetness_water_level": 0.0
+}
+world_background = 0
+dual_scaling_enabled = true
+macro_variation_enabled = true
+projection_enabled = true
+shader_override_enabled = true
+shader_override = ExtResource("1_r0xxu")

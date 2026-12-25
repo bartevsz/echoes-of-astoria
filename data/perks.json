@@ -1,0 +1,777 @@
+{
+  "version": "2026-12-23",
+  "source": "Perki (2).md, Zdolności (2).md (23.12)",
+  "note": "op: add = sumuje się z innymi perkami (\"o dodatkowe\", \"o kolejne\"), set = zastępuje wartość poprzedniego perka gałęzi (\"zwiększa ... do\"). Wartości procentowe jako ułamki. Perk wymaga poziomu zdolności (nie postaci) i poprzedniego perka tej samej gałęzi.",
+  "cost_points": 1,
+  "cost_note": "1 punkt perka za każdy awans postaci (Zdolności (2).md, 23.12); punkty nauki idą tylko na zdolności.",
+  "rules": [
+    "Każdy perk wymaga osiągnięcia określonego poziomu odpowiedniej zdolności.",
+    "Perki oznaczone kolejnymi numerami w jednej gałęzi wymagają wcześniejszego odblokowania poprzedniego perka.",
+    "Perki z różnych gałęzi można rozwijać niezależnie.",
+    "Efekty kolejnych poziomów w jednej gałęzi nie sumują się automatycznie, jeśli opis wskazuje, że jeden perk zastępuje poprzedni.",
+    "Efekty nakładające obrażenia w czasie (DOT) nie kumulują się przy wielokrotnym trafieniu. Kolejne trafienie może odświeżać czas trwania efektu.",
+    "Potwory i bossowie mogą posiadać odporności na wybrane efekty kontroli tłumu.",
+    "Perki wymagające poziomu 60 lub 70 odnoszą się do poziomu zdolności, a nie poziomu postaci.",
+    "Krwawienie liczone jest od maksymalnego zdrowia przeciwnika; nie kumuluje się, kolejne trafienie odświeża czas.",
+    "Perki zwiększające odporność na negatywne efekty działają zgodnie z opisem konkretnego perka."
+  ],
+  "abilities": {
+    "aparycja": {
+      "A": {
+        "name": "Perswazja",
+        "perks": [
+          {
+            "id": "aparycja_a1",
+            "name": "Naciągacz",
+            "level": 10,
+            "text": "15% szansy na skuteczne przekonanie rozmówcy podczas dialogu.",
+            "effects": [
+              {
+                "stat": "persuasion_chance",
+                "op": "set",
+                "value": 0.15
+              }
+            ]
+          },
+          {
+            "id": "aparycja_a2",
+            "name": "Krasomówca",
+            "level": 30,
+            "text": "Zwiększa szansę na skuteczną perswazję do 30%.",
+            "effects": [
+              {
+                "stat": "persuasion_chance",
+                "op": "set",
+                "value": 0.3
+              }
+            ]
+          },
+          {
+            "id": "aparycja_a3",
+            "name": "Złotousty",
+            "level": 60,
+            "text": "Zwiększa szansę na skuteczną perswazję do 50%.",
+            "effects": [
+              {
+                "stat": "persuasion_chance",
+                "op": "set",
+                "value": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "name": "Towarzysze",
+        "perks": [
+          {
+            "id": "aparycja_b1",
+            "name": "Zauroczenie",
+            "level": 20,
+            "text": "Towarzysze płci przeciwnej zadają o 20% większe obrażenia.",
+            "effects": [
+              {
+                "stat": "companion_damage_opposite_sex",
+                "op": "add",
+                "value": 0.2
+              }
+            ]
+          },
+          {
+            "id": "aparycja_b2",
+            "name": "Charyzma",
+            "level": 40,
+            "text": "Wszyscy towarzysze zadają o 30% większe obrażenia.",
+            "effects": [
+              {
+                "stat": "companion_damage_all",
+                "op": "add",
+                "value": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      "C": {
+        "name": "Dominacja",
+        "perks": [
+          {
+            "id": "aparycja_c1",
+            "name": "Postrach",
+            "level": 50,
+            "text": "Istnieje 5% szans na wystraszenie grupy przeciwników, którzy rozpoczną ucieczkę.",
+            "effects": [
+              {
+                "stat": "intimidate_chance",
+                "op": "set",
+                "value": 0.05
+              }
+            ]
+          },
+          {
+            "id": "aparycja_c2",
+            "name": "Samiec alfa",
+            "level": 70,
+            "text": "Zwiększa szansę na zastraszenie przeciwników do 10%. Silniejsi przeciwnicy mogą być odporni na efekt.",
+            "effects": [
+              {
+                "stat": "intimidate_chance",
+                "op": "set",
+                "value": 0.1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "budowa": {
+      "A": {
+        "name": "Hartowanie",
+        "perks": [
+          {
+            "id": "budowa_a1",
+            "name": "Twarda skóra",
+            "level": 10,
+            "text": "Zmniejsza otrzymywane obrażenia fizyczne o dodatkowe 5%.",
+            "effects": [
+              {
+                "stat": "physical_reduction",
+                "op": "add",
+                "value": 0.05
+              }
+            ]
+          },
+          {
+            "id": "budowa_a2",
+            "name": "Zahartowany",
+            "level": 30,
+            "text": "Zmniejsza otrzymywane obrażenia fizyczne o dodatkowe 10%.",
+            "effects": [
+              {
+                "stat": "physical_reduction",
+                "op": "add",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "id": "budowa_a3",
+            "name": "Niezłomność",
+            "level": 50,
+            "text": "Przy spadku zdrowia poniżej 25% otrzymywane obrażenia fizyczne są zmniejszone o dodatkowe 15%. Efekt odnawia się po wyjściu z walki.",
+            "effects": [
+              {
+                "stat": "last_stand_threshold",
+                "op": "set",
+                "value": 0.25
+              },
+              {
+                "stat": "last_stand_reduction",
+                "op": "set",
+                "value": 0.15
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "name": "Blokowanie",
+        "perks": [
+          {
+            "id": "budowa_b1",
+            "name": "Obrońca",
+            "level": 10,
+            "text": "Zwiększa skuteczność blokowania tarczą o 10%.",
+            "effects": [
+              {
+                "stat": "shield_block_efficiency",
+                "op": "add",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "id": "budowa_b2",
+            "name": "Mur",
+            "level": 30,
+            "text": "Zmniejsza obrażenia otrzymywane podczas blokowania o dodatkowe 15%.",
+            "effects": [
+              {
+                "stat": "block_damage_reduction",
+                "op": "add",
+                "value": 0.15
+              }
+            ]
+          },
+          {
+            "id": "budowa_b3",
+            "name": "Nieugięty",
+            "level": 50,
+            "text": "Zmniejsza ryzyko przełamania bloku o 25%.",
+            "effects": [
+              {
+                "stat": "block_break_reduction",
+                "op": "add",
+                "value": 0.25
+              }
+            ]
+          },
+          {
+            "id": "budowa_b4",
+            "name": "Deflektor",
+            "level": 70,
+            "text": "Umożliwia blokowanie strzał za pomocą tarczy.",
+            "effects": [
+              {
+                "stat": "shield_blocks_projectiles",
+                "op": "set",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "C": {
+        "name": "Wytrzymałość",
+        "perks": [
+          {
+            "id": "budowa_c1",
+            "name": "Żelazne płuca",
+            "level": 20,
+            "text": "Zwiększa maksymalną kondycję o 15%.",
+            "effects": [
+              {
+                "stat": "max_stamina",
+                "op": "add",
+                "value": 0.15
+              }
+            ]
+          },
+          {
+            "id": "budowa_c2",
+            "name": "Regeneracja",
+            "level": 40,
+            "text": "Zwiększa szybkość regeneracji kondycji o 20%.",
+            "effects": [
+              {
+                "stat": "stamina_regen",
+                "op": "add",
+                "value": 0.2
+              }
+            ]
+          },
+          {
+            "id": "budowa_c3",
+            "name": "Twardziel",
+            "level": 60,
+            "text": "Zmniejsza skuteczność efektów ogłuszenia i powalenia przeciwko postaci o 25%.",
+            "effects": [
+              {
+                "stat": "cc_resistance",
+                "op": "add",
+                "value": 0.25
+              }
+            ]
+          }
+        ]
+      },
+      "D": {
+        "name": "Odporność na efekty",
+        "perks": [
+          {
+            "id": "budowa_d1",
+            "name": "Niezachwiany",
+            "level": 20,
+            "text": "Zmniejsza czas trwania negatywnych efektów działających na postać o 15%.",
+            "effects": [
+              {
+                "stat": "debuff_duration_reduction",
+                "op": "add",
+                "value": 0.15
+              }
+            ]
+          },
+          {
+            "id": "budowa_d2",
+            "name": "Hart ducha",
+            "level": 40,
+            "text": "Zmniejsza skuteczność efektów ogłuszenia, spowolnienia i osłabienia o 25%.",
+            "effects": [
+              {
+                "stat": "debuff_effect_reduction",
+                "op": "add",
+                "value": 0.25
+              }
+            ]
+          },
+          {
+            "id": "budowa_d3",
+            "name": "Niepodatny",
+            "level": 60,
+            "text": "Daje 15% szansy na całkowite uniknięcie negatywnego efektu.",
+            "effects": [
+              {
+                "stat": "debuff_avoid_chance",
+                "op": "set",
+                "value": 0.15
+              }
+            ]
+          },
+          {
+            "id": "budowa_d4",
+            "name": "Niezłomny umysł",
+            "level": 70,
+            "text": "Zwiększa odporność na negatywne efekty do 30%.",
+            "effects": [
+              {
+                "stat": "debuff_avoid_chance",
+                "op": "set",
+                "value": 0.3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "koncentracja": {
+      "A": {
+        "name": "Trafienia krytyczne",
+        "perks": [
+          {
+            "id": "koncentracja_a1",
+            "name": "Śmiertelny cios",
+            "level": 20,
+            "text": "Zwiększa obrażenia zadawane trafieniami krytycznymi o 25%.",
+            "effects": [
+              {
+                "stat": "crit_damage",
+                "op": "set",
+                "value": 0.25
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_a2",
+            "name": "Zabójcza precyzja",
+            "level": 40,
+            "text": "Zwiększa całkowitą premię do obrażeń krytycznych do 50%.",
+            "effects": [
+              {
+                "stat": "crit_damage",
+                "op": "set",
+                "value": 0.5
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_a3",
+            "name": "Egzekutor",
+            "level": 60,
+            "text": "Trafienia krytyczne przeciwko przeciwnikom posiadającym mniej niż 25% zdrowia zadają dodatkowe 25% obrażeń.",
+            "effects": [
+              {
+                "stat": "execute_threshold",
+                "op": "set",
+                "value": 0.25
+              },
+              {
+                "stat": "execute_crit_damage",
+                "op": "set",
+                "value": 0.25
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "name": "Precyzja",
+        "perks": [
+          {
+            "id": "koncentracja_b1",
+            "name": "Celne oko",
+            "level": 10,
+            "text": "Zwiększa szansę na trafienie krytyczne o dodatkowe 5%.",
+            "effects": [
+              {
+                "stat": "crit_chance",
+                "op": "add",
+                "value": 0.05
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_b2",
+            "name": "Wyczucie",
+            "level": 30,
+            "text": "Zwiększa szansę na trafienie krytyczne o kolejne 5%.",
+            "effects": [
+              {
+                "stat": "crit_chance",
+                "op": "add",
+                "value": 0.05
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_b3",
+            "name": "Perfekcja",
+            "level": 50,
+            "text": "Zwiększa szansę na trafienie krytyczne o kolejne 5%.",
+            "effects": [
+              {
+                "stat": "crit_chance",
+                "op": "add",
+                "value": 0.05
+              }
+            ]
+          }
+        ]
+      },
+      "C": {
+        "name": "Taktyka",
+        "perks": [
+          {
+            "id": "koncentracja_c1",
+            "name": "Obserwacja",
+            "level": 20,
+            "text": "Zwiększa obrażenia zadawane przeciwnikom od tyłu o 10%.",
+            "effects": [
+              {
+                "stat": "backstab_damage",
+                "op": "add",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_c2",
+            "name": "Odkryta słabość",
+            "level": 40,
+            "text": "Zwiększa obrażenia zadawane przeciwnikom po ich nieudanym ataku o 15%.",
+            "effects": [
+              {
+                "stat": "failed_attack_damage",
+                "op": "add",
+                "value": 0.15
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_c3",
+            "name": "Bezlitosny",
+            "level": 60,
+            "text": "Zwiększa obrażenia zadawane przeciwnikom znajdującym się pod wpływem negatywnych efektów o 15%.",
+            "effects": [
+              {
+                "stat": "debuffed_damage",
+                "op": "add",
+                "value": 0.15
+              }
+            ]
+          }
+        ]
+      },
+      "D": {
+        "name": "Zdolności bojowe",
+        "perks": [
+          {
+            "id": "koncentracja_d1",
+            "name": "Zdolna ręka",
+            "level": 30,
+            "text": "Umożliwia przeładowywanie broni podczas poruszania się, wykonywania przewrotu oraz uniku.",
+            "effects": [
+              {
+                "stat": "reload_while_moving",
+                "op": "set",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "E": {
+        "name": "Krwawienie",
+        "perks": [
+          {
+            "id": "koncentracja_e1",
+            "name": "Rozcięcie",
+            "level": 20,
+            "text": "Daje 5% szansy na wywołanie krwawienia: 1% maksymalnego zdrowia przeciwnika na sekundę przez 30 sekund.",
+            "effects": [
+              {
+                "stat": "bleed_chance",
+                "op": "set",
+                "value": 0.05
+              },
+              {
+                "stat": "bleed_pct_per_sec",
+                "op": "set",
+                "value": 0.01
+              },
+              {
+                "stat": "bleed_sec",
+                "op": "set",
+                "value": 30
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_e2",
+            "name": "Głębokie cięcie",
+            "level": 40,
+            "text": "Zwiększa szansę na krwawienie do 15%: 2% maksymalnego zdrowia na sekundę przez 30 sekund.",
+            "effects": [
+              {
+                "stat": "bleed_chance",
+                "op": "set",
+                "value": 0.15
+              },
+              {
+                "stat": "bleed_pct_per_sec",
+                "op": "set",
+                "value": 0.02
+              },
+              {
+                "stat": "bleed_sec",
+                "op": "set",
+                "value": 30
+              }
+            ]
+          },
+          {
+            "id": "koncentracja_e3",
+            "name": "Wykrwawienie",
+            "level": 60,
+            "text": "Zwiększa szansę na krwawienie do 20%: 3% maksymalnego zdrowia na sekundę przez 30 sekund.",
+            "effects": [
+              {
+                "stat": "bleed_chance",
+                "op": "set",
+                "value": 0.2
+              },
+              {
+                "stat": "bleed_pct_per_sec",
+                "op": "set",
+                "value": 0.03
+              },
+              {
+                "stat": "bleed_sec",
+                "op": "set",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "wiara": {
+      "A": {
+        "name": "Natura i kontrola stworzeń",
+        "perks": [
+          {
+            "id": "wiara_a1",
+            "name": "Leśnik",
+            "level": 20,
+            "text": "Umożliwia przywoływanie potworów na poziomach 1–5, które mogą walczyć u boku postaci.",
+            "effects": [
+              {
+                "stat": "tame_level_min",
+                "op": "set",
+                "value": 1
+              },
+              {
+                "stat": "tame_level_max",
+                "op": "set",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "id": "wiara_a2",
+            "name": "Goniec",
+            "level": 50,
+            "text": "Umożliwia przywoływanie potworów na poziomach 5–10, które mogą walczyć u boku postaci.",
+            "effects": [
+              {
+                "stat": "tame_level_min",
+                "op": "set",
+                "value": 5
+              },
+              {
+                "stat": "tame_level_max",
+                "op": "set",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "wiara_a3",
+            "name": "Druid",
+            "level": 60,
+            "text": "Umożliwia przywoływanie potworów na poziomach 10–20, które mogą walczyć u boku postaci.",
+            "effects": [
+              {
+                "stat": "tame_level_min",
+                "op": "set",
+                "value": 10
+              },
+              {
+                "stat": "tame_level_max",
+                "op": "set",
+                "value": 20
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "name": "Lód",
+        "perks": [
+          {
+            "id": "wiara_b1",
+            "name": "Mróz",
+            "level": 10,
+            "text": "Bronie otrzymują 5% szansy na zadanie dodatkowych obrażeń od lodu. Nakłada efekt wychłodzenia zadający 10% bazowych obrażeń broni na sekundę przez 5 sekund.",
+            "effects": [
+              {
+                "stat": "ice_chance",
+                "op": "set",
+                "value": 0.05
+              },
+              {
+                "stat": "ice_dot_per_sec",
+                "op": "set",
+                "value": 0.1
+              },
+              {
+                "stat": "ice_dot_sec",
+                "op": "set",
+                "value": 5.0
+              }
+            ]
+          },
+          {
+            "id": "wiara_b2",
+            "name": "Wychłodzenie",
+            "level": 30,
+            "text": "Zwiększa szansę na zadanie dodatkowych obrażeń od lodu do 25%. Efekt wychłodzenia zadaje 10% bazowych obrażeń broni na sekundę przez 5 sekund. Dodatkowo spowalnia przeciwnika o 15% na 5 sekund.",
+            "effects": [
+              {
+                "stat": "ice_chance",
+                "op": "set",
+                "value": 0.25
+              },
+              {
+                "stat": "ice_dot_per_sec",
+                "op": "set",
+                "value": 0.1
+              },
+              {
+                "stat": "ice_dot_sec",
+                "op": "set",
+                "value": 5.0
+              },
+              {
+                "stat": "ice_slow",
+                "op": "set",
+                "value": 0.15
+              },
+              {
+                "stat": "ice_slow_sec",
+                "op": "set",
+                "value": 5.0
+              }
+            ]
+          },
+          {
+            "id": "wiara_b3",
+            "name": "Zamrożenie",
+            "level": 50,
+            "text": "Trafienia z efektem lodu mają 10% szansy na całkowite zamrożenie przeciwnika na 2 sekundy. Bossowie i silniejsi przeciwnicy są odporni na pełne zamrożenie.",
+            "effects": [
+              {
+                "stat": "freeze_chance",
+                "op": "set",
+                "value": 0.1
+              },
+              {
+                "stat": "freeze_sec",
+                "op": "set",
+                "value": 2.0
+              }
+            ]
+          }
+        ]
+      },
+      "C": {
+        "name": "Ogień",
+        "perks": [
+          {
+            "id": "wiara_c1",
+            "name": "Żar",
+            "level": 10,
+            "text": "Bronie otrzymują 10% szansy na zadanie dodatkowych obrażeń od ognia. Nakłada efekt podpalenia zadający 10% bazowych obrażeń broni na sekundę przez 5 sekund.",
+            "effects": [
+              {
+                "stat": "fire_chance",
+                "op": "set",
+                "value": 0.1
+              },
+              {
+                "stat": "fire_dot_per_sec",
+                "op": "set",
+                "value": 0.1
+              },
+              {
+                "stat": "fire_dot_sec",
+                "op": "set",
+                "value": 5.0
+              }
+            ]
+          },
+          {
+            "id": "wiara_c2",
+            "name": "Podpalenie",
+            "level": 30,
+            "text": "Zwiększa szansę na zadanie dodatkowych obrażeń od ognia do 25%. Efekt podpalenia zadaje 20% bazowych obrażeń broni na sekundę przez 5 sekund.",
+            "effects": [
+              {
+                "stat": "fire_chance",
+                "op": "set",
+                "value": 0.25
+              },
+              {
+                "stat": "fire_dot_per_sec",
+                "op": "set",
+                "value": 0.2
+              },
+              {
+                "stat": "fire_dot_sec",
+                "op": "set",
+                "value": 5.0
+              }
+            ]
+          },
+          {
+            "id": "wiara_c3",
+            "name": "Pożoga",
+            "level": 50,
+            "text": "Trafienia podpalające przeciwnika mają 15% szansy na wywołanie eksplozji ognia. Eksplozja zadaje obrażenia pobliskim przeciwnikom równe 50% bazowych obrażeń broni.",
+            "effects": [
+              {
+                "stat": "explosion_chance",
+                "op": "set",
+                "value": 0.15
+              },
+              {
+                "stat": "explosion_damage",
+                "op": "set",
+                "value": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ground_mist.gdshader" id="1_cu2n6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cu2n6")
+shader_parameter/mist_color = Color(0.62, 0.78, 0.74, 1)
+shader_parameter/opacity = 0.26
+shader_parameter/drift_speed = null
+shader_parameter/soft_fade_m = null

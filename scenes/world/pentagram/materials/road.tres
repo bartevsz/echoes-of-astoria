@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/cobblestone_alb_ht.png" id="1_6neq1"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/cobblestone_nrm_rgh.png" id="2_546kr"]
+
+[resource]
+albedo_color = Color(0.86, 0.83, 0.8, 1)
+albedo_texture = ExtResource("1_6neq1")
+roughness = 0.95
+roughness_texture = ExtResource("2_546kr")
+roughness_texture_channel = 3
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("2_546kr")
+rim_enabled = true
+rim = 0.2
+rim_tint = 0.72
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -1,0 +1,759 @@
+{
+ "map_size_px": [
+  1309,
+  736
+ ],
+ "note": "Nowe lokacje oznaczone wyłącznie kodami (bez nazw). Generuje assets/blender/terrain_locations_pass.py.",
+ "locations": [
+  {
+   "code": "M-01",
+   "type": "town",
+   "size": "town",
+   "where": "Przy brzegu, między Złotym Portem a Warownią Północną",
+   "ref_px": [
+    455,
+    150
+   ],
+   "px": [
+    449.8,
+    151.0
+   ],
+   "ground_m": 5.82
+  },
+  {
+   "code": "M-02",
+   "type": "town",
+   "size": "town",
+   "where": "Nad Wielką Rzeką Srebrzystą, przy Dolnych Młynach",
+   "ref_px": [
+    560,
+    280
+   ],
+   "px": [
+    582.8,
+    241.8
+   ],
+   "ground_m": 6.25
+  },
+  {
+   "code": "M-03",
+   "type": "town",
+   "size": "city",
+   "where": "Przy Błękitnym Rozwidleniu",
+   "ref_px": [
+    640,
+    265
+   ],
+   "px": [
+    625.4,
+    242.1
+   ],
+   "ground_m": 1.8
+  },
+  {
+   "code": "M-04",
+   "type": "town",
+   "size": "town",
+   "where": "Na skraju Puszczy Cieni, przy Zamku Kasztelana",
+   "ref_px": [
+    440,
+    250
+   ],
+   "px": [
+    465.0,
+    295.0
+   ],
+   "ground_m": 9.57
+  },
+  {
+   "code": "M-05",
+   "type": "town",
+   "size": "city",
+   "where": "Przy Ruinach Starej Wieży, na drodze do Przystani Rzecznej",
+   "ref_px": [
+    640,
+    380
+   ],
+   "px": [
+    685.0,
+    360.0
+   ],
+   "ground_m": 10.96
+  },
+  {
+   "code": "M-06",
+   "type": "town",
+   "size": "town",
+   "where": "Nad Rzeką Bystrą, przy Zamku Cierni",
+   "ref_px": [
+    880,
+    390
+   ],
+   "px": [
+    853.8,
+    379.6
+   ],
+   "ground_m": 9.15
+  },
+  {
+   "code": "M-07",
+   "type": "town",
+   "size": "town",
+   "where": "Przy Podziemnym Jeziorze Głębokim",
+   "ref_px": [
+    635,
+    485
+   ],
+   "px": [
+    603.5,
+    466.3
+   ],
+   "ground_m": 2.22
+  },
+  {
+   "code": "M-08",
+   "type": "town",
+   "size": "city",
+   "where": "Przy Jeziorze Lazurowym, obok Osady Rybackiej",
+   "ref_px": [
+    740,
+    535
+   ],
+   "px": [
+    813.5,
+    547.0
+   ],
+   "ground_m": 1.8
+  },
+  {
+   "code": "M-09",
+   "type": "town",
+   "size": "town",
+   "where": "Przy Srebrnym Rogu, na drodze do Rybackiej Przystani",
+   "ref_px": [
+    265,
+    345
+   ],
+   "px": [
+    290.0,
+    394.0
+   ],
+   "ground_m": 10.61
+  },
+  {
+   "code": "M-10",
+   "type": "town",
+   "size": "city",
+   "where": "Przy Strażnicy Granicznej",
+   "ref_px": [
+    1065,
+    455
+   ],
+   "px": [
+    1032.4,
+    438.1
+   ],
+   "ground_m": 10.98
+  },
+  {
+   "code": "M-11",
+   "type": "town",
+   "size": "town",
+   "where": "U podnóża Gór Mglistych, przy Osadzie Leśnej",
+   "ref_px": [
+    755,
+    265
+   ],
+   "px": [
+    785.0,
+    232.0
+   ],
+   "ground_m": 20.59
+  },
+  {
+   "code": "M-12",
+   "type": "town",
+   "size": "town",
+   "where": "U podnóża Gór Smoczych, przy Wiosce Wichrowych Szczytów",
+   "ref_px": [
+    800,
+    350
+   ],
+   "px": [
+    840.0,
+    315.0
+   ],
+   "ground_m": 13.94
+  },
+  {
+   "code": "Z-01",
+   "type": "castle",
+   "size": "castle",
+   "where": "Na wzgórzu nad Srebrnym Rogiem",
+   "ref_px": [
+    265,
+    345
+   ],
+   "px": [
+    255.0,
+    305.0
+   ],
+   "ground_m": 17.45
+  },
+  {
+   "code": "Z-02",
+   "type": "castle",
+   "size": "castle",
+   "where": "Nad doliną przy Przełęczy Cieni",
+   "ref_px": [
+    375,
+    340
+   ],
+   "px": [
+    385.0,
+    305.0
+   ],
+   "ground_m": 23.27
+  },
+  {
+   "code": "Z-03",
+   "type": "castle",
+   "size": "castle",
+   "where": "Na wzgórzu, nad Zamczyskiem Cieni",
+   "ref_px": [
+    640,
+    380
+   ],
+   "px": [
+    625.0,
+    335.0
+   ],
+   "ground_m": 16.44
+  },
+  {
+   "code": "Z-04",
+   "type": "castle",
+   "size": "castle",
+   "where": "Przy przełęczy między Górami Mglistymi a Smoczymi",
+   "ref_px": [
+    955,
+    230
+   ],
+   "px": [
+    962.4,
+    226.9
+   ],
+   "ground_m": 128.08
+  },
+  {
+   "code": "Z-05",
+   "type": "castle",
+   "size": "castle",
+   "where": "Nad brzegiem Rzeki Bystrej, za Zamkiem Cierni",
+   "ref_px": [
+    880,
+    390
+   ],
+   "px": [
+    929.3,
+    420.7
+   ],
+   "ground_m": 13.33
+  },
+  {
+   "code": "Z-06",
+   "type": "castle",
+   "size": "castle",
+   "where": "Na klifie nad Jeziorem Lazurowym",
+   "ref_px": [
+    790,
+    560
+   ],
+   "px": [
+    850.0,
+    585.0
+   ],
+   "ground_m": 13.34
+  },
+  {
+   "code": "J-01",
+   "type": "cave",
+   "size": "cave",
+   "where": "Zbocze nad Przełęczą Wichrów",
+   "ref_px": [
+    870,
+    100
+   ],
+   "px": [
+    891.5,
+    101.0
+   ],
+   "ground_m": 6.14,
+   "facing_deg": -91.2
+  },
+  {
+   "code": "J-02",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Twierdzy Orłów",
+   "ref_px": [
+    1015,
+    110
+   ],
+   "px": [
+    985.0,
+    135.0
+   ],
+   "ground_m": 73.19,
+   "facing_deg": -101.9
+  },
+  {
+   "code": "J-03",
+   "type": "cave",
+   "size": "cave",
+   "where": "Pod Warownią Podniebną",
+   "ref_px": [
+    1070,
+    190
+   ],
+   "px": [
+    1060.0,
+    220.0
+   ],
+   "ground_m": 48.35,
+   "facing_deg": 36.0
+  },
+  {
+   "code": "J-04",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Kryształowych Grotach",
+   "ref_px": [
+    885,
+    290
+   ],
+   "px": [
+    860.2,
+    302.0
+   ],
+   "ground_m": 13.7,
+   "facing_deg": -58.3
+  },
+  {
+   "code": "J-05",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Srebrnych Labiryntach",
+   "ref_px": [
+    940,
+    350
+   ],
+   "px": [
+    965.0,
+    375.0
+   ],
+   "ground_m": 33.61,
+   "facing_deg": 129.4
+  },
+  {
+   "code": "J-06",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Zapomnianym Tunelu",
+   "ref_px": [
+    1000,
+    400
+   ],
+   "px": [
+    1030.0,
+    390.0
+   ],
+   "ground_m": 24.99,
+   "facing_deg": -16.3
+  },
+  {
+   "code": "J-07",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Smoczych Czeluściach",
+   "ref_px": [
+    1060,
+    370
+   ],
+   "px": [
+    1050.0,
+    335.0
+   ],
+   "ground_m": 16.09,
+   "facing_deg": -46.5
+  },
+  {
+   "code": "J-08",
+   "type": "cave",
+   "size": "cave",
+   "where": "Na południowym zboczu Gór Smoczych",
+   "ref_px": [
+    990,
+    300
+   ],
+   "px": [
+    975.0,
+    345.0
+   ],
+   "ground_m": 79.96,
+   "facing_deg": 38.0
+  },
+  {
+   "code": "J-09",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Ukrytej Grocie",
+   "ref_px": [
+    1000,
+    265
+   ],
+   "px": [
+    1030.0,
+    250.0
+   ],
+   "ground_m": 111.35,
+   "facing_deg": 22.2
+  },
+  {
+   "code": "J-10",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Osadzie Leśnej",
+   "ref_px": [
+    755,
+    265
+   ],
+   "px": [
+    775.0,
+    290.0
+   ],
+   "ground_m": 11.26,
+   "facing_deg": -88.8
+  },
+  {
+   "code": "J-11",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Jaskini Kryształów",
+   "ref_px": [
+    430,
+    405
+   ],
+   "px": [
+    400.0,
+    425.0
+   ],
+   "ground_m": 10.22,
+   "facing_deg": -41.5
+  },
+  {
+   "code": "J-12",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Kurhanach Przodków",
+   "ref_px": [
+    300,
+    415
+   ],
+   "px": [
+    330.0,
+    440.0
+   ],
+   "ground_m": 11.07,
+   "facing_deg": -137.8
+  },
+  {
+   "code": "J-13",
+   "type": "cave",
+   "size": "cave",
+   "where": "Nad Błękitnym Rozwidleniem",
+   "ref_px": [
+    640,
+    265
+   ],
+   "px": [
+    655.0,
+    220.0
+   ],
+   "ground_m": 5.17,
+   "facing_deg": 150.4
+  },
+  {
+   "code": "J-14",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Dolnych Młynach",
+   "ref_px": [
+    560,
+    280
+   ],
+   "px": [
+    535.0,
+    310.0
+   ],
+   "ground_m": 9.36,
+   "facing_deg": 76.3
+  },
+  {
+   "code": "J-15",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Zaginionej Świątyni Cieni",
+   "ref_px": [
+    500,
+    500
+   ],
+   "px": [
+    470.0,
+    525.0
+   ],
+   "ground_m": 113.61,
+   "facing_deg": -139.5
+  },
+  {
+   "code": "J-16",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Zatopionych Grotach",
+   "ref_px": [
+    720,
+    470
+   ],
+   "px": [
+    750.0,
+    448.0
+   ],
+   "ground_m": 10.71,
+   "facing_deg": 132.8
+  },
+  {
+   "code": "J-17",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Przystani Rzecznej",
+   "ref_px": [
+    730,
+    340
+   ],
+   "px": [
+    707.0,
+    375.0
+   ],
+   "ground_m": 11.04,
+   "facing_deg": 176.8
+  },
+  {
+   "code": "J-18",
+   "type": "cave",
+   "size": "cave",
+   "where": "Nad Zapomnianymi Podziemiami",
+   "ref_px": [
+    540,
+    435
+   ],
+   "px": [
+    563.0,
+    410.0
+   ],
+   "ground_m": 12.8,
+   "facing_deg": 175.1
+  },
+  {
+   "code": "J-19",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Ruinach Starej Wieży",
+   "ref_px": [
+    640,
+    380
+   ],
+   "px": [
+    595.0,
+    405.0
+   ],
+   "ground_m": 11.45,
+   "facing_deg": -45.2
+  },
+  {
+   "code": "J-20",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Głębinach Wieczności",
+   "ref_px": [
+    520,
+    625
+   ],
+   "px": [
+    555.0,
+    640.0
+   ],
+   "ground_m": 36.37,
+   "facing_deg": 47.3
+  },
+  {
+   "code": "J-21",
+   "type": "cave",
+   "size": "cave",
+   "where": "Nad Podziemnym Jeziorem Głębokim",
+   "ref_px": [
+    635,
+    485
+   ],
+   "px": [
+    645.0,
+    445.0
+   ],
+   "ground_m": 6.53,
+   "facing_deg": 94.8
+  },
+  {
+   "code": "J-22",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Labiryncie Jaskiń (zachodnim)",
+   "ref_px": [
+    505,
+    570
+   ],
+   "px": [
+    470.0,
+    560.0
+   ],
+   "ground_m": 128.99,
+   "facing_deg": 144.9
+  },
+  {
+   "code": "J-23",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Labiryncie Jaskiń (wschodnim)",
+   "ref_px": [
+    585,
+    600
+   ],
+   "px": [
+    605.0,
+    575.0
+   ],
+   "ground_m": 124.33,
+   "facing_deg": 55.9
+  },
+  {
+   "code": "J-24",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Osadzie Mostowej",
+   "ref_px": [
+    400,
+    610
+   ],
+   "px": [
+    425.0,
+    580.0
+   ],
+   "ground_m": 18.15,
+   "facing_deg": 145.8
+  },
+  {
+   "code": "J-25",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Labiryncie Maukłari",
+   "ref_px": [
+    650,
+    590
+   ],
+   "px": [
+    675.0,
+    605.0
+   ],
+   "ground_m": 25.5,
+   "facing_deg": 42.2
+  },
+  {
+   "code": "J-26",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Jaskini Szeptów",
+   "ref_px": [
+    1035,
+    505
+   ],
+   "px": [
+    1010.0,
+    530.0
+   ],
+   "ground_m": 7.64,
+   "facing_deg": 1.2
+  },
+  {
+   "code": "J-27",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Kręgu Pradawnych",
+   "ref_px": [
+    930,
+    520
+   ],
+   "px": [
+    895.0,
+    540.0
+   ],
+   "ground_m": 9.83,
+   "facing_deg": -82.9
+  },
+  {
+   "code": "J-28",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Sztolni Pradawnych",
+   "ref_px": [
+    910,
+    445
+   ],
+   "px": [
+    875.0,
+    440.0
+   ],
+   "ground_m": 10.61,
+   "facing_deg": 170.1
+  },
+  {
+   "code": "J-29",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Jeziorze Lazurowym",
+   "ref_px": [
+    790,
+    560
+   ],
+   "px": [
+    737.0,
+    600.2
+   ],
+   "ground_m": 4.15,
+   "facing_deg": -46.5
+  },
+  {
+   "code": "J-30",
+   "type": "cave",
+   "size": "cave",
+   "where": "Przy Strażnicy Granicznej",
+   "ref_px": [
+    1065,
+    455
+   ],
+   "px": [
+    1075.0,
+    490.0
+   ],
+   "ground_m": 6.13,
+   "facing_deg": 89.7
+  }
+ ]
+}

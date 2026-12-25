@@ -1,0 +1,2805 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/start_region_world.gd" id="1_d7l4j"]
+[ext_resource type="Script" path="res://scripts/world/terra_incognita_terrain.gd" id="2_nrf3m"]
+[ext_resource type="Terrain3DMaterial" path="res://data/terrain/start_region/terrain_material.tres" id="3_g6lrh"]
+[ext_resource type="Terrain3DAssets" path="res://data/terrain/start_region/terrain_assets.tres" id="4_gt7us"]
+[ext_resource type="Material" path="res://materials/water.tres" id="5_cdt24"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/smoke_chimney.res" id="6_ge6no"]
+[ext_resource type="PackedScene" path="res://assets/models/structures/village_lantern.glb" id="7_1lth1"]
+[ext_resource type="PackedScene" path="res://assets/models/structures/standing_torch.glb" id="8_g4hej"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-02.res" id="9_q8877"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-03.res" id="10_wkgxp"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-05.res" id="11_gwt7o"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-06.res" id="12_2t05f"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-07.res" id="13_jxb6o"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-11.res" id="14_iynqd"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_M-12.res" id="15_qi653"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_Z-03.res" id="16_fyavu"]
+[ext_resource type="PackedScene" path="res://assets/terrain3d/models/RockA.tscn" id="17_88xov"]
+[ext_resource type="PackedScene" path="res://assets/terrain3d/models/RockB.tscn" id="18_qe8x6"]
+[ext_resource type="PackedScene" path="res://assets/terrain3d/models/RockC.tscn" id="19_l3s4a"]
+[ext_resource type="PackedScene" path="res://assets/terrain3d/models/CrystalC.tscn" id="20_xrxx3"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-04.res" id="21_hvbsr"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-10.res" id="22_et4sg"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-13.res" id="23_7cadl"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-16.res" id="24_jki16"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-19.res" id="25_is8ej"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-21.res" id="26_57j3w"]
+[ext_resource type="ArrayMesh" path="res://scenes/world/baked_start_region/loc_J-28.res" id="27_62woa"]
+[ext_resource type="Script" path="res://scripts/world/world_bake.gd" id="28_vt2kv"]
+[ext_resource type="Script" path="res://scripts/world/start_region_tool.gd" id="29_gpop0"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="30_wmmpn"]
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="31_515we"]
+[ext_resource type="PackedScene" path="res://scenes/ui/basic_hud.tscn" id="32_cenni"]
+[ext_resource type="Script" path="res://scripts/ui/basic_hud.gd" id="33_cpdwl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_map_overlay.tscn" id="34_1cw7p"]
+[ext_resource type="Script" path="res://scripts/ui/world_map_overlay.gd" id="35_e4fqd"]
+[ext_resource type="PackedScene" path="res://assets/models/structures/ala_sol_monastery.glb" id="36_iiq4v"]
+[ext_resource type="Script" path="res://scripts/world/training_arena.gd" id="37_arena"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3q26r"]
+material = ExtResource("5_cdt24")
+size = Vector2(4096, 4096)
+subdivide_width = 32
+subdivide_depth = 32
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gnro"]
+size = Vector3(7.356395, 4.5361657, 4.7663326)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwhbn"]
+size = Vector3(7.020024, 4.4451056, 5.47604)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fk131"]
+size = Vector3(4.6555734, 3.8846974, 4.9226356)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nphwo"]
+size = Vector3(5.218331, 4.0909486, 4.8556)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cse1o"]
+size = Vector3(7.3640203, 3.654141, 5.4232187)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qbqgj"]
+size = Vector3(6.494987, 3.969952, 5.7577143)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wtdog"]
+size = Vector3(4.878364, 4.6976213, 4.399064)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_egopx"]
+size = Vector3(7.571497, 5.2230144, 5.627283)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7a8jy"]
+size = Vector3(8.122279, 3.652883, 4.1897097)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bmgha"]
+size = Vector3(6.913274, 4.9151697, 4.567586)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2tgy"]
+size = Vector3(5.1963115, 4.6446643, 4.7932158)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ber2"]
+size = Vector3(5.5148907, 4.511524, 4.4690285)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_67cdb"]
+size = Vector3(5.509204, 4.266783, 6.2594333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o7cx2"]
+size = Vector3(8.182217, 3.9517217, 4.2592754)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8hhw"]
+size = Vector3(5.2027626, 5.3298545, 5.016)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ioloq"]
+size = Vector3(5.505656, 3.796732, 5.1774445)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ydx2"]
+size = Vector3(7.120248, 4.4940076, 5.513451)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmn3u"]
+size = Vector3(7.972658, 4.4320903, 5.371796)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10ta8"]
+size = Vector3(5.0785584, 3.869512, 4.0813775)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5colo"]
+size = Vector3(5.1700563, 3.9488797, 4.6852145)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ufuk"]
+size = Vector3(8.098148, 5.4925947, 5.754133)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f0bnr"]
+size = Vector3(5.5042076, 5.1461864, 5.379583)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ivjnn"]
+size = Vector3(7.0816483, 5.588141, 4.561818)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8jrl8"]
+size = Vector3(5.18054, 4.120115, 4.5757537)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52fkl"]
+size = Vector3(5.9529786, 3.9063797, 4.118431)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_duusu"]
+size = Vector3(5.114815, 3.760391, 4.5524035)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q14n5"]
+size = Vector3(8.843223, 4.37011, 4.23953)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwgnp"]
+size = Vector3(8.080572, 5.008195, 4.9824734)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p6pxg"]
+size = Vector3(5.8855376, 4.7653666, 4.856414)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crvvb"]
+size = Vector3(8.557572, 5.5858502, 5.1813335)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e7uav"]
+size = Vector3(7.6315365, 4.1899776, 4.0086656)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bjcgs"]
+size = Vector3(6.6447535, 4.4123945, 4.4803004)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_53sbf"]
+size = Vector3(4.830133, 3.9917326, 5.5515327)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_am3xd"]
+size = Vector3(6.668506, 4.099118, 5.599724)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eg6va"]
+size = Vector3(6.403449, 4.2892323, 5.308154)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xpe66"]
+size = Vector3(6.285471, 4.176819, 5.388368)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7focg"]
+size = Vector3(5.6328573, 3.8275914, 6.4754467)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arjkw"]
+size = Vector3(5.7948833, 4.4221363, 4.5817924)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ubh5s"]
+size = Vector3(6.6337476, 4.102543, 4.8617635)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_osyjr"]
+size = Vector3(5.1358438, 4.280025, 4.7950635)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0j8km"]
+size = Vector3(6.3206687, 3.82349, 5.091677)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ds4vk"]
+size = Vector3(5.14629, 4.0694394, 5.657503)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xxxex"]
+size = Vector3(6.1851044, 3.4860525, 4.5217505)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cbkrc"]
+size = Vector3(6.6677775, 4.4023256, 6.4647613)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nxp6h"]
+size = Vector3(5.1007705, 4.3142357, 4.861632)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jojxi"]
+size = Vector3(5.1443553, 4.5826716, 4.9731884)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6kxc"]
+size = Vector3(6.890955, 3.552109, 4.431488)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4jh05"]
+size = Vector3(5.6986513, 3.6758842, 5.9030113)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cnim6"]
+size = Vector3(7.3003073, 4.7040997, 4.657799)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3fwj7"]
+size = Vector3(4.7093453, 4.385031, 4.1930366)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m1ih3"]
+size = Vector3(5.5710416, 4.517222, 4.5806637)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u540u"]
+size = Vector3(6.513902, 3.7843015, 6.2319565)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhkck"]
+size = Vector3(5.0319057, 3.504053, 6.3576927)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_730vj"]
+size = Vector3(4.896404, 3.9533942, 5.4589243)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_af112"]
+size = Vector3(5.6834097, 3.931386, 6.296587)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t7hwm"]
+size = Vector3(4.923325, 4.420386, 5.8329144)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_577wc"]
+size = Vector3(5.4977603, 4.145949, 5.307005)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6gw35"]
+size = Vector3(26, 8.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jd4le"]
+size = Vector3(26, 8.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4jx0"]
+size = Vector3(11, 8.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d78og"]
+size = Vector3(11, 8.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tlvpx"]
+size = Vector3(26, 8.7, 1.9)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1gpnf"]
+height = 12.9
+radius = 2.85
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sg5n7"]
+height = 12.9
+radius = 2.85
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bxkya"]
+height = 12.9
+radius = 2.85
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kbpkb"]
+height = 12.9
+radius = 2.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e7iah"]
+size = Vector3(9.4, 16, 9.4)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8ar1e"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mexyx"]
+height = 2.16
+radius = 0.55
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yq87p"]
+height = 4.0
+radius = 1.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ctgsy"]
+size = Vector3(19.400002, 2, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j6jbh"]
+size = Vector3(114.207306, 6, 5.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t6kuh"]
+size = Vector3(129.78589, 30, 74.26038)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_br6b3"]
+size = Vector3(9.6, 40, 9.6)
+
+[node name="StartRegion" type="Node3D" unique_id=588077709]
+script = ExtResource("1_d7l4j")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1093529588]
+transform = Transform3D(0.848048, -0.303949, 0.434084, 0, 0.819152, 0.573576, -0.529919, -0.48642, 0.69468, 0, 200, 0)
+light_color = Color(0.95, 0.93, 0.9, 1)
+light_energy = 1.15
+light_volumetric_fog_energy = 1.45
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.4
+shadow_opacity = 0.9
+shadow_blur = 1.6
+directional_shadow_blend_splits = true
+
+[node name="SkyBounceFill" type="DirectionalLight3D" parent="." unique_id=1118480082]
+transform = Transform3D(-0.866025, 0.353553, -0.353553, 0, 0.707107, 0.707107, 0.5, 0.612372, -0.612372, 0, 120, 0)
+light_color = Color(0.58, 0.7, 0.88, 1)
+light_energy = 0.3
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1020255984]
+script = ExtResource("2_nrf3m")
+scene_mode = true
+
+[node name="Terrain3D" type="Terrain3D" parent="Terrain" unique_id=787157460]
+data_directory = "res://data/terrain/start_region"
+material = ExtResource("3_g6lrh")
+assets = ExtResource("4_gt7us")
+collision_mode = 3
+vertex_spacing = 2.001955
+displacement_sharpness = 0.5
+free_editor_textures = false
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Water" type="MeshInstance3D" parent="Terrain" unique_id=509578752]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_3q26r")
+
+[node name="LokacjeZapisane" type="Node3D" parent="." unique_id=1847480124]
+
+[node name="M-02" type="Marker3D" parent="LokacjeZapisane" unique_id=1820299606 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231.29478, 6.206136, -152.99399)
+metadata/code = "M-02"
+metadata/type = "town"
+metadata/size = "town"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-02" unique_id=1370218260]
+
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=120838586]
+transform = Transform3D(0.80973077, 0, -0.5868015, 0, 1, 0, 0.5868015, 0, 0.80973077, 10.888599, 1.0574539, -9.823051)
+shape = SubResource("BoxShape3D_7gnro")
+
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=117214894]
+transform = Transform3D(-0.99922043, 0, -0.039478444, 0, 1, 0, 0.039478444, 0, -0.99922043, 0.31644613, 1.8153628, 12.279938)
+shape = SubResource("BoxShape3D_cwhbn")
+
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=1783564733]
+transform = Transform3D(0.07270979, 0, 0.99735314, 0, 1, 0, -0.99735314, 0, 0.07270979, -10.283621, 1.5840777, -1.416374)
+shape = SubResource("BoxShape3D_fk131")
+
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=1999703546]
+transform = Transform3D(-0.1668344, 0, -0.9859849, 0, 1, 0, 0.9859849, 0, -0.1668344, 11.270782, 0.5531473, 0.651798)
+shape = SubResource("BoxShape3D_nphwo")
+
+[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=1851392039]
+transform = Transform3D(-0.6489377, 0, 0.76084155, 0, 1, 0, -0.76084155, 0, -0.6489377, -10.130111, 1.4687995, 18.033012)
+shape = SubResource("BoxShape3D_cse1o")
+
+[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=1006154282]
+transform = Transform3D(0.91250116, 0, 0.40907413, 0, 1, 0, -0.40907413, 0, 0.91250116, -5.2090015, 1.626705, -10.891463)
+shape = SubResource("BoxShape3D_qbqgj")
+
+[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="LokacjeZapisane/M-02/Body" unique_id=1729973029]
+transform = Transform3D(-0.10681815, 0, -0.99427855, 0, 1, 0, 0.99427855, 0, -0.10681815, 19.689184, -2.6999912, 4.582689)
+shape = SubResource("BoxShape3D_wtdog")
+
+[node name="ChimneySmoke_0" type="MeshInstance3D" parent="LokacjeZapisane/M-02" unique_id=938624614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.76571, 6.6536083, -9.404545)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_1" type="MeshInstance3D" parent="LokacjeZapisane/M-02" unique_id=765782199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.034528, 8.246687, 13.088907)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-02" unique_id=1276422266]
+transform = Transform3D(0.59257936, 0, 0.8055121, 0, 1, 0, -0.8055121, 0, 0.59257936, -4.833072, -0.078271024, -3.5554762)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-02/Light_Lantern_0" unique_id=339657272 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-02/Light_Lantern_0" unique_id=1310697412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-02" unique_id=54069722]
+transform = Transform3D(0.8055121, 0, -0.59257936, 0, 1, 0, 0.59257936, 0, 0.8055121, 3.5554762, -0.30849376, -4.833072)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-02/Light_Lantern_1" unique_id=1221748504 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-02/Light_Lantern_1" unique_id=1618957154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-02" unique_id=298870871]
+transform = Transform3D(-0.59257936, 0, -0.8055121, 0, 1, 0, 0.8055121, 0, -0.59257936, 4.833072, -0.43190232, 3.5554762)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-02/Light_Lantern_2" unique_id=1536395453 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-02/Light_Lantern_2" unique_id=1056287944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-02" unique_id=888310753]
+transform = Transform3D(-0.8055121, 0, 0.59257936, 0, 1, 0, -0.59257936, 0, -0.8055121, -3.5554762, -0.078271024, 4.833072)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-02/Light_Lantern_3" unique_id=782519540 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-02/Light_Lantern_3" unique_id=741525141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-02" unique_id=384049623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9998217, -0.6132949, -10.874413)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-02/Light_Torch_0" unique_id=1339923927 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-02/Light_Torch_0" unique_id=1300699638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-02" unique_id=1341238639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9998217, -0.078271024, 10.874413)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-02/Light_Torch_1" unique_id=1431393349 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-02/Light_Torch_1" unique_id=1018602665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-02" unique_id=186591164]
+visibility_range_end = 1400.0
+mesh = ExtResource("9_q8877")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-02" unique_id=735356779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-02"
+font_size = 48
+
+[node name="M-03" type="Marker3D" parent="LokacjeZapisane" unique_id=237109107 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.64479, 1.7892072, -152.52557)
+metadata/code = "M-03"
+metadata/type = "town"
+metadata/size = "city"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-03" unique_id=693996271]
+
+[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1649821472]
+transform = Transform3D(0.47732, 0, -0.8787296, 0, 1, 0, 0.8787296, 0, 0.47732, 11.874016, -0.18171072, -8.713067)
+shape = SubResource("BoxShape3D_egopx")
+
+[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1421695767]
+transform = Transform3D(-0.81236404, 0, -0.5831506, 0, 1, 0, 0.5831506, 0, -0.81236404, 4.764777, 1.4366612, 15.789716)
+shape = SubResource("BoxShape3D_7a8jy")
+
+[node name="@CollisionShape3D@11" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=767284496]
+transform = Transform3D(0.4107714, 0, 0.9117384, 0, 1, 0, -0.9117384, 0, 0.4107714, -13.663922, -0.39463687, -6.6172414)
+shape = SubResource("BoxShape3D_bmgha")
+
+[node name="@CollisionShape3D@12" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=231840879]
+transform = Transform3D(-0.226485, 0, -0.97401464, 0, 1, 0, 0.97401464, 0, -0.226485, 28.967875, -0.32931542, 8.849469)
+shape = SubResource("BoxShape3D_h2tgy")
+
+[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1211610407]
+transform = Transform3D(-0.15038753, 0, 0.98862714, 0, 1, 0, -0.98862714, 0, -0.15038753, -21.95379, -0.5964596, 5.7138104)
+shape = SubResource("BoxShape3D_4ber2")
+
+[node name="@CollisionShape3D@14" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1097079742]
+transform = Transform3D(0.93173623, 0, -0.36313578, 0, 1, 0, 0.36313578, 0, 0.93173623, 15.712175, -0.7188301, -23.039818)
+shape = SubResource("BoxShape3D_67cdb")
+
+[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1248149190]
+transform = Transform3D(-0.7909511, 0, -0.6118794, 0, 1, 0, 0.6118794, 0, -0.7909511, 17.38704, 1.5501518, 10.883559)
+shape = SubResource("BoxShape3D_o7cx2")
+
+[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1160735138]
+transform = Transform3D(0.40808895, 0, 0.9129422, 0, 1, 0, -0.9129422, 0, 0.40808895, -23.138985, -0.18729448, -13.176656)
+shape = SubResource("BoxShape3D_d8hhw")
+
+[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=446151223]
+transform = Transform3D(0.20048901, 0, -0.979696, 0, 1, 0, 0.979696, 0, 0.20048901, 25.057295, -0.95385575, -13.792864)
+shape = SubResource("BoxShape3D_ioloq")
+
+[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=748791900]
+transform = Transform3D(-0.9999292, 0, -0.01189815, 0, 1, 0, 0.01189815, 0, -0.9999292, 5.7199283, 1.8572235, 30.166952)
+shape = SubResource("BoxShape3D_1ydx2")
+
+[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=1024421164]
+transform = Transform3D(0.9438006, 0, -0.33051533, 0, 1, 0, 0.33051533, 0, 0.9438006, 0.7372871, -0.6361766, -20.416613)
+shape = SubResource("BoxShape3D_gmn3u")
+
+[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=2142776791]
+transform = Transform3D(-0.13884346, 0, -0.99031436, 0, 1, 0, 0.99031436, 0, -0.13884346, 19.82576, -0.91680336, -1.6176759)
+shape = SubResource("BoxShape3D_10ta8")
+
+[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="LokacjeZapisane/M-03/Body" unique_id=183531631]
+transform = Transform3D(-0.019519683, 0, 0.99980944, 0, 1, 0, -0.99980944, 0, -0.019519683, -26.42111, -0.87778187, -4.064001)
+shape = SubResource("BoxShape3D_5colo")
+
+[node name="ChimneySmoke_2" type="MeshInstance3D" parent="LokacjeZapisane/M-03" unique_id=1132007302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.797827, 6.427393, -10.739621)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_3" type="MeshInstance3D" parent="LokacjeZapisane/M-03" unique_id=775116239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7392735, 6.6751547, 15.197524)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_4" type="MeshInstance3D" parent="LokacjeZapisane/M-03" unique_id=869222079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.648687, 5.184193, -8.430182)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=2124365502]
+transform = Transform3D(-0.0010904509, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -0.0010904509, 8.499995, -0.27119526, 0.009269083)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Lantern_0" unique_id=733252731 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Lantern_0" unique_id=1701022133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=2003464080]
+transform = Transform3D(-0.8665701, 0, -0.49905533, 0, 1, 0, 0.49905533, 0, -0.8665701, 4.24197, -0.087473504, 7.365846)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Lantern_1" unique_id=1573492298 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Lantern_1" unique_id=2101257281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=939050996]
+transform = Transform3D(-0.8654796, 0, 0.50094414, 0, 1, 0, -0.50094414, 0, -0.8654796, -4.2580247, -0.08343547, 7.356577)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Lantern_2" unique_id=1523930219 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Lantern_2" unique_id=1017912984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=1369278161]
+transform = Transform3D(0.0010904827, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 0.0010904827, -8.499995, -0.78469014, -0.009269083)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Lantern_3" unique_id=1828609118 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Lantern_3" unique_id=1560216774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_4" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=19728879]
+transform = Transform3D(0.8665701, 0, 0.49905536, 0, 1, 0, -0.49905536, 0, 0.8665701, -4.24197, -1.3245208, -7.365846)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Lantern_4" unique_id=1938080506 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Lantern_4" unique_id=445343375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_5" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=1037296735]
+transform = Transform3D(0.86547965, 0, -0.5009441, 0, 1, 0, 0.5009441, 0, 0.86547965, 4.2580247, -0.82992786, -7.356577)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Lantern_5" unique_id=558635642 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Lantern_5" unique_id=1957262779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=1043533436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.067203, -0.08753975, 13.095733)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Torch_0" unique_id=949377354 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Torch_0" unique_id=646680665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-03" unique_id=519790845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.095733, -0.12357247, 13.067203)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-03/Light_Torch_1" unique_id=37186183 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-03/Light_Torch_1" unique_id=1485944322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-03" unique_id=1143712557]
+visibility_range_end = 1400.0
+mesh = ExtResource("10_wkgxp")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-03" unique_id=1372920250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-03"
+font_size = 48
+
+[node name="M-05" type="Marker3D" parent="LokacjeZapisane" unique_id=1044055522 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.397484, 10.958834, 31.552542)
+metadata/code = "M-05"
+metadata/type = "town"
+metadata/size = "city"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-05" unique_id=2137332812]
+
+[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=2106207810]
+transform = Transform3D(-0.88826483, 0, -0.45933163, 0, 1, 0, 0.45933163, 0, -0.88826483, 2.6350849, 2.3462973, 15.532413)
+shape = SubResource("BoxShape3D_5ufuk")
+
+[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=1116689861]
+transform = Transform3D(-0.14873537, 0, 0.98887706, 0, 1, 0, -0.98887706, 0, -0.14873537, -27.658041, 2.173093, -1.7906634)
+shape = SubResource("BoxShape3D_f0bnr")
+
+[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=687510777]
+transform = Transform3D(-0.08641899, 0, -0.99625885, 0, 1, 0, 0.99625885, 0, -0.08641899, 29.410963, 2.3940704, 6.3342237)
+shape = SubResource("BoxShape3D_ivjnn")
+
+[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=1641469005]
+transform = Transform3D(-0.7808588, 0, 0.6247075, 0, 1, 0, -0.6247075, 0, -0.7808588, -15.955902, 1.6600574, 17.558477)
+shape = SubResource("BoxShape3D_8jrl8")
+
+[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=313799159]
+transform = Transform3D(0.6109212, 0, 0.7916914, 0, 1, 0, -0.7916914, 0, 0.6109212, -7.7435575, 1.5531899, -12.87021)
+shape = SubResource("BoxShape3D_52fkl")
+
+[node name="@CollisionShape3D@27" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=910607871]
+transform = Transform3D(-0.90892303, 0, -0.41696396, 0, 1, 0, 0.41696396, 0, -0.90892303, 8.471865, 1.5107259, 27.368307)
+shape = SubResource("BoxShape3D_duusu")
+
+[node name="@CollisionShape3D@28" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=694508104]
+transform = Transform3D(-0.29146588, 0, 0.95658123, 0, 1, 0, -0.95658123, 0, -0.29146588, -14.558731, 1.785055, -0.61058605)
+shape = SubResource("BoxShape3D_q14n5")
+
+[node name="@CollisionShape3D@29" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=1153115803]
+transform = Transform3D(0.7730328, 0, -0.63436604, 0, 1, 0, 0.63436604, 0, 0.7730328, 7.8152137, 2.1040974, -22.659618)
+shape = SubResource("BoxShape3D_iwgnp")
+
+[node name="@CollisionShape3D@30" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=1961476575]
+transform = Transform3D(-0.9624761, 0, 0.2713666, 0, 1, 0, -0.2713666, 0, -0.9624761, -7.056176, 1.9826833, 24.868814)
+shape = SubResource("BoxShape3D_p6pxg")
+
+[node name="@CollisionShape3D@31" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=594409666]
+transform = Transform3D(0.38006696, 0, 0.92495894, 0, 1, 0, -0.92495894, 0, 0.38006696, -25.43248, 2.392925, -15.06546)
+shape = SubResource("BoxShape3D_crvvb")
+
+[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=1749864475]
+transform = Transform3D(0.16948655, 0, -0.9855325, 0, 1, 0, 0.9855325, 0, 0.16948655, 21.52159, 1.6949888, -3.3920922)
+shape = SubResource("BoxShape3D_e7uav")
+
+[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="LokacjeZapisane/M-05/Body" unique_id=418350956]
+transform = Transform3D(-0.5504991, 0, 0.83483577, 0, 1, 0, -0.83483577, 0, -0.5504991, -25.894133, 1.8061973, 15.423453)
+shape = SubResource("BoxShape3D_bjcgs")
+
+[node name="ChimneySmoke_5" type="MeshInstance3D" parent="LokacjeZapisane/M-05" unique_id=1978213896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3315817, 8.606895, 17.24294)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_6" type="MeshInstance3D" parent="LokacjeZapisane/M-05" unique_id=475638558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.70568, 7.8933268, -2.9689584)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_7" type="MeshInstance3D" parent="LokacjeZapisane/M-05" unique_id=214190101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.285, 8.6496105, 4.704063)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=1472150477]
+transform = Transform3D(0.25127107, 0, 0.9679168, 0, 1, 0, -0.9679168, 0, 0.25127107, -8.227292, -0.12, -2.1358047)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Lantern_0" unique_id=1177875406 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Lantern_0" unique_id=1424715955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=1277558805]
+transform = Transform3D(0.96387607, 0, 0.2663512, 0, 1, 0, -0.2663512, 0, 0.96387607, -2.2639852, -0.12, -8.192946)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Lantern_1" unique_id=1258372601 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Lantern_1" unique_id=1340968774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=1012432019]
+transform = Transform3D(0.71260494, 0, -0.70156556, 0, 1, 0, 0.70156556, 0, 0.71260494, 5.9633074, -0.12, -6.057142)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Lantern_2" unique_id=2079396071 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Lantern_2" unique_id=391095669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=1630413668]
+transform = Transform3D(-0.25127116, 0, -0.9679167, 0, 1, 0, 0.9679167, 0, -0.25127116, 8.227292, -0.12, 2.1358047)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Lantern_3" unique_id=728611607 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Lantern_3" unique_id=1028784342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_4" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=597852072]
+transform = Transform3D(-0.963876, 0, -0.26635125, 0, 1, 0, 0.26635125, 0, -0.963876, 2.2639852, -0.12, 8.192946)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Lantern_4" unique_id=1785203484 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Lantern_4" unique_id=1309891482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_5" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=1811149869]
+transform = Transform3D(-0.7126049, 0, 0.70156556, 0, 1, 0, -0.70156556, 0, -0.7126049, -5.9633074, -0.12, 6.057142)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Lantern_5" unique_id=678628591 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Lantern_5" unique_id=121676046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=2050210356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.374783, -0.12, -15.948776)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Torch_0" unique_id=186232285 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Torch_0" unique_id=2143872940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=1015855703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.948776, -0.12, -9.374783)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Torch_1" unique_id=1569751660 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Torch_1" unique_id=1934068158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_2" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=515106471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.374783, -0.12, 15.948776)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Torch_2" unique_id=2122413290 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Torch_2" unique_id=1835268200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_3" type="Node3D" parent="LokacjeZapisane/M-05" unique_id=461201828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.948776, -0.12, 9.374783)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-05/Light_Torch_3" unique_id=26147823 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-05/Light_Torch_3" unique_id=2062549997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-05" unique_id=1811695070]
+visibility_range_end = 1400.0
+mesh = ExtResource("11_gwt7o")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-05" unique_id=450720477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-05"
+font_size = 48
+
+[node name="M-06" type="Marker3D" parent="LokacjeZapisane" unique_id=932110824 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.69905, 9.145427, 62.1542)
+metadata/code = "M-06"
+metadata/type = "town"
+metadata/size = "town"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-06" unique_id=378700466]
+
+[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=842296931]
+transform = Transform3D(-0.98885596, 0, -0.14887558, 0, 1, 0, 0.14887558, 0, -0.98885596, -2.554146, 1.5958663, 12.978237)
+shape = SubResource("BoxShape3D_53sbf")
+
+[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=1931434806]
+transform = Transform3D(0.8279342, 0, 0.5608252, 0, 1, 0, -0.5608252, 0, 0.8279342, -14.173651, 1.5579231, -14.033569)
+shape = SubResource("BoxShape3D_am3xd")
+
+[node name="@CollisionShape3D@36" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=651025488]
+transform = Transform3D(-0.220353, 0, -0.9754202, 0, 1, 0, 0.9754202, 0, -0.220353, 10.453142, 1.7446162, 1.9350501)
+shape = SubResource("BoxShape3D_eg6va")
+
+[node name="@CollisionShape3D@37" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=176661276]
+transform = Transform3D(-0.6495338, 0, 0.76033276, 0, 1, 0, -0.76033276, 0, -0.6495338, -14.947879, 1.6405698, 12.162049)
+shape = SubResource("BoxShape3D_xpe66")
+
+[node name="@CollisionShape3D@38" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=566950687]
+transform = Transform3D(0.9622999, 0, -0.27199075, 0, 1, 0, 0.27199075, 0, 0.9622999, 3.3887758, 1.5137957, -13.743709)
+shape = SubResource("BoxShape3D_7focg")
+
+[node name="@CollisionShape3D@39" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=387742637]
+transform = Transform3D(-0.54406905, 0, -0.83904046, 0, 1, 0, 0.83904046, 0, -0.54406905, 13.857695, 1.8110682, 13.0540285)
+shape = SubResource("BoxShape3D_arjkw")
+
+[node name="@CollisionShape3D@40" type="CollisionShape3D" parent="LokacjeZapisane/M-06/Body" unique_id=1963248843]
+transform = Transform3D(0.11832343, 0, 0.9929751, 0, 1, 0, -0.9929751, 0, 0.11832343, -12.575015, 1.6512715, -2.0204985)
+shape = SubResource("BoxShape3D_ubh5s")
+
+[node name="ChimneySmoke_8" type="MeshInstance3D" parent="LokacjeZapisane/M-06" unique_id=61411039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2755946, 7.763312, 13.684002)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_9" type="MeshInstance3D" parent="LokacjeZapisane/M-06" unique_id=497924045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.001186, 6.8005333, -13.877794)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-06" unique_id=314230084]
+transform = Transform3D(0.69094044, 0, 0.7229117, 0, 1, 0, -0.7229117, 0, 0.69094044, -4.33747, -0.12, -4.1456428)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-06/Light_Lantern_0" unique_id=1732842644 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-06/Light_Lantern_0" unique_id=705395721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-06" unique_id=1827299607]
+transform = Transform3D(0.72291166, 0, -0.69094044, 0, 1, 0, 0.69094044, 0, 0.72291166, 4.1456428, -0.12, -4.33747)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-06/Light_Lantern_1" unique_id=916614434 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-06/Light_Lantern_1" unique_id=1463214347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-06" unique_id=1791406581]
+transform = Transform3D(-0.69094044, 0, -0.72291166, 0, 1, 0, 0.72291166, 0, -0.69094044, 4.33747, -0.12, 4.1456428)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-06/Light_Lantern_2" unique_id=1327460002 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-06/Light_Lantern_2" unique_id=1459834248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-06" unique_id=847183274]
+transform = Transform3D(-0.72291166, 0, 0.69094044, 0, 1, 0, -0.69094044, 0, -0.72291166, -4.1456428, -0.12, 4.33747)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-06/Light_Lantern_3" unique_id=1140579447 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-06/Light_Lantern_3" unique_id=100067552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-06" unique_id=895873242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.327696, -0.12, -9.759308)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-06/Light_Torch_0" unique_id=1803182607 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-06/Light_Torch_0" unique_id=1434043407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-06" unique_id=141503477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.327696, -0.12, 9.759308)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-06/Light_Torch_1" unique_id=1682547523 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-06/Light_Torch_1" unique_id=820582489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-06" unique_id=1302644645]
+visibility_range_end = 1400.0
+mesh = ExtResource("12_2t05f")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-06" unique_id=1983352935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-06"
+font_size = 48
+
+[node name="M-07" type="Marker3D" parent="LokacjeZapisane" unique_id=1664265009 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.90854, 2.2057152, 197.51949)
+metadata/code = "M-07"
+metadata/type = "town"
+metadata/size = "town"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-07" unique_id=494516819]
+
+[node name="@CollisionShape3D@41" type="CollisionShape3D" parent="LokacjeZapisane/M-07/Body" unique_id=2021781313]
+transform = Transform3D(-0.27238345, 0, -0.9621888, 0, 1, 0, 0.9621888, 0, -0.27238345, 16.839159, -0.6327431, 4.6514463)
+shape = SubResource("BoxShape3D_osyjr")
+
+[node name="@CollisionShape3D@42" type="CollisionShape3D" parent="LokacjeZapisane/M-07/Body" unique_id=1013388083]
+transform = Transform3D(0.20454581, 0, 0.978857, 0, 1, 0, -0.978857, 0, 0.20454581, -10.650099, 1.5235612, 1.4789205)
+shape = SubResource("BoxShape3D_0j8km")
+
+[node name="@CollisionShape3D@43" type="CollisionShape3D" parent="LokacjeZapisane/M-07/Body" unique_id=1245138657]
+transform = Transform3D(0.9896567, 0, 0.14345595, 0, 1, 0, -0.14345595, 0, 0.9896567, -2.7345088, 1.646536, -19.41176)
+shape = SubResource("BoxShape3D_ds4vk")
+
+[node name="@CollisionShape3D@44" type="CollisionShape3D" parent="LokacjeZapisane/M-07/Body" unique_id=1544336433]
+transform = Transform3D(-0.7832645, 0, -0.6216886, 0, 1, 0, 0.6216886, 0, -0.7832645, 5.8650646, -1.5257034, 15.062504)
+shape = SubResource("BoxShape3D_xxxex")
+
+[node name="@CollisionShape3D@45" type="CollisionShape3D" parent="LokacjeZapisane/M-07/Body" unique_id=18588656]
+transform = Transform3D(0.83154196, 0, 0.55546194, 0, 1, 0, -0.55546194, 0, 0.83154196, -14.2611885, 1.8129791, -13.056246)
+shape = SubResource("BoxShape3D_cbkrc")
+
+[node name="@CollisionShape3D@46" type="CollisionShape3D" parent="LokacjeZapisane/M-07/Body" unique_id=1665467903]
+transform = Transform3D(0.42405078, 0, -0.9056384, 0, 1, 0, 0.9056384, 0, 0.42405078, 13.266772, 1.7686813, -12.953745)
+shape = SubResource("BoxShape3D_nxp6h")
+
+[node name="ChimneySmoke_10" type="MeshInstance3D" parent="LokacjeZapisane/M-07" unique_id=1250801408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.913101, 4.543971, 3.6744254)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_11" type="MeshInstance3D" parent="LokacjeZapisane/M-07" unique_id=955384010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.757831, 6.5017824, 2.7971709)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-07" unique_id=176328257]
+transform = Transform3D(0.8943364, 0, -0.44739512, 0, 1, 0, 0.44739512, 0, 0.8943364, 2.6843705, -0.108183734, -5.3660183)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-07/Light_Lantern_0" unique_id=686772694 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-07/Light_Lantern_0" unique_id=1365413788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-07" unique_id=156042927]
+transform = Transform3D(-0.4473952, 0, -0.89433634, 0, 1, 0, 0.89433634, 0, -0.4473952, 5.3660183, -0.36881682, 2.6843705)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-07/Light_Lantern_1" unique_id=1972445404 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-07/Light_Lantern_1" unique_id=2034130281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-07" unique_id=341636335]
+transform = Transform3D(-0.89433634, 0, 0.44739518, 0, 1, 0, -0.44739518, 0, -0.89433634, -2.6843705, -0.20072928, 5.3660183)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-07/Light_Lantern_2" unique_id=1775372834 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-07/Light_Lantern_2" unique_id=610616474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-07" unique_id=1488552784]
+transform = Transform3D(0.44739512, 0, 0.8943364, 0, 1, 0, -0.8943364, 0, 0.44739512, -5.3660183, -0.108183734, -2.6843705)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-07/Light_Lantern_3" unique_id=84039063 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-07/Light_Lantern_3" unique_id=471414764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-07" unique_id=743269897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.073542, -1.9317764, 6.039834)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-07/Light_Torch_0" unique_id=45896380 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-07/Light_Torch_0" unique_id=1383935160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-07" unique_id=2030360522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.073542, -0.108183734, -6.039834)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-07/Light_Torch_1" unique_id=623157132 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-07/Light_Torch_1" unique_id=1177441041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-07" unique_id=348798273]
+visibility_range_end = 1400.0
+mesh = ExtResource("13_jxb6o")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-07" unique_id=1190881563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-07"
+font_size = 48
+
+[node name="M-11" type="Marker3D" parent="LokacjeZapisane" unique_id=2113357393 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.05779, 20.592255, -168.29478)
+metadata/code = "M-11"
+metadata/type = "town"
+metadata/size = "town"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-11" unique_id=668673961]
+
+[node name="@CollisionShape3D@47" type="CollisionShape3D" parent="LokacjeZapisane/M-11/Body" unique_id=1104012447]
+transform = Transform3D(0.023672828, 0, -0.99971974, 0, 1, 0, 0.99971974, 0, 0.023672828, 13.259344, 1.8913358, -4.19112)
+shape = SubResource("BoxShape3D_jojxi")
+
+[node name="@CollisionShape3D@48" type="CollisionShape3D" parent="LokacjeZapisane/M-11/Body" unique_id=1538475998]
+transform = Transform3D(-0.7160758, 0, 0.69802254, 0, 1, 0, -0.69802254, 0, -0.7160758, -9.553732, 1.3760545, 12.480821)
+shape = SubResource("BoxShape3D_d6kxc")
+
+[node name="@CollisionShape3D@49" type="CollisionShape3D" parent="LokacjeZapisane/M-11/Body" unique_id=1179249961]
+transform = Transform3D(0.47025043, 0, 0.882533, 0, 1, 0, -0.882533, 0, 0.47025043, -13.79541, 1.4379421, -10.074001)
+shape = SubResource("BoxShape3D_4jh05")
+
+[node name="@CollisionShape3D@50" type="CollisionShape3D" parent="LokacjeZapisane/M-11/Body" unique_id=853697262]
+transform = Transform3D(-0.8569532, 0, -0.5153942, 0, 1, 0, 0.5153942, 0, -0.8569532, 8.017001, 1.9520499, 7.044099)
+shape = SubResource("BoxShape3D_cnim6")
+
+[node name="@CollisionShape3D@51" type="CollisionShape3D" parent="LokacjeZapisane/M-11/Body" unique_id=525931899]
+transform = Transform3D(-0.13021939, 0, 0.9914852, 0, 1, 0, -0.9914852, 0, -0.13021939, -19.132736, 1.7925156, 2.6986997)
+shape = SubResource("BoxShape3D_3fwj7")
+
+[node name="@CollisionShape3D@52" type="CollisionShape3D" parent="LokacjeZapisane/M-11/Body" unique_id=651258284]
+transform = Transform3D(0.9967999, 0, -0.079937674, 0, 1, 0, 0.079937674, 0, 0.9967999, 0.4574815, 1.858611, -14.218083)
+shape = SubResource("BoxShape3D_m1ih3")
+
+[node name="ChimneySmoke_12" type="MeshInstance3D" parent="LokacjeZapisane/M-11" unique_id=1842313723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.084059, 7.53442, -2.9756577)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_13" type="MeshInstance3D" parent="LokacjeZapisane/M-11" unique_id=1003669061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.864389, 6.775797, 14.142956)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-11" unique_id=1666365511]
+transform = Transform3D(-0.86620915, 0, 0.49968162, 0, 1, 0, -0.49968162, 0, -0.86620915, -2.99809, -0.12, 5.1972547)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-11/Light_Lantern_0" unique_id=551412160 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-11/Light_Lantern_0" unique_id=1535989406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-11" unique_id=405282003]
+transform = Transform3D(0.49968165, 0, 0.86620915, 0, 1, 0, -0.86620915, 0, 0.49968165, -5.1972547, -0.12, -2.99809)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-11/Light_Lantern_1" unique_id=1594394069 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-11/Light_Lantern_1" unique_id=1473213890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-11" unique_id=303640273]
+transform = Transform3D(0.8662091, 0, -0.49968168, 0, 1, 0, 0.49968168, 0, 0.8662091, 2.99809, -0.12, -5.1972547)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-11/Light_Lantern_2" unique_id=409122706 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-11/Light_Lantern_2" unique_id=2108045616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-11" unique_id=1717950154]
+transform = Transform3D(-0.49968162, 0, -0.86620915, 0, 1, 0, 0.86620915, 0, -0.49968162, 5.1972547, -0.12, 2.99809)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-11/Light_Lantern_3" unique_id=473514637 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-11/Light_Lantern_3" unique_id=360301312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-11" unique_id=1992691293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.693823, -0.12, -6.7457027)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-11/Light_Torch_0" unique_id=380153004 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-11/Light_Torch_0" unique_id=1603201803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-11" unique_id=588164066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.693823, -0.12, 6.7457027)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-11/Light_Torch_1" unique_id=1366676512 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-11/Light_Torch_1" unique_id=1077697783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-11" unique_id=1582624683]
+visibility_range_end = 1400.0
+mesh = ExtResource("14_iynqd")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-11" unique_id=634991207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-11"
+font_size = 48
+
+[node name="M-12" type="Marker3D" parent="LokacjeZapisane" unique_id=77928030 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.10826, 13.939044, -38.706287)
+metadata/code = "M-12"
+metadata/type = "town"
+metadata/size = "town"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/M-12" unique_id=1959684507]
+
+[node name="@CollisionShape3D@53" type="CollisionShape3D" parent="LokacjeZapisane/M-12/Body" unique_id=1055622095]
+transform = Transform3D(-0.45200345, 0, 0.8920162, 0, 1, 0, -0.8920162, 0, -0.45200345, -11.369922, 1.4921508, 1.885888)
+shape = SubResource("BoxShape3D_u540u")
+
+[node name="@CollisionShape3D@54" type="CollisionShape3D" parent="LokacjeZapisane/M-12/Body" unique_id=988505205]
+transform = Transform3D(0.7966788, 0, -0.60440296, 0, 1, 0, 0.60440296, 0, 0.7966788, 10.061889, 1.5504315, -17.369656)
+shape = SubResource("BoxShape3D_mhkck")
+
+[node name="@CollisionShape3D@55" type="CollisionShape3D" parent="LokacjeZapisane/M-12/Body" unique_id=603276057]
+transform = Transform3D(-0.41286156, 0, -0.9107938, 0, 1, 0, 0.9107938, 0, -0.41286156, 9.931734, 1.5766971, 6.049285)
+shape = SubResource("BoxShape3D_730vj")
+
+[node name="@CollisionShape3D@56" type="CollisionShape3D" parent="LokacjeZapisane/M-12/Body" unique_id=1560250551]
+transform = Transform3D(0.64340895, 0, 0.76552266, 0, 1, 0, -0.76552266, 0, 0.64340895, -13.143593, 1.565693, -10.142195)
+shape = SubResource("BoxShape3D_af112")
+
+[node name="@CollisionShape3D@57" type="CollisionShape3D" parent="LokacjeZapisane/M-12/Body" unique_id=1362478277]
+transform = Transform3D(0.34341162, 0, -0.939185, 0, 1, 0, 0.939185, 0, 0.34341162, 8.059461, 2.0204942, -6.2874885)
+shape = SubResource("BoxShape3D_t7hwm")
+
+[node name="@CollisionShape3D@58" type="CollisionShape3D" parent="LokacjeZapisane/M-12/Body" unique_id=2098105318]
+transform = Transform3D(-0.74239933, 0, 0.66995764, 0, 1, 0, -0.66995764, 0, -0.74239933, -7.667294, 1.6729745, 13.399088)
+shape = SubResource("BoxShape3D_577wc")
+
+[node name="ChimneySmoke_14" type="MeshInstance3D" parent="LokacjeZapisane/M-12" unique_id=638268689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.552729, 6.5564013, 3.731108)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="ChimneySmoke_15" type="MeshInstance3D" parent="LokacjeZapisane/M-12" unique_id=1710441451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.638821, 7.32452, -17.45015)
+cast_shadow = 0
+visibility_range_end = 220.0
+visibility_range_end_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_ge6no")
+
+[node name="Light_Lantern_0" type="Node3D" parent="LokacjeZapisane/M-12" unique_id=1251788189]
+transform = Transform3D(-0.49443206, 0, -0.86921626, 0, 1, 0, 0.86921626, 0, -0.49443206, 5.2152977, -0.12, 2.9665926)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-12/Light_Lantern_0" unique_id=973140458 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-12/Light_Lantern_0" unique_id=1362869342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_1" type="Node3D" parent="LokacjeZapisane/M-12" unique_id=652195696]
+transform = Transform3D(-0.86921626, 0, 0.49443206, 0, 1, 0, -0.49443206, 0, -0.86921626, -2.9665926, -0.12, 5.2152977)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-12/Light_Lantern_1" unique_id=1311118428 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-12/Light_Lantern_1" unique_id=1457818150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_2" type="Node3D" parent="LokacjeZapisane/M-12" unique_id=1801534281]
+transform = Transform3D(0.4944321, 0, 0.86921626, 0, 1, 0, -0.86921626, 0, 0.4944321, -5.2152977, -0.12, -2.9665926)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-12/Light_Lantern_2" unique_id=143571488 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-12/Light_Lantern_2" unique_id=640856593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Lantern_3" type="Node3D" parent="LokacjeZapisane/M-12" unique_id=1493106904]
+transform = Transform3D(0.86921626, 0, -0.49443206, 0, 1, 0, 0.49443206, 0, 0.86921626, 2.9665926, -0.12, -5.2152977)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/M-12/Light_Lantern_3" unique_id=874446841 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-12/Light_Lantern_3" unique_id=1820743474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_Torch_0" type="Node3D" parent="LokacjeZapisane/M-12" unique_id=472973034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.674833, -0.12, 11.73442)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-12/Light_Torch_0" unique_id=316356791 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-12/Light_Torch_0" unique_id=1530536659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_Torch_1" type="Node3D" parent="LokacjeZapisane/M-12" unique_id=258553693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.674833, -0.09472994, -11.73442)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/M-12/Light_Torch_1" unique_id=590302118 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/M-12/Light_Torch_1" unique_id=1645114488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/M-12" unique_id=666885246]
+visibility_range_end = 1400.0
+mesh = ExtResource("15_qi653")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/M-12" unique_id=185740766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "M-12"
+font_size = 48
+
+[node name="Z-03" type="Marker3D" parent="LokacjeZapisane" unique_id=52258261 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.27065, 16.435518, -7.480144)
+metadata/code = "Z-03"
+metadata/type = "castle"
+metadata/size = "castle"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/Z-03" unique_id=1410483594]
+
+[node name="@CollisionShape3D@59" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=1434849917]
+transform = Transform3D(0.93605363, 0, -0.35185733, 0, 1, 0, 0.35185733, 0, 0.93605363, -4.5741453, 2.85, 12.168697)
+shape = SubResource("BoxShape3D_6gw35")
+
+[node name="@CollisionShape3D@60" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=315835011]
+transform = Transform3D(0.3518573, 0, 0.93605363, 0, 1, 0, -0.93605363, 0, 0.3518573, 12.168697, 2.85, 4.574145)
+shape = SubResource("BoxShape3D_jd4le")
+
+[node name="@CollisionShape3D@61" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=51689700]
+transform = Transform3D(-0.9360537, 0, 0.35185724, 0, 1, 0, -0.35185724, 0, -0.9360537, 11.594547, 2.85, -9.529769)
+shape = SubResource("BoxShape3D_t4jx0")
+
+[node name="@CollisionShape3D@62" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=664631228]
+transform = Transform3D(-0.9360537, 0, 0.35185724, 0, 1, 0, -0.35185724, 0, -0.9360537, -2.4462585, 2.85, -14.807628)
+shape = SubResource("BoxShape3D_d78og")
+
+[node name="@CollisionShape3D@63" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=238552872]
+transform = Transform3D(-0.35185733, 0, -0.93605363, 0, 1, 0, 0.93605363, 0, -0.35185733, -12.168697, 2.85, -4.5741453)
+shape = SubResource("BoxShape3D_tlvpx")
+
+[node name="@CollisionShape3D@64" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=2105111904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.594552, 4.95, 16.742844)
+shape = SubResource("CylinderShape3D_1gpnf")
+
+[node name="@CollisionShape3D@65" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=1934912127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.742844, 4.95, 7.594552)
+shape = SubResource("CylinderShape3D_sg5n7")
+
+[node name="@CollisionShape3D@66" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=61743088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.742844, 4.95, -7.594552)
+shape = SubResource("CylinderShape3D_bxkya")
+
+[node name="@CollisionShape3D@67" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=609739137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.594552, 4.95, -16.742844)
+shape = SubResource("CylinderShape3D_kbpkb")
+
+[node name="@CollisionShape3D@68" type="CollisionShape3D" parent="LokacjeZapisane/Z-03/Body" unique_id=573688623]
+transform = Transform3D(0.93605363, 0, -0.35185733, 0, 1, 0, 0.35185733, 0, 0.93605363, 1.550744, 6.5, 0.6362352)
+shape = SubResource("BoxShape3D_e7iah")
+
+[node name="Light_CastleTorch_0" type="Node3D" parent="LokacjeZapisane/Z-03" unique_id=1656774158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7175145, -0.12, 6.7175145)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_0" unique_id=630457242 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_0" unique_id=1375715587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_CastleTorch_1" type="Node3D" parent="LokacjeZapisane/Z-03" unique_id=451835996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7175145, -0.12, 6.7175145)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_1" unique_id=2008570070 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_1" unique_id=541627864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_CastleTorch_2" type="Node3D" parent="LokacjeZapisane/Z-03" unique_id=707732541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7175145, -0.12, -6.7175145)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_2" unique_id=81155278 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_2" unique_id=318650367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_CastleTorch_3" type="Node3D" parent="LokacjeZapisane/Z-03" unique_id=1585132286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7175145, -0.12, -6.7175145)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_3" unique_id=54833154 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/Z-03/Light_CastleTorch_3" unique_id=266846989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_CastleLantern_0" type="Node3D" parent="LokacjeZapisane/Z-03" unique_id=1175988875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 6.5)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="LokacjeZapisane/Z-03/Light_CastleLantern_0" unique_id=979828415 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/Z-03/Light_CastleLantern_0" unique_id=77123254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/Z-03" unique_id=1208727049]
+visibility_range_end = 1400.0
+mesh = ExtResource("16_fyavu")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/Z-03" unique_id=1861272620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Z-03"
+font_size = 48
+
+[node name="J-04" type="Marker3D" parent="LokacjeZapisane" unique_id=183711004 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 202.71225, 13.709125, -59.00327)
+metadata/code = "J-04"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=610628180]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=846015775 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.57969946, 0, 0.13225447, 0, 0.4654288, 0, -0.13225447, 0, -0.57969946, -2.892758, 1.4371903, -1.7866036)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=95104940 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.31327206, 0, 0.08993506, 0, 0.2965958, 0, -0.08993506, 0, -0.31327206, -3.0503993, 3.8619318, -1.5313601)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=105964766 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.12565625, 0, 0.18788, 0, 0.20948857, 0, -0.18788, 0, 0.12565625, -1.4663922, 5.0329633, -0.6705924)
+collision_mask = 3
+
+[node name="@StaticBody3D@69" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=196307297 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.36791405, 0, 0.46709955, 0, 0.48967355, 0, -0.46709955, 0, -0.36791405, 2.892758, 1.3252252, 1.7866036)
+collision_mask = 3
+
+[node name="@StaticBody3D@70" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1021922986 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.31711355, 0, 0.07527745, 0, 0.32440096, 0, -0.07527745, 0, 0.31711355, 2.7351165, 3.7607596, 2.041847)
+collision_mask = 3
+
+[node name="@StaticBody3D@71" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1590255024 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.16384764, 0, -0.1556995, 0, 0.17467278, 0, 0.1556995, 0, 0.16384764, 1.2562035, 5.008592, 1.0109168)
+collision_mask = 3
+
+[node name="@StaticBody3D@72" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1612836400 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.6997845, 0, -0.13929528, 0, 0.6049166, 0, 0.13929528, 0, 0.6997845, -0.21018866, 5.6160784, 0.34032446)
+collision_mask = 3
+
+[node name="@StaticBody3D@73" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1703589255 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.5081749, 0, -0.08890731, 0, 0.47799903, 0, 0.08890731, 0, -0.5081749, -5.4000993, 3.0566003, 0.63759553)
+collision_mask = 3
+
+[node name="@StaticBody3D@74" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=751852660 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.23055026, 0, 0.23828302, 0, 0.3230704, 0, -0.23828302, 0, -0.23055026, -4.2084403, 3.3276591, 2.6828177)
+collision_mask = 3
+
+[node name="@StaticBody3D@75" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=2062598430 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.6570143, 0, 0.6294442, 0, 0.8062229, 0, -0.6294442, 0, 0.6570143, -2.696867, 4.2882404, 4.3666)
+collision_mask = 3
+
+[node name="@StaticBody3D@76" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1298886321 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.47424132, 0, -0.17208709, 0, 0.37882838, 0, 0.17208709, 0, 0.47424132, -0.50025153, 2.404914, 4.826909)
+collision_mask = 3
+
+[node name="@StaticBody3D@77" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=420224446 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.33257595, 0, 0.08565669, 0, 0.3094343, 0, -0.08565669, 0, -0.33257595, 1.8250144, 3.5762315, 5.0508533)
+collision_mask = 3
+
+[node name="Crystal0" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=153318095 instance=ExtResource("20_xrxx3")]
+transform = Transform3D(0.017586853, 0.02807792, -0.19207981, 0, 0.19286649, 0.028192915, 0.19412115, -0.002543784, 0.017401913, -0.98493695, 0.71011424, -4.006748)
+collision_mask = 3
+
+[node name="Crystal1" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1265886490 instance=ExtResource("20_xrxx3")]
+transform = Transform3D(-0.0592887, 0.017064586, -0.1562992, 0, 0.16704246, 0.018237524, 0.157228, 0.006434841, -0.05893847, -1.1246316, 0.55500865, -4.738066)
+collision_mask = 3
+
+[node name="Crystal2" type="StaticBody3D" parent="LokacjeZapisane/J-04" unique_id=1952231888 instance=ExtResource("20_xrxx3")]
+transform = Transform3D(0.1364934, -0.0029051749, 0.045557067, 0, 0.143633, 0.009159478, -0.045649607, -0.008686542, 0.13621671, -2.5041928, 0.5262852, -4.4901795)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-04" unique_id=526902057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.379063, -0.5162837, -1.7617618)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-04/Light_CaveTorch_0" unique_id=1977071562 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-04/Light_CaveTorch_0" unique_id=1387347014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-04" unique_id=1780318155]
+visibility_range_end = 1400.0
+mesh = ExtResource("21_hvbsr")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-04" unique_id=793706802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-04"
+font_size = 48
+
+[node name="J-10" type="Marker3D" parent="LokacjeZapisane" unique_id=2071345278 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.41227, 11.305532, -77.738976)
+metadata/code = "J-10"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=2001953121]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=69475246 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.13718358, 0, 0.57855284, 0, 0.5848412, 0, -0.57855284, 0, 0.13718358, -3.3992543, 1.4347073, -0.07120423)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1074406857 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.16231889, 0, -0.28263098, 0, 0.24994543, 0, 0.28263098, 0, 0.16231889, -3.4055371, 3.8592803, 0.22872998)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1558928619 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.11350455, 0, 0.19546126, 0, 0.22323765, 0, -0.19546126, 0, -0.11350455, -1.6038376, 5.0144806, 0.16644827)
+collision_mask = 3
+
+[node name="@StaticBody3D@78" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=504963461 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.57246006, 0, -0.16072397, 0, 0.5940433, 0, 0.16072397, 0, -0.57246006, 3.3992543, 1.5431937, 0.07120423)
+collision_mask = 3
+
+[node name="@StaticBody3D@79" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1608541454 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.3080831, 0, 0.106360294, 0, 0.25948778, 0, -0.106360294, 0, 0.3080831, 3.3929715, 3.9818447, 0.37113845)
+collision_mask = 3
+
+[node name="@StaticBody3D@80" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1176707427 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.010059929, 0, -0.22580342, 0, 0.2138117, 0, 0.22580342, 0, -0.010059929, 1.5954605, 5.051008, 0.233464)
+collision_mask = 3
+
+[node name="@StaticBody3D@81" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=809513850 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.19795354, 0, -0.68550414, 0, 0.58977926, 0, 0.68550414, 0, -0.19795354, -0.008376968, 5.6335278, 0.39991227)
+collision_mask = 3
+
+[node name="@StaticBody3D@82" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1411435483 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.46941113, 0, 0.029118456, 0, 0.3807929, 0, -0.029118456, 0, -0.46941113, -4.066541, 2.4159029, 3.0904553)
+collision_mask = 3
+
+[node name="@StaticBody3D@83" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1585904484 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.019471927, 0, 0.35705405, 0, 0.29178944, 0, -0.35705405, 0, 0.019471927, -2.490137, 4.4404826, 4.8907347)
+collision_mask = 3
+
+[node name="@StaticBody3D@84" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1809245543 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.8006036, 0, 0.07366628, 0, 0.627363, 0, -0.07366628, 0, -0.8006036, -0.09887255, 4.257273, 4.720126)
+collision_mask = 3
+
+[node name="@StaticBody3D@85" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=1600656033 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.011936042, 0, 0.45034057, 0, 0.40387565, 0, -0.45034057, 0, 0.011936042, 1.9208375, 2.9630246, 4.1987443)
+collision_mask = 3
+
+[node name="@StaticBody3D@86" type="StaticBody3D" parent="LokacjeZapisane/J-10" unique_id=295943671 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.090524346, 0, -0.33937064, 0, 0.26713133, 0, 0.33937064, 0, -0.090524346, 3.952461, 2.9902291, 3.273689)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-10" unique_id=1012204164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.878967, -0.17911936, -3.7405276)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-10/Light_CaveTorch_0" unique_id=359560263 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-10/Light_CaveTorch_0" unique_id=67468480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-10" unique_id=985128360]
+visibility_range_end = 1400.0
+mesh = ExtResource("22_et4sg")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-10" unique_id=1702344085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-10"
+font_size = 48
+
+[node name="J-13" type="Marker3D" parent="LokacjeZapisane" unique_id=2100573898 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118.33407, 5.215809, -187.03049)
+metadata/code = "J-13"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=907528361]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1616448102 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.438038, 0, 0.40207645, 0, 0.533023, 0, -0.40207645, 0, -0.438038, 1.6794025, 1.4783887, 2.9562829)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1427755905 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.13508005, 0, -0.29661605, 0, 0.266687, 0, 0.29661605, 0, -0.13508005, 1.940251, 3.9410293, 2.8081002)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1523988220 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.2183795, 0, -0.058299094, 0, 0.21682136, 0, 0.058299094, 0, 0.2183795, 0.964206, 5.061678, 1.2924035)
+collision_mask = 3
+
+[node name="@StaticBody3D@87" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1341478428 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.26922575, 0, -0.5301511, 0, 0.517679, 0, 0.5301511, 0, 0.26922575, -1.6794025, 1.4738318, -2.9562829)
+collision_mask = 3
+
+[node name="@StaticBody3D@88" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=607557110 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.016022272, 0, -0.32553187, 0, 0.27205205, 0, 0.32553187, 0, -0.016022272, -1.418554, 3.936907, -3.1044655)
+collision_mask = 3
+
+[node name="@StaticBody3D@89" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1211227970 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.22257824, 0, -0.039335914, 0, 0.1773394, 0, 0.039335914, 0, 0.22257824, -0.616408, 5.0448227, -1.4899802)
+collision_mask = 3
+
+[node name="@StaticBody3D@90" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1675834982 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.65132654, 0, 0.29133353, 0, 0.57448924, 0, -0.29133353, 0, 0.65132654, 0.34779796, 5.6425843, -0.19757675)
+collision_mask = 3
+
+[node name="@StaticBody3D@91" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=673150437 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.15861611, 0, 0.62647414, 0, 0.59550977, 0, -0.62647414, 0, 0.15861611, 4.8707094, 3.618448, 1.9645529)
+collision_mask = 3
+
+[node name="@StaticBody3D@92" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1386113673 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.46017838, 0, 0.0020077585, 0, 0.3692549, 0, -0.0020077585, 0, -0.46017838, 4.6492233, 4.5658436, -0.31017855)
+collision_mask = 3
+
+[node name="@StaticBody3D@93" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1178453708 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.040054895, 0, 0.8195306, 0, 0.68562025, 0, -0.8195306, 0, 0.040054895, 4.0617294, 4.880314, -2.3073835)
+collision_mask = 3
+
+[node name="@StaticBody3D@94" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1847810392 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.022236494, 0, -0.45489913, 0, 0.45417044, 0, 0.45489913, 0, -0.022236494, 3.0574243, 4.0164537, -4.429193)
+collision_mask = 3
+
+[node name="@StaticBody3D@95" type="StaticBody3D" parent="LokacjeZapisane/J-13" unique_id=1059462313 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.004869217, 0, 0.4114828, 0, 0.3307905, 0, -0.4114828, 0, 0.004869217, 0.82719576, 4.673769, -5.3225913)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-13" unique_id=1718204702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.687118, -0.6608411, -0.5576067)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-13/Light_CaveTorch_0" unique_id=229750598 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-13/Light_CaveTorch_0" unique_id=1850455349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-13" unique_id=1657260705]
+visibility_range_end = 1400.0
+mesh = ExtResource("23_7cadl")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-13" unique_id=1619900305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-13"
+font_size = 48
+
+[node name="J-16" type="Marker3D" parent="LokacjeZapisane" unique_id=1279608338 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.29851, 10.74754, 168.94759)
+metadata/code = "J-16"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=271224684]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1830434805 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.32511604, 0, 0.4978376, 0, 0.5403255, 0, -0.4978376, 0, 0.32511604, 2.4946816, 1.4295409, 2.3101006)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1170944204 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.029077224, 0, 0.32462627, 0, 0.29815108, 0, -0.32462627, 0, -0.029077224, 2.698514, 3.8475115, 2.0899816)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=105804240 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.22258595, 0, -0.039292295, 0, 0.17425151, 0, 0.039292295, 0, 0.22258595, 1.3098559, 5.025584, 0.9403601)
+collision_mask = 3
+
+[node name="@StaticBody3D@96" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=895432179 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.42074803, 0, -0.42013547, 0, 0.4884288, 0, 0.42013547, 0, -0.42074803, -2.4946816, 1.5772854, -2.3101006)
+collision_mask = 3
+
+[node name="@StaticBody3D@97" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=428637527 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.2757857, 0, -0.17369497, 0, 0.26964566, 0, 0.17369497, 0, -0.2757857, -2.2908492, 4.0272913, -2.5302196)
+collision_mask = 3
+
+[node name="@StaticBody3D@98" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1136167836 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.20239098, 0, -0.1006294, 0, 0.22335705, 0, 0.1006294, 0, 0.20239098, -1.0380795, 5.05522, -1.233852)
+collision_mask = 3
+
+[node name="@StaticBody3D@99" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1219049980 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.6487089, 0, 0.2971166, 0, 0.5626615, 0, -0.2971166, 0, -0.6487089, 0.27177653, 5.6276383, -0.29349193)
+collision_mask = 3
+
+[node name="@StaticBody3D@100" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=932189181 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.4055162, 0, -0.47032666, 0, 0.5516227, 0, 0.47032666, 0, -0.4055162, 5.6324277, 2.7913404, 0.43005002)
+collision_mask = 3
+
+[node name="@StaticBody3D@101" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1163206532 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.41459718, 0, -0.08452448, 0, 0.33239263, 0, 0.08452448, 0, -0.41459718, 5.0750403, 3.110241, -1.9906135)
+collision_mask = 3
+
+[node name="@StaticBody3D@102" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1104284290 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.6281629, 0, -0.2059904, 0, 0.50946575, 0, 0.2059904, 0, -0.6281629, 3.407727, 4.5441117, -3.68001)
+collision_mask = 3
+
+[node name="@StaticBody3D@103" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1145108414 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.2591302, 0, 0.47838366, 0, 0.48561814, 0, -0.47838366, 0, -0.2591302, 1.4007525, 3.9164348, -4.5768256)
+collision_mask = 3
+
+[node name="@StaticBody3D@104" type="StaticBody3D" parent="LokacjeZapisane/J-16" unique_id=1245089242 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.19296853, 0, 0.32485574, 0, 0.37026176, 0, -0.32485574, 0, -0.19296853, -0.7426703, 3.1310346, -4.8161488)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-16" unique_id=105559558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6363206, -0.15146598, 0.8857378)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-16/Light_CaveTorch_0" unique_id=1279719806 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-16/Light_CaveTorch_0" unique_id=1119041831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-16" unique_id=1174540289]
+visibility_range_end = 1400.0
+mesh = ExtResource("24_jki16")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-16" unique_id=1419452682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-16"
+font_size = 48
+
+[node name="J-17" type="Marker3D" parent="LokacjeZapisane" unique_id=1661309508 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.977272, 11.073265, 54.97214)
+metadata/code = "J-17"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-17" unique_id=527839736]
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-17" unique_id=1926936095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.950375, -0.17448224, -2.5835123)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-17/Light_CaveTorch_0" unique_id=1683485220 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-17/Light_CaveTorch_0" unique_id=290592565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-17" unique_id=926226944]
+visibility_range_end = 1400.0
+mesh = SubResource("ArrayMesh_8ar1e")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-17" unique_id=627784516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-17"
+font_size = 48
+
+[node name="J-19" type="Marker3D" parent="LokacjeZapisane" unique_id=645533475 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -212.20723, 11.448404, 101.8114)
+metadata/code = "J-19"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=752477446]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=1551592571 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.016249895, 0, -0.5943725, 0, 0.57140607, 0, 0.5943725, 0, -0.016249895, -2.4125407, 1.4780943, -2.3957562)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=854487092 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.32573032, 0, -0.01128981, 0, 0.25133938, 0, 0.01128981, 0, -0.32573032, -2.623931, 3.8966417, -2.182885)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=625515702 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.22562847, 0, -0.013423276, 0, 0.21583675, 0, 0.013423276, 0, 0.22562847, -1.2762401, 5.0701113, -0.9855006)
+collision_mask = 3
+
+[node name="@StaticBody3D@105" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=159975633 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.48344555, 0, 0.34615478, 0, 0.5882168, 0, -0.34615478, 0, -0.48344555, 2.4125407, 1.477131, 2.3957562)
+collision_mask = 3
+
+[node name="@StaticBody3D@106" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=872465463 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.297985, 0, -0.13203278, 0, 0.29063553, 0, 0.13203278, 0, -0.297985, 2.2011504, 3.89559, 2.6086276)
+collision_mask = 3
+
+[node name="@StaticBody3D@107" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=276608387 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.110633984, 0, -0.19710024, 0, 0.19812088, 0, 0.19710024, 0, -0.110633984, 0.99438643, 5.058949, 1.2693288)
+collision_mask = 3
+
+[node name="@StaticBody3D@108" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=2049972474 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.70774037, 0, 0.090581715, 0, 0.657306, 0, -0.090581715, 0, 0.70774037, -0.28185368, 5.639388, 0.28382832)
+collision_mask = 3
+
+[node name="@StaticBody3D@109" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=943649871 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.4493459, 0, -0.2958837, 0, 0.49365363, 0, 0.2958837, 0, 0.4493459, -5.84834, 3.8814142, -0.652503)
+collision_mask = 3
+
+[node name="@StaticBody3D@110" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=370182066 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.35106298, 0, -0.048045132, 0, 0.3285182, 0, 0.048045132, 0, -0.35106298, -4.95847, 3.4267235, 1.7477974)
+collision_mask = 3
+
+[node name="@StaticBody3D@111" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=617980320 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.7460687, 0, -0.2582413, 0, 0.7755119, 0, 0.2582413, 0, -0.7460687, -3.9631827, 4.274272, 3.9909482)
+collision_mask = 3
+
+[node name="@StaticBody3D@112" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=2072648839 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.55164945, 0, 0.2738356, 0, 0.61459666, 0, -0.2738356, 0, 0.55164945, -1.477816, 3.315616, 4.2877803)
+collision_mask = 3
+
+[node name="@StaticBody3D@113" type="StaticBody3D" parent="LokacjeZapisane/J-19" unique_id=2081328333 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.39951977, 0, 0.18809089, 0, 0.42306295, 0, -0.18809089, 0, -0.39951977, 0.63164246, 3.0219786, 5.323821)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-19" unique_id=1629583370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.664408, -0.28284678, -0.7233932)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-19/Light_CaveTorch_0" unique_id=1655187911 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-19/Light_CaveTorch_0" unique_id=524256426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-19" unique_id=2115881878]
+visibility_range_end = 1400.0
+mesh = ExtResource("25_is8ej")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-19" unique_id=1186286162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-19"
+font_size = 48
+
+[node name="J-21" type="Marker3D" parent="LokacjeZapisane" unique_id=751721715 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.9796, 6.5407743, 164.26369)
+metadata/code = "J-21"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1793415064]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1571244333 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.3870633, 0, 0.4513588, 0, 0.5771982, 0, -0.4513588, 0, 0.3870633, 3.3880758, 1.4179348, 0.28450468)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1391956197 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.18695205, 0, -0.26697683, 0, 0.2984562, 0, 0.26697683, 0, -0.18695205, 3.4131792, 3.889087, -0.014443189)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=814063769 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.20820238, 0, 0.08797817, 0, 0.22562732, 0, -0.08797817, 0, -0.20820238, 1.6111242, 5.0225463, -0.06541403)
+collision_mask = 3
+
+[node name="@StaticBody3D@114" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1637718 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.4946754, 0, -0.32990754, 0, 0.533675, 0, 0.32990754, 0, 0.4946754, -3.3880758, 1.4238664, -0.28450468)
+collision_mask = 3
+
+[node name="@StaticBody3D@115" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=2087546366 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.28566232, 0, 0.15692271, 0, 0.30463624, 0, -0.15692271, 0, 0.28566232, -3.3629725, 3.9191127, -0.5834526)
+collision_mask = 3
+
+[node name="@StaticBody3D@116" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=2063614607 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.015227659, 0, -0.22551386, 0, 0.19171885, 0, 0.22551386, 0, 0.015227659, -1.577653, 5.0375776, -0.3331831)
+collision_mask = 3
+
+[node name="@StaticBody3D@117" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=954738419 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.08918529, 0, -0.7079177, 0, 0.67966735, 0, 0.7079177, 0, -0.08918529, 0.033471137, 5.6610317, -0.39859715)
+collision_mask = 3
+
+[node name="@StaticBody3D@118" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=221951606 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.47829124, 0, -0.062424257, 0, 0.40044257, 0, 0.062424257, 0, -0.47829124, 4.021365, 3.5164375, -2.675209)
+collision_mask = 3
+
+[node name="@StaticBody3D@119" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1586422063 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.3297537, 0, 0.19424383, 0, 0.3496395, 0, -0.19424383, 0, 0.3297537, 2.5439756, 4.8031626, -4.3045254)
+collision_mask = 3
+
+[node name="@StaticBody3D@120" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=894753501 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.38047424, 0, -0.64381516, 0, 0.71048564, 0, 0.64381516, 0, -0.38047424, 0.43958375, 4.524242, -5.2348633)
+collision_mask = 3
+
+[node name="@StaticBody3D@121" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1818052559 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.5710315, 0, -0.19856612, 0, 0.48458523, 0, 0.19856612, 0, 0.5710315, -2.0112739, 4.955014, -5.244171)
+collision_mask = 3
+
+[node name="@StaticBody3D@122" type="StaticBody3D" parent="LokacjeZapisane/J-21" unique_id=1224284299 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.16333666, 0, 0.40783715, 0, 0.38633206, 0, -0.40783715, 0, -0.16333666, -4.3383746, 3.5658743, -4.0788236)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-21" unique_id=1360797201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1081557, -0.7556591, 3.5523748)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-21/Light_CaveTorch_0" unique_id=230051543 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-21/Light_CaveTorch_0" unique_id=147846448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-21" unique_id=1105498134]
+visibility_range_end = 1400.0
+mesh = ExtResource("26_57j3w")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-21" unique_id=1181484473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-21"
+font_size = 48
+
+[node name="J-28" type="Marker3D" parent="LokacjeZapisane" unique_id=613538259 groups=["location"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 225.86768, 10.617528, 156.4571)
+metadata/code = "J-28"
+metadata/type = "cave"
+metadata/size = "cave"
+
+[node name="Body" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=469398851]
+
+[node name="RockA" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=572885463 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.103179894, 0, -0.58557373, 0, 0.44928113, 0, 0.58557373, 0, 0.103179894, 0.58455896, 1.4784142, 3.349372)
+collision_mask = 3
+
+[node name="RockB" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=1759216780 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.2489199, 0, 0.21039627, 0, 0.3103582, 0, -0.21039627, 0, -0.2489199, 0.8800918, 3.9342117, 3.2977931)
+collision_mask = 3
+
+[node name="RockC" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=1847499955 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.09507461, 0, -0.20505904, 0, 0.17915824, 0, 0.20505904, 0, -0.09507461, 0.47210845, 5.0465875, 1.5417892)
+collision_mask = 3
+
+[node name="@StaticBody3D@123" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=351637316 instance=ExtResource("17_88xov")]
+transform = Transform3D(0.51856, 0, -0.29092655, 0, 0.48720527, 0, 0.29092655, 0, 0.51856, -0.58455896, 1.4747059, -3.349372)
+collision_mask = 3
+
+[node name="@StaticBody3D@124" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=445959171 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.23219875, 0, -0.22871695, 0, 0.29642197, 0, 0.22871695, 0, 0.23219875, -0.28902614, 3.9481292, -3.4009507)
+collision_mask = 3
+
+[node name="@StaticBody3D@125" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=2058082863 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.16080227, 0, 0.15884274, 0, 0.17275321, 0, -0.15884274, 0, 0.16080227, -0.07806471, 5.040107, -1.6105608)
+collision_mask = 3
+
+[node name="@StaticBody3D@126" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=1955350946 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.6645016, 0, -0.2598829, 0, 0.6937371, 0, 0.2598829, 0, -0.6645016, 0.39404374, 5.614963, -0.068771645)
+collision_mask = 3
+
+[node name="@StaticBody3D@127" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=1745273088 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(0.4380965, 0, -0.3268665, 0, 0.49903655, 0, 0.3268665, 0, 0.4380965, 3.4830115, 3.6016865, 3.0995662)
+collision_mask = 3
+
+[node name="@StaticBody3D@128" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=1029689817 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(0.2914566, 0, 0.2305799, 0, 0.2951673, 0, -0.2305799, 0, 0.2914566, 5.0940385, 4.5102725, 1.4494505)
+collision_mask = 3
+
+[node name="@StaticBody3D@129" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=211391636 instance=ExtResource("17_88xov")]
+transform = Transform3D(-0.2835937, 0, -0.7405208, 0, 0.60626024, 0, 0.7405208, 0, -0.2835937, 5.197955, 3.7476315, -0.9071884)
+collision_mask = 3
+
+[node name="@StaticBody3D@130" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=572206253 instance=ExtResource("18_qe8x6")]
+transform = Transform3D(-0.36040488, 0, -0.28060925, 0, 0.40361285, 0, 0.28060925, 0, -0.36040488, 3.7751045, 3.0007381, -2.7109997)
+collision_mask = 3
+
+[node name="@StaticBody3D@131" type="StaticBody3D" parent="LokacjeZapisane/J-28" unique_id=470894175 instance=ExtResource("19_l3s4a")]
+transform = Transform3D(-0.2956774, 0, -0.15494269, 0, 0.30916667, 0, 0.15494269, 0, -0.2956774, 2.7781816, 3.1982975, -5.109584)
+collision_mask = 3
+
+[node name="Light_CaveTorch_0" type="Node3D" parent="LokacjeZapisane/J-28" unique_id=1215955490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.224817, -0.4792109, -2.1049755)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="LokacjeZapisane/J-28/Light_CaveTorch_0" unique_id=1973114307 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="LokacjeZapisane/J-28/Light_CaveTorch_0" unique_id=1598147199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Placeholder_B17" type="MeshInstance3D" parent="LokacjeZapisane/J-28" unique_id=327594136]
+visibility_range_end = 1400.0
+mesh = ExtResource("27_62woa")
+
+[node name="Code" type="Label3D" parent="LokacjeZapisane/J-28" unique_id=44096498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "J-28"
+font_size = 48
+
+[node name="PunktyZainteresowania" type="Node3D" parent="." unique_id=1363026875]
+
+[node name="ruiny_starej_wiezy" type="Marker3D" parent="PunktyZainteresowania" unique_id=1394939845 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.80235, 7.8181105, 62.778713)
+metadata/poi_name = "Ruiny Starej Wieży - Zamczysko Cieni"
+metadata/poi_type = "ruins"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/ruiny_starej_wiezy" unique_id=1287593618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Ruiny Starej Wieży - Zamczysko Cieni"
+font_size = 48
+
+[node name="podziemne_jezioro_glebokie" type="Marker3D" parent="PunktyZainteresowania" unique_id=1792972957 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.62512, 0.5, 226.71597)
+metadata/poi_name = "Podziemne Jezioro Głębokie"
+metadata/poi_type = "cave"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/podziemne_jezioro_glebokie" unique_id=1905895954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Podziemne Jezioro Głębokie"
+font_size = 48
+
+[node name="zatopione_groty" type="Marker3D" parent="PunktyZainteresowania" unique_id=1849908277 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.638075, 6.864361, 203.29637)
+metadata/poi_name = "Zatopione Groty"
+metadata/poi_type = "cave"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/zatopione_groty" unique_id=803213591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Zatopione Groty"
+font_size = 48
+
+[node name="przystan_rzeczna" type="Marker3D" parent="PunktyZainteresowania" unique_id=2127461017 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99254644, 1.5331922, 0.3264296)
+metadata/poi_name = "Przystań Rzeczna"
+metadata/poi_type = "village"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/przystan_rzeczna" unique_id=893706553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Przystań Rzeczna"
+font_size = 48
+
+[node name="wioska_ekuszzy" type="Marker3D" parent="PunktyZainteresowania" unique_id=1259362905 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.526146, 0.5, 15.939455)
+metadata/poi_name = "Wioska Wichrowych Szczytów"
+metadata/poi_type = "village"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/wioska_ekuszzy" unique_id=1908249595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Wioska Wichrowych Szczytów"
+font_size = 48
+
+[node name="zamek_cierni" type="Marker3D" parent="PunktyZainteresowania" unique_id=408654545 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 233.69037, 12.275155, 78.3918)
+metadata/poi_name = "Zamek Cierni"
+metadata/poi_type = "castle"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/zamek_cierni" unique_id=2089179338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Zamek Cierni"
+font_size = 48
+
+[node name="osada_lesna" type="Marker3D" parent="PunktyZainteresowania" unique_id=1865762970 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.121212, 10.831405, -116.77166)
+metadata/poi_name = "Osada Leśna"
+metadata/poi_type = "village"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/osada_lesna" unique_id=1508764852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Osada Leśna"
+font_size = 48
+
+[node name="krysztalowe_groty" type="Marker3D" parent="PunktyZainteresowania" unique_id=333948726 groups=["poi"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 241.5132, 0.5, -77.738976)
+metadata/poi_name = "Kryształowe Groty"
+metadata/poi_type = "cave"
+
+[node name="Label" type="Label3D" parent="PunktyZainteresowania/krysztalowe_groty" unique_id=886877170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+visibility_range_end = 70.0
+pixel_size = 0.03
+billboard = 1
+text = "Kryształowe Groty"
+font_size = 48
+
+[node name="Rekwizyty" type="Node3D" parent="." unique_id=168405189]
+
+[node name="WorldBake" type="Node3D" parent="." unique_id=220506072]
+script = ExtResource("28_vt2kv")
+katalog_zasobow = "res://scenes/world/baked_start_region"
+meta_path = "res://data/terrain/start_region/meta.json"
+poi_kontener_path = NodePath("../PunktyZainteresowania")
+
+[node name="StartRegionTool" type="Node" parent="." unique_id=2131602685]
+script = ExtResource("29_gpop0")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1466856003 instance=ExtResource("30_wmmpn")]
+collision_mask = 5
+script = ExtResource("31_515we")
+
+[node name="BasicHUD" type="CanvasLayer" parent="." unique_id=1545381170 instance=ExtResource("32_cenni")]
+script = ExtResource("33_cpdwl")
+
+[node name="WorldMapOverlay" type="CanvasLayer" parent="." unique_id=232271966 instance=ExtResource("34_1cw7p")]
+script = ExtResource("35_e4fqd")
+region_meta_path = "res://data/terrain/start_region/meta.json"
+
+[node name="KlasztorAlaSol" type="Marker3D" parent="." unique_id=2081995802 groups=["klasztor"]]
+transform = Transform3D(0.66006446, 0, 0.75120896, 0, 1, 0, -0.75120896, 0, 0.66006446, 141.74976, 7.98, 125.749756)
+metadata/code = "KLASZTOR"
+metadata/type = "monastery"
+
+[node name="Body" type="StaticBody3D" parent="KlasztorAlaSol" unique_id=1013358605]
+
+[node name="PROP_CYL_paladin_bust" type="CollisionShape3D" parent="KlasztorAlaSol/Body" unique_id=1063986703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.352215, 1.0799991, -31.774176)
+shape = SubResource("CylinderShape3D_mexyx")
+disabled = true
+
+[node name="PROP_CYL_well" type="CollisionShape3D" parent="KlasztorAlaSol/Body" unique_id=2086010344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.704844, 2, 47.33019)
+shape = SubResource("CylinderShape3D_yq87p")
+disabled = true
+
+[node name="PROP_OBB_apron" type="CollisionShape3D" parent="KlasztorAlaSol/Body" unique_id=1234255259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.602215, 1, -40.63019)
+shape = SubResource("BoxShape3D_ctgsy")
+disabled = true
+
+[node name="PROP_OBB_cloister" type="CollisionShape3D" parent="KlasztorAlaSol/Body" unique_id=291380277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.704844, 3, 38.03019)
+shape = SubResource("BoxShape3D_j6jbh")
+disabled = true
+
+[node name="PROP_OBB_hall" type="CollisionShape3D" parent="KlasztorAlaSol/Body" unique_id=632968851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.704842, 15, 0)
+shape = SubResource("BoxShape3D_t6kuh")
+disabled = true
+
+[node name="PROP_OBB_tower" type="CollisionShape3D" parent="KlasztorAlaSol/Body" unique_id=2121212640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.338104, 20, -38.73019)
+shape = SubResource("BoxShape3D_br6b3")
+disabled = true
+
+[node name="Monastery" type="Node3D" parent="KlasztorAlaSol" unique_id=503613107 instance=ExtResource("36_iiq4v")]
+
+[node name="Light_lantern_cloister_0" type="Node3D" parent="KlasztorAlaSol" unique_id=2071104140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.92276, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_0" unique_id=613224255 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_0" unique_id=25340782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_1" type="Node3D" parent="KlasztorAlaSol" unique_id=899869381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.344177, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_1" unique_id=254107339 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_1" unique_id=1889466069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_2" type="Node3D" parent="KlasztorAlaSol" unique_id=793562100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.765587, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_2" unique_id=1800838411 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_2" unique_id=661563187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_3" type="Node3D" parent="KlasztorAlaSol" unique_id=1382009045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.187, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_3" unique_id=1541162360 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_3" unique_id=1490901267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_4" type="Node3D" parent="KlasztorAlaSol" unique_id=1295553787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.60841, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_4" unique_id=257927034 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_4" unique_id=585532896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_5" type="Node3D" parent="KlasztorAlaSol" unique_id=716222384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0298214, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_5" unique_id=176732600 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_5" unique_id=601741822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_6" type="Node3D" parent="KlasztorAlaSol" unique_id=1823897695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.548767, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_6" unique_id=1433079028 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_6" unique_id=1771968371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_7" type="Node3D" parent="KlasztorAlaSol" unique_id=1730369968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.127357, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_7" unique_id=1659404382 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_7" unique_id=1358819256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_cloister_8" type="Node3D" parent="KlasztorAlaSol" unique_id=130733270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.705944, 0, 39.730186)
+metadata/lantern = true
+
+[node name="LanternMesh" type="Node3D" parent="KlasztorAlaSol/Light_lantern_cloister_8" unique_id=1533915913 instance=ExtResource("7_1lth1")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_cloister_8" unique_id=2035852471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.72)
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_0" type="Node3D" parent="KlasztorAlaSol" unique_id=443740008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.669155, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_0" unique_id=1058962976]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_1" type="Node3D" parent="KlasztorAlaSol" unique_id=675160895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.283432, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_1" unique_id=320896990]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_2" type="Node3D" parent="KlasztorAlaSol" unique_id=1450578028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.897705, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_2" unique_id=1642849347]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_3" type="Node3D" parent="KlasztorAlaSol" unique_id=1181055501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.511979, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_3" unique_id=346178680]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_4" type="Node3D" parent="KlasztorAlaSol" unique_id=930736215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1262527, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_4" unique_id=734839297]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_5" type="Node3D" parent="KlasztorAlaSol" unique_id=411710411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2594732, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_5" unique_id=809028138]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_6" type="Node3D" parent="KlasztorAlaSol" unique_id=941710010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.645199, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_6" unique_id=553234722]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_lantern_nave_7" type="Node3D" parent="KlasztorAlaSol" unique_id=1091325404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.030926, 1.7, 0)
+metadata/lantern = true
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_lantern_nave_7" unique_id=151376245]
+light_color = Color(1, 0.74, 0.34, 1)
+light_energy = 2.9
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 17.0
+omni_attenuation = 1.6
+
+[node name="Light_torch_gate_l" type="Node3D" parent="KlasztorAlaSol" unique_id=628167873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.402214, 0, -38.330193)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="KlasztorAlaSol/Light_torch_gate_l" unique_id=1793701781 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_torch_gate_l" unique_id=240127757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="Light_torch_gate_r" type="Node3D" parent="KlasztorAlaSol" unique_id=1065755375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.802214, 0, -38.330193)
+metadata/lantern = false
+
+[node name="TorchMesh" type="Node3D" parent="KlasztorAlaSol/Light_torch_gate_r" unique_id=349815301 instance=ExtResource("8_g4hej")]
+
+[node name="Light" type="OmniLight3D" parent="KlasztorAlaSol/Light_torch_gate_r" unique_id=1178833715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 3.4
+distance_fade_enabled = true
+distance_fade_begin = 85.0
+distance_fade_length = 30.0
+omni_range = 18.5
+omni_attenuation = 1.6
+
+[node name="TrainingArena" type="Node3D" parent="." unique_id=1700230001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2400, 300, 2400)
+script = ExtResource("37_arena")

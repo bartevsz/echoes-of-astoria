@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/building_wear.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://assets/textures/buildings/window_leaded_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/buildings/window_leaded_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://assets/textures/buildings/window_leaded_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Window_Leaded"
+shader = ExtResource("s")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/roughness_tex = ExtResource("r")
+shader_parameter/uv_scale = Vector2(0.8128, 0.8337)
+shader_parameter/metres_per_tile = Vector2(2.461, 2.399)
+shader_parameter/metallic_value = 0.00
+shader_parameter/moss_amount = 0.50

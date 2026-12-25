@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/vegetation/dead_tree.res" id="1_kwn4b"]
+
+[node name="DeadTree" type="MeshInstance3D" unique_id=1409034483]
+mesh = ExtResource("1_kwn4b")

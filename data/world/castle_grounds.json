@@ -1,0 +1,118 @@
+{
+ "opis": "Otoczenie zamku na world_map (castle_grounds.gd). bez_roslin: wielokąty podejścia w układzie zamku (x, z); sciezki: łamane w układzie świata (x, z), kładzione w grze na terenie mapy.",
+ "teren_schowany": {
+  "opis": "Prostokąty w układzie zamku [x0, z0, x1, z1], gdzie teren wychodził ponad posadzkę (przejazd bramy, narożnik przedmurza). Tam nie jest rysowany powyżej posadzki i nie ma zderzenia; pod spodem leży posadzka. Zmiana tylko w grze.",
+  "prostokaty": [
+   [
+    28.0,
+    -0.9,
+    33.6,
+    6.9
+   ],
+   [
+    50.4,
+    5.0,
+    52.3,
+    7.0
+   ]
+  ]
+ },
+ "bez_roslin": [
+  [
+   [
+    33.5,
+    0.9
+   ],
+   [
+    49.5,
+    0.9
+   ],
+   [
+    49.5,
+    7.9
+   ],
+   [
+    33.5,
+    7.9
+   ]
+  ],
+  [
+   [
+    48.4,
+    -1.6
+   ],
+   [
+    53.4,
+    -1.6
+   ],
+   [
+    53.4,
+    7.8
+   ],
+   [
+    48.4,
+    7.8
+   ]
+  ],
+  [
+   [
+    63.21,
+    -15.23
+   ],
+   [
+    51.99,
+    0.72
+   ],
+   [
+    48.88,
+    -1.47
+   ],
+   [
+    60.11,
+    -17.42
+   ]
+  ]
+ ],
+ "sciezki": [
+  {
+   "nazwa": "wiatrak_mostek",
+   "szer": 2.0,
+   "punkty": [
+    [
+     -24.0,
+     5.6
+    ],
+    [
+     -22.6,
+     7.0
+    ],
+    [
+     -21.9,
+     8.6
+    ],
+    [
+     -21.7,
+     9.7
+    ]
+   ]
+  },
+  {
+   "nazwa": "mostek_schody",
+   "szer": 2.0,
+   "punkty": [
+    [
+     -5.0,
+     14.25
+    ],
+    [
+     -3.6,
+     14.4
+    ],
+    [
+     -2.4,
+     13.9
+    ]
+   ]
+  }
+ ]
+}

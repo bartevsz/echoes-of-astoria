@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/vegetation/autumn_tree.res" id="1_r85wm"]
+
+[node name="AutumnTree" type="MeshInstance3D" unique_id=1527657251]
+mesh = ExtResource("1_r85wm")

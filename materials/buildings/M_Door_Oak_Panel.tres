@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnei74oh0vcv5"]
+
+[ext_resource type="Texture2D" uid="uid://ccrtr4vrhsf7x" path="res://assets/textures/buildings/door_oak_panel_albedo.png" id="a"]
+[ext_resource type="Texture2D" uid="uid://cvngulha8sue6" path="res://assets/textures/buildings/door_oak_panel_normal.png" id="n"]
+[ext_resource type="Texture2D" uid="uid://4kdhu2yh5tpa" path="res://assets/textures/buildings/door_oak_panel_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Door_Oak_Panel"
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+normal_enabled = true
+normal_texture = ExtResource("n")
+texture_filter = 5

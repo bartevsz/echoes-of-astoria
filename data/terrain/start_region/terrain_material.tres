@@ -1,0 +1,48 @@
+[gd_resource type="Terrain3DMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain_wet.gdshader" id="1_1ko0w"]
+
+[resource]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null,
+&"riverbed_depth_m": null,
+&"riverbed_edge_ao": null,
+&"riverbed_mask": null,
+&"riverbed_silt_color": null,
+&"riverbed_stone_layer": null,
+&"riverbed_stone_uv": null,
+&"riverbed_tile_m": null,
+&"terrain_albedo_gamma": null,
+&"wetness_amount": null,
+&"wetness_contrast": null,
+&"wetness_darken": null,
+&"wetness_dry_min_rough": null,
+&"wetness_mask": null,
+&"wetness_min_rough": null,
+&"wetness_puddle_rough": null,
+&"wetness_rough_drop": null,
+&"wetness_saturate": null,
+&"wetness_scale_m": null,
+&"wetness_shore_amount": null,
+&"wetness_shore_height_m": null,
+&"wetness_shore_noise_m": null,
+&"wetness_threshold": null,
+&"wetness_veg_layers": null,
+&"wetness_water_level": null
+}
+world_background = 0
+dual_scaling_enabled = true
+macro_variation_enabled = true
+projection_enabled = true
+shader_override_enabled = true
+shader_override = ExtResource("1_1ko0w")

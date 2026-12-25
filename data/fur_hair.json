@@ -1,0 +1,53 @@
+{
+ "_opis": "Futro zwierząt i włosy postaci (scripts/vfx). quality: off | medium | high. Długości w metrach.",
+ "quality": "high",
+ "levels": {
+  "medium": {
+   "layers": 8,
+   "fins": 0.6
+  },
+  "high": {
+   "layers": 14,
+   "fins": 1.0
+  }
+ },
+ "lod": {
+  "full_m": 8.0,
+  "half_m": 9.5,
+  "fade_m": 21.0,
+  "end_m": 25.0
+ },
+ "species": {
+  "black_wolf": {
+   "length": {
+    "root": 0.02,
+    "pelvis": 0.024,
+    "spine": 0.022,
+    "chest": 0.044,
+    "breath": 0.022,
+    "neck": 0.056,
+    "head": 0.016,
+    "jaw": 0.008,
+    "ear": 0.007,
+    "lip": 0.003,
+    "upper": 0.022,
+    "shoulder": 0.022,
+    "lower": 0.011,
+    "foot": 0.005,
+    "toe": 0.0,
+    "tail": 0.066
+   },
+   "belly_scale": 1.15,
+   "muzzle_m": 0.13,
+   "density": 1.0,
+   "tip_tint": 1.04,
+   "root_tint": 0.74,
+   "fin_spacing": 0.017,
+   "fin_length": 1.3,
+   "fin_width": 0.024,
+   "fin_min_length": 0.019,
+   "flank_scale": 0.72,
+   "breeches_scale": 1.9
+  }
+ }
+}

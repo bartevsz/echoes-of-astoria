@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/player/fpp_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/player/fpp_body.tscn" id="3_body"]
+[ext_resource type="Script" path="res://scripts/combat/melee_weapon_controller.gd" id="4_weapon"]
+[ext_resource type="Script" path="res://scripts/combat/combat_feedback.gd" id="5_feedback"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.36
+height = 1.76
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 5
+script = ExtResource("1_ctrl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="FPPCamera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
+script = ExtResource("2_cam")
+
+[node name="Camera3D" type="Camera3D" parent="FPPCamera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14)
+near = 0.04
+far = 200.0
+fov = 78.0
+
+[node name="FPPBody" parent="." instance=ExtResource("3_body")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+
+[node name="MeleeWeaponController" type="Node3D" parent="."]
+script = ExtResource("4_weapon")
+
+[node name="CombatFeedback" type="Node" parent="."]
+script = ExtResource("5_feedback")

@@ -1,0 +1,81 @@
+{
+	"map_size_px": [
+		1309.0,
+		736.0
+	],
+	"poi": [
+		{
+			"id": "ruiny_starej_wiezy",
+			"name": "Ruiny Starej Wieży - Zamczysko Cieni",
+			"px": [
+				640.0,
+				380.0
+			],
+			"type": "ruins"
+		},
+		{
+			"id": "podziemne_jezioro_glebokie",
+			"name": "Podziemne Jezioro Głębokie",
+			"px": [
+				635.0,
+				485.0
+			],
+			"type": "cave"
+		},
+		{
+			"id": "zatopione_groty",
+			"name": "Zatopione Groty",
+			"px": [
+				720.0,
+				470.0
+			],
+			"type": "cave"
+		},
+		{
+			"id": "przystan_rzeczna",
+			"name": "Przystań Rzeczna",
+			"px": [
+				730.0,
+				340.0
+			],
+			"type": "village"
+		},
+		{
+			"id": "wioska_ekuszzy",
+			"name": "Wioska Wichrowych Szczytów",
+			"px": [
+				800.0,
+				350.0
+			],
+			"type": "village"
+		},
+		{
+			"id": "zamek_cierni",
+			"name": "Zamek Cierni",
+			"px": [
+				880.0,
+				390.0
+			],
+			"type": "castle"
+		},
+		{
+			"id": "osada_lesna",
+			"name": "Osada Leśna",
+			"px": [
+				755.0,
+				265.0
+			],
+			"type": "village"
+		},
+		{
+			"id": "krysztalowe_groty",
+			"name": "Kryształowe Groty",
+			"px": [
+				885.0,
+				290.0
+			],
+			"type": "cave"
+		}
+	],
+	"spawn_poi": "przystan_rzeczna"
+}

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/arena_portal.gdshader" id="1_st7ia"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_st7ia")
+shader_parameter/color_a = Color(0.9, 0.08, 0.04, 1)
+shader_parameter/color_b = Color(1, 0.62, 0.2, 1)
+shader_parameter/speed = null

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/syn_garbatej.gd" id="1_quest"]
+[ext_resource type="PackedScene" path="res://assets/models/village/wattle_fence.glb" id="2_fence"]
+
+[node name="SynGarbatej" type="Node3D"]
+script = ExtResource("1_quest")
+
+[node name="Cialo" type="Marker3D" parent="."]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -97.400, 0.000, 7.500)
+
+[node name="Wilki_stanowiska" type="Node3D" parent="."]
+
+[node name="Wilk1" type="Marker3D" parent="Wilki_stanowiska"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -97.100, 0.000, 6.100)
+
+[node name="Wilk2" type="Marker3D" parent="Wilki_stanowiska"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -97.600, 0.000, 9.000)
+
+[node name="Wilk3" type="Marker3D" parent="Wilki_stanowiska"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -98.400, 0.000, 7.700)
+
+[node name="Oslona" type="Node3D" parent="."]
+
+[node name="Plot1" parent="Oslona" instance=ExtResource("2_fence")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1.35, 0, -0.7071, 0, 0.7071, -96.300, 0.000, 8.800)
+
+[node name="Plot2" parent="Oslona" instance=ExtResource("2_fence")]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1.35, 0, 1.0000, 0, 0.0000, -95.700, 0.000, 7.150)
+
+[node name="Plot3" parent="Oslona" instance=ExtResource("2_fence")]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1.35, 0, 0.2588, 0, 0.9659, -96.300, 0.000, 10.300)
+
+[node name="Plot4" parent="Oslona" instance=ExtResource("2_fence")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1.35, 0, -0.7071, 0, 0.7071, -93.000, 0.000, 5.800)

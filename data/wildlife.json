@@ -1,0 +1,951 @@
+{
+  "version": "2026-12-22",
+  "note": "Definicje 5 gatunków dzikich zwierząt wyspy Terra Incognita (AI, biomy, walka, polowanie). Wartości liczbowe (HP, obrażenia, promienie, liczebności) to propozycje do potwierdzenia: TODO(blocker: B26).",
+  "blocker": "B26",
+  "director": {
+    "total": 190,
+    "activate_radius": 105.0,
+    "despawn_radius": 145.0,
+    "max_active": 28,
+    "spawns_per_tick": 2,
+    "respawn_sec": 120.0,
+    "respawn_min_distance": 80.0,
+    "corpse_sec": 60.0,
+    "harvested_corpse_sec": 10.0,
+    "harvest_radius": 2.6,
+    "harvest_cone_deg": 55.0,
+    "safe_spawn_radius": 45.0,
+    "settlement_clear_radius": 35.0,
+    "poi_clear_radius": 22.0,
+    "water_clear_radius": 6.0,
+    "pack_spacing": 34.0,
+    "member_spacing": 3.2,
+    "neighbor_radius": 36.0,
+    "neighbor_interval": 0.5,
+    "sleep_radius": 80.0,
+    "anim_full_distance": 35.0,
+    "anim_mid_distance": 70.0,
+    "biome_cell": 16.0,
+    "forest_min_trees": 3,
+    "noise": {
+      "idle": 2.5,
+      "walk": 9.0,
+      "run": 20.0,
+      "jump": 12.0,
+      "evade": 12.0,
+      "swing": 14.0,
+      "weapon_hit": 24.0,
+      "shot": 30.0,
+      "bolt_impact": 18.0,
+      "animal_hit": 20.0,
+      "memory_sec": 1.2
+    }
+  },
+  "feet": {
+  "blocker": "B256",
+  "tilt_max_deg": 36,
+  "tilt_rate": 9,
+  "roll_share": 0.55,
+  "upright_tilt": 0.35,
+  "step_limit_moving": 0.24,
+  "step_limit_still": 0.045,
+  "step_sec": 0.17,
+  "contact_height": 0.012,
+  "swing_rate": 13,
+  "drop_max": 0.1,
+  "bend_per_yaw": 0.16
+ },
+ "natural": {
+  "blocker": "B256",
+  "gap_sec": [
+   6,
+   14
+  ],
+  "site_radius": 14,
+  "exit_rate": 1.8,
+  "howl_join_sec": 1.4,
+  "habituation_sec": 20,
+  "wake_distance": {
+   "sneak": 4.0,
+   "walk": 9.0,
+   "run": 16.0,
+   "sneak_speed": 2.0,
+   "run_speed": 4.2
+  },
+  "behaviours": {
+   "mark": {
+    "species": [
+     "black_wolf",
+     "lynx"
+    ],
+    "clip": "Mark",
+    "site": "by_species",
+    "stream": true,
+    "loop": [
+     3,
+     4.5
+    ],
+    "weight": 1.0,
+    "cooldown": 45
+   },
+   "squat": {
+    "species": [
+     "lynx",
+     "bear"
+    ],
+    "clip": "Squat",
+    "stream": true,
+    "loop": [
+     3,
+     4
+    ],
+    "weight": 0.5,
+    "cooldown": 70
+   },
+   "howl": {
+    "species": [
+     "black_wolf"
+    ],
+    "clip": "Howl_Call",
+    "sit_clip": "Howl_Sit",
+    "loop": [
+     2.6,
+     5.2
+    ],
+    "weight": 0.8,
+    "cooldown": 70
+   },
+   "groom": {
+    "species": [
+     "black_wolf",
+     "lynx"
+    ],
+    "clip": "Groom_Sit",
+    "posture": "sit",
+    "loop": [
+     3,
+     9
+    ],
+    "weight": 1.0,
+    "cooldown": 35
+   },
+   "ear_scratch": {
+    "species": [
+     "black_wolf",
+     "bear"
+    ],
+    "clip": "Ear_Scratch",
+    "posture": "sit",
+    "loop": [
+     2.4,
+     4.8
+    ],
+    "weight": 1.0,
+    "cooldown": 30
+   },
+   "wash": {
+    "species": [
+     "lynx"
+    ],
+    "clip": "Wash",
+    "posture": "sit",
+    "loop": [
+     5,
+     10
+    ],
+    "weight": 1.2,
+    "cooldown": 30
+   },
+   "sleep": {
+    "species": [
+     "bear",
+     "lynx"
+    ],
+    "clip": "Sleep",
+    "posture": "lie",
+    "loop": [
+     25,
+     60
+    ],
+    "weight": 0.8,
+    "cooldown": 90
+   },
+   "tree_scratch": {
+    "species": [
+     "bear"
+    ],
+    "clip": "Tree_Scratch",
+    "site": "front",
+    "loop": [
+     3.6,
+     6
+    ],
+    "weight": 1.4,
+    "cooldown": 50
+   },
+   "stand_two": {
+    "species": [
+     "bear"
+    ],
+    "clip": "Stand_Two",
+    "loop": [
+     3,
+     4.5
+    ],
+    "weight": 0.9,
+    "cooldown": 35
+   },
+   "track": {
+    "species": [
+     "black_wolf"
+    ],
+    "clip": "Track",
+    "speed": 1.2,
+    "loop": [
+     5,
+     9
+    ],
+    "weight": 1.2,
+    "cooldown": 20
+   }
+  }
+ },
+ "species": {
+    "black_wolf": {
+      "id": "black_wolf",
+      "name_pl": "Czarny wilk",
+      "model": "res://assets/models/wildlife/black_wolf.glb",
+      "role": "predator",
+      "max_hp": 190.0,
+      "walk_speed": 2.6,
+      "run_speed": 6.4,
+      "turn_speed": 7.0,
+      "detect_radius": 28.0,
+      "flee_radius": 0.0,
+      "aggro_radius": 16.0,
+      "attack_range": 1.85,
+      "attack_damage": 16.0,
+      "attack_cooldown": 1.25,
+      "attack_heavy": false,
+      "fov_deg": 220.0,
+      "hearing": 1.15,
+      "flee_hp_ratio": 0.2,
+      "chase_leash": 55.0,
+      "eat_sec": 18.0,
+      "hunt_hunger_sec": [
+        25.0,
+        60.0
+      ],
+      "herd_alert_radius": 26.0,
+      "pack_size": [
+        2,
+        4
+      ],
+      "biomes": [
+        "forest",
+        "forest_edge",
+        "grass"
+      ],
+      "biome_weights": {
+        "forest": 1.0,
+        "forest_edge": 0.3,
+        "grass": 0.03
+      },
+      "min_height": 2.0,
+      "max_height": 110.0,
+      "max_slope": 34.0,
+      "collider_radius": 0.24,
+      "collider_height": 0.62,
+      "body": {
+        "length": 1.15,
+        "radius": 0.21,
+        "center_y": 0.62,
+        "center_z": 0.02,
+        "head_radius": 0.16,
+        "head_y": 0.74,
+        "head_z": -0.72
+      },
+      "loot_name": "Skóra czarnego wilka",
+      "spawn_weight": 22,
+      "poise": 70.0,
+      "poise_regen": 24.0,
+      "down_sec": [
+        1.0,
+        1.8
+      ],
+      "stun_sec": [
+        1.6,
+        2.4
+      ],
+      "accel": 9.0,
+      "decel": 12.0,
+      "fatigue_sec": 24.0,
+      "recover_sec": 14.0,
+      "limp_hp_ratio": 0.4,
+      "lost_sight_sec": 2.5,
+      "search_sec": 26.0,
+      "circle_radius": 5.0,
+      "attack_token_gap": 0.55,
+      "attacks": [
+        {
+          "clip": "Attack",
+          "weight": 3.0,
+          "damage": 1.0,
+          "min": 0.0,
+          "max": 2.5
+        },
+        {
+          "clip": "Bite_Quick",
+          "weight": 3.0,
+          "damage": 0.75,
+          "min": 0.0,
+          "max": 2.2
+        },
+        {
+          "clip": "Bite_Lunge",
+          "weight": 2.0,
+          "damage": 1.15,
+          "min": 1.9,
+          "max": 4.3
+        },
+        {
+          "clip": "Bite_Shake",
+          "weight": 1.0,
+          "damage": 0.6,
+          "min": 0.0,
+          "max": 2.1,
+          "rage_weight": 2.0
+        }
+      ],
+      "idle_fidgets": {
+        "Idle_Flick": 3.0,
+        "Sniff_Air": 2.0,
+        "Look_Around": 2.0,
+        "Listen": 1.5,
+        "Scratch": 1.5,
+        "Shake_Off": 1.0,
+        "Stretch": 1.0,
+        "Yawn": 1.5,
+        "Groom": 1.0,
+        "Sniff_Ground": 1.5,
+        "Howl": 0.4
+      },
+      "behaviour_note": "Poise, powalenia, zmęczenie, warianty ataków (mnożniki obrażeń attack_damage / cornered_damage), tropienie, krążenie: TODO(blocker: B34)",
+      "level": [
+        5,
+        9
+      ]
+    },
+    "deer": {
+      "id": "deer",
+      "name_pl": "Jeleń",
+      "model": "res://assets/models/wildlife/deer.glb",
+      "role": "herbivore",
+      "max_hp": 135.0,
+      "walk_speed": 1.6,
+      "run_speed": 7.2,
+      "turn_speed": 6.5,
+      "detect_radius": 30.0,
+      "flee_radius": 18.0,
+      "aggro_radius": 0.0,
+      "attack_range": 1.5,
+      "attack_damage": 0.0,
+      "attack_cooldown": 2.0,
+      "attack_heavy": false,
+      "fov_deg": 300.0,
+      "hearing": 1.3,
+      "flee_hp_ratio": 1.0,
+      "chase_leash": 0.0,
+      "eat_sec": 0.0,
+      "hunt_hunger_sec": [
+        0.0,
+        0.0
+      ],
+      "herd_alert_radius": 30.0,
+      "pack_size": [
+        2,
+        5
+      ],
+      "biomes": [
+        "forest_edge",
+        "grass",
+        "forest"
+      ],
+      "biome_weights": {
+        "forest_edge": 1.0,
+        "grass": 0.3,
+        "forest": 0.2
+      },
+      "min_height": 1.2,
+      "max_height": 70.0,
+      "max_slope": 28.0,
+      "collider_radius": 0.3,
+      "collider_height": 1.0,
+      "body": {
+        "length": 1.55,
+        "radius": 0.3,
+        "center_y": 1.0,
+        "center_z": 0.05,
+        "head_radius": 0.17,
+        "head_y": 1.5,
+        "head_z": -0.92
+      },
+      "loot_name": "Poroże jelenia",
+      "spawn_weight": 34,
+      "poise": 60.0,
+      "poise_regen": 20.0,
+      "down_sec": [
+        1.2,
+        2.0
+      ],
+      "stun_sec": [
+        1.4,
+        2.2
+      ],
+      "accel": 11.0,
+      "decel": 13.0,
+      "fatigue_sec": 20.0,
+      "recover_sec": 12.0,
+      "limp_hp_ratio": 0.4,
+      "cornered_damage": 14.0,
+      "cornered_dist": 4.5,
+      "attacks": [
+        {
+          "clip": "Attack",
+          "weight": 2.0,
+          "damage": 1.0,
+          "min": 0.0,
+          "max": 2.2
+        },
+        {
+          "clip": "Hoof_Strike",
+          "weight": 2.0,
+          "damage": 1.1,
+          "min": 0.0,
+          "max": 2.0
+        }
+      ],
+      "idle_fidgets": {
+        "Idle_Flick": 4.0,
+        "Listen": 2.5,
+        "Look_Around": 2.5,
+        "Sniff_Air": 1.5,
+        "Scratch": 1.0,
+        "Shake_Off": 0.8,
+        "Stretch": 0.8,
+        "Yawn": 0.6,
+        "Groom": 1.2,
+        "Snort": 0.5
+      },
+      "behaviour_note": "Poise, powalenia, zmęczenie, warianty ataków (mnożniki obrażeń attack_damage / cornered_damage), tropienie, krążenie: TODO(blocker: B34)",
+      "level": [
+        1,
+        3
+      ]
+    },
+    "lynx": {
+      "id": "lynx",
+      "name_pl": "Ryś",
+      "model": "res://assets/models/wildlife/lynx.glb",
+      "role": "predator",
+      "max_hp": 150.0,
+      "walk_speed": 2.0,
+      "run_speed": 6.9,
+      "turn_speed": 8.0,
+      "detect_radius": 26.0,
+      "flee_radius": 12.0,
+      "aggro_radius": 7.0,
+      "attack_range": 1.75,
+      "attack_damage": 18.0,
+      "attack_cooldown": 1.05,
+      "attack_heavy": false,
+      "fov_deg": 240.0,
+      "hearing": 1.25,
+      "flee_hp_ratio": 0.45,
+      "chase_leash": 30.0,
+      "eat_sec": 16.0,
+      "hunt_hunger_sec": [
+        30.0,
+        70.0
+      ],
+      "herd_alert_radius": 0.0,
+      "ambush_radius": 9.0,
+      "pack_size": [
+        1,
+        1
+      ],
+      "biomes": [
+        "forest",
+        "rock"
+      ],
+      "biome_weights": {
+        "forest": 1.0,
+        "rock": 0.25
+      },
+      "min_height": 4.0,
+      "max_height": 120.0,
+      "max_slope": 38.0,
+      "collider_radius": 0.2,
+      "collider_height": 0.5,
+      "body": {
+        "length": 0.95,
+        "radius": 0.18,
+        "center_y": 0.5,
+        "center_z": 0.02,
+        "head_radius": 0.14,
+        "head_y": 0.6,
+        "head_z": -0.6
+      },
+      "loot_name": "Futro rysia",
+      "spawn_weight": 10,
+      "poise": 50.0,
+      "poise_regen": 22.0,
+      "down_sec": [
+        0.9,
+        1.5
+      ],
+      "stun_sec": [
+        1.4,
+        2.0
+      ],
+      "accel": 12.0,
+      "decel": 14.0,
+      "fatigue_sec": 14.0,
+      "recover_sec": 12.0,
+      "limp_hp_ratio": 0.45,
+      "lost_sight_sec": 2.0,
+      "search_sec": 14.0,
+      "pounce_range": 6.5,
+      "crouch_sec": [
+        0.6,
+        1.1
+      ],
+      "attacks": [
+        {
+          "clip": "Attack",
+          "weight": 2.0,
+          "damage": 1.0,
+          "min": 0.0,
+          "max": 2.3
+        },
+        {
+          "clip": "Swipe_Quick",
+          "weight": 3.0,
+          "damage": 0.7,
+          "min": 0.0,
+          "max": 2.0
+        },
+        {
+          "clip": "Bite_Quick",
+          "weight": 2.0,
+          "damage": 0.8,
+          "min": 0.0,
+          "max": 2.0
+        },
+        {
+          "clip": "Pounce",
+          "weight": 0.0,
+          "damage": 1.4,
+          "min": 2.5,
+          "max": 7.0,
+          "special": "pounce"
+        }
+      ],
+      "idle_fidgets": {
+        "Idle_Flick": 3.0,
+        "Listen": 2.0,
+        "Look_Around": 1.5,
+        "Groom": 2.5,
+        "Stretch": 1.2,
+        "Yawn": 1.5,
+        "Scratch": 1.0,
+        "Shake_Off": 0.6,
+        "Sniff_Air": 1.0
+      },
+      "behaviour_note": "Poise, powalenia, zmęczenie, warianty ataków (mnożniki obrażeń attack_damage / cornered_damage), tropienie, krążenie: TODO(blocker: B34)",
+      "level": [
+        4,
+        7
+      ]
+    },
+    "bear": {
+      "id": "bear",
+      "name_pl": "Niedźwiedź",
+      "model": "res://assets/models/wildlife/bear.glb",
+      "role": "territorial",
+      "max_hp": 420.0,
+      "walk_speed": 1.5,
+      "run_speed": 5.6,
+      "turn_speed": 5.2,
+      "detect_radius": 24.0,
+      "flee_radius": 0.0,
+      "aggro_radius": 12.0,
+      "attack_range": 2.35,
+      "attack_damage": 32.0,
+      "attack_cooldown": 1.75,
+      "attack_heavy": true,
+      "fov_deg": 200.0,
+      "hearing": 1.0,
+      "flee_hp_ratio": 0.12,
+      "chase_leash": 26.0,
+      "eat_sec": 20.0,
+      "hunt_hunger_sec": [
+        0.0,
+        0.0
+      ],
+      "herd_alert_radius": 0.0,
+      "intruder_radius": 9.0,
+      "pack_size": [
+        1,
+        1
+      ],
+      "biomes": [
+        "forest",
+        "forest_edge",
+        "rock"
+      ],
+      "biome_weights": {
+        "forest": 1.0,
+        "forest_edge": 0.3,
+        "rock": 0.15
+      },
+      "min_height": 6.0,
+      "max_height": 128.0,
+      "max_slope": 34.0,
+      "collider_radius": 0.45,
+      "collider_height": 0.85,
+      "body": {
+        "length": 1.85,
+        "radius": 0.42,
+        "center_y": 0.85,
+        "center_z": 0.05,
+        "head_radius": 0.25,
+        "head_y": 0.98,
+        "head_z": -1.12
+      },
+      "loot_name": "Skóra niedźwiedzia",
+      "spawn_weight": 8,
+      "poise": 230.0,
+      "poise_regen": 40.0,
+      "down_sec": [
+        1.2,
+        2.0
+      ],
+      "stun_sec": [
+        1.4,
+        2.0
+      ],
+      "accel": 6.0,
+      "decel": 8.0,
+      "fatigue_sec": 18.0,
+      "recover_sec": 16.0,
+      "limp_hp_ratio": 0.35,
+      "lost_sight_sec": 3.0,
+      "search_sec": 18.0,
+      "bluff_charges": 1,
+      "bluff_stop_dist": 4.2,
+      "attacks": [
+        {
+          "clip": "Attack",
+          "weight": 3.0,
+          "damage": 1.0,
+          "min": 0.0,
+          "max": 2.9
+        },
+        {
+          "clip": "Maul",
+          "weight": 1.0,
+          "damage": 0.55,
+          "min": 0.0,
+          "max": 2.7,
+          "rage_weight": 3.0
+        },
+        {
+          "clip": "Bite_Quick",
+          "weight": 2.0,
+          "damage": 0.7,
+          "min": 0.0,
+          "max": 2.6
+        }
+      ],
+      "idle_fidgets": {
+        "Idle_Flick": 2.0,
+        "Sniff_Air": 3.0,
+        "Look_Around": 1.5,
+        "Listen": 1.0,
+        "Scratch": 1.5,
+        "Tree_Rub": 1.0,
+        "Shake_Off": 1.0,
+        "Yawn": 1.5,
+        "Groom": 1.5,
+        "Sniff_Ground": 2.0
+      },
+      "behaviour_note": "Poise, powalenia, zmęczenie, warianty ataków (mnożniki obrażeń attack_damage / cornered_damage), tropienie, krążenie: TODO(blocker: B34)",
+      "level": [
+        12,
+        18
+      ]
+    },
+    "goat": {
+      "id": "goat",
+      "name_pl": "Koza górska",
+      "model": "res://assets/models/wildlife/goat.glb",
+      "role": "herbivore",
+      "max_hp": 95.0,
+      "walk_speed": 1.4,
+      "run_speed": 5.8,
+      "turn_speed": 7.2,
+      "detect_radius": 26.0,
+      "flee_radius": 14.0,
+      "aggro_radius": 0.0,
+      "attack_range": 1.4,
+      "attack_damage": 0.0,
+      "attack_cooldown": 2.0,
+      "attack_heavy": false,
+      "fov_deg": 320.0,
+      "hearing": 1.2,
+      "flee_hp_ratio": 1.0,
+      "chase_leash": 0.0,
+      "eat_sec": 0.0,
+      "hunt_hunger_sec": [
+        0.0,
+        0.0
+      ],
+      "herd_alert_radius": 26.0,
+      "pack_size": [
+        2,
+        4
+      ],
+      "biomes": [
+        "rock",
+        "grass"
+      ],
+      "biome_weights": {
+        "rock": 1.0,
+        "grass": 0.08
+      },
+      "min_height": 14.0,
+      "max_height": 140.0,
+      "max_slope": 46.0,
+      "collider_radius": 0.22,
+      "collider_height": 0.6,
+      "body": {
+        "length": 1.0,
+        "radius": 0.2,
+        "center_y": 0.62,
+        "center_z": 0.02,
+        "head_radius": 0.13,
+        "head_y": 0.86,
+        "head_z": -0.62
+      },
+      "loot_name": "Mięso i skóra kozy",
+      "spawn_weight": 26,
+      "poise": 45.0,
+      "poise_regen": 20.0,
+      "down_sec": [
+        1.0,
+        1.8
+      ],
+      "stun_sec": [
+        1.4,
+        2.0
+      ],
+      "accel": 12.0,
+      "decel": 14.0,
+      "fatigue_sec": 18.0,
+      "recover_sec": 12.0,
+      "limp_hp_ratio": 0.4,
+      "cornered_damage": 12.0,
+      "cornered_dist": 4.0,
+      "attacks": [
+        {
+          "clip": "Attack",
+          "weight": 2.0,
+          "damage": 1.0,
+          "min": 0.0,
+          "max": 2.0
+        },
+        {
+          "clip": "Headbutt_Charge",
+          "weight": 1.5,
+          "damage": 1.4,
+          "min": 0.0,
+          "max": 2.2,
+          "heavy": true
+        }
+      ],
+      "idle_fidgets": {
+        "Idle_Flick": 4.0,
+        "Listen": 2.0,
+        "Look_Around": 2.5,
+        "Sniff_Air": 1.0,
+        "Scratch": 1.2,
+        "Shake_Off": 1.0,
+        "Stretch": 0.8,
+        "Yawn": 0.6,
+        "Groom": 1.0,
+        "Snort": 0.6,
+        "Stomp": 0.3
+      },
+      "behaviour_note": "Poise, powalenia, zmęczenie, warianty ataków (mnożniki obrażeń attack_damage / cornered_damage), tropienie, krążenie: TODO(blocker: B34)",
+      "level": [
+        1,
+        3
+      ]
+    }
+  },
+  "animation": {
+    "note": "Reguły animacji i zachowań (22.12): priorytety przerwań (śmierć > powalenie > ogłuszenie > trafienie > atak > ucieczka > taktyka > ruch > odruchy > bezczynność), kategorie klipów (wzorzec z * na końcu = przedrostek), czasy przenikania per para 'Z>Do' (* = dowolny), łańcuchy klipów. Wartości do strojenia: TODO(blocker: B34)",
+    "blocker": "B34",
+    "priority": {
+      "death": 100,
+      "knockdown": 90,
+      "stun": 80,
+      "hit": 70,
+      "attack": 60,
+      "flee": 50,
+      "tactical": 40,
+      "move": 30,
+      "fidget": 15,
+      "idle": 10
+    },
+    "categories": {
+      "Death*": "death",
+      "Knockdown": "knockdown",
+      "Down": "knockdown",
+      "Get_Up": "knockdown",
+      "Stun*": "stun",
+      "Hit*": "hit",
+      "Yelp": "hit",
+      "Stagger": "hit",
+      "Knockback": "hit",
+      "Stumble": "hit",
+      "Attack_Recoil": "hit",
+      "Attack*": "attack",
+      "Bite_*": "attack",
+      "Pounce": "attack",
+      "Swipe_Quick": "attack",
+      "Maul": "attack",
+      "Headbutt_Charge": "attack",
+      "Hoof_Strike": "attack",
+      "Crouch": "attack",
+      "Startle": "flee",
+      "Notice": "tactical",
+      "Sniff_Air": "tactical",
+      "Listen": "tactical",
+      "Look_Around": "tactical",
+      "Snarl": "tactical",
+      "Growl": "tactical",
+      "Hackles": "tactical",
+      "Hiss": "tactical",
+      "Roar": "tactical",
+      "Rear_Up": "tactical",
+      "Howl": "tactical",
+      "Bluff_Stop": "tactical",
+      "Paw_Slam": "tactical",
+      "Stomp": "tactical",
+      "Horn_Threat": "tactical",
+      "Snort": "tactical",
+      "Stare": "tactical",
+      "Cower": "tactical",
+      "Wake": "tactical",
+      "Leap": "tactical",
+      "Jump_Down": "tactical",
+      "Sniff_Ground": "tactical",
+      "Walk_Start": "move",
+      "Walk_Stop": "move",
+      "Run_Start": "move",
+      "Run_Stop": "move",
+      "Turn_*": "move",
+      "Idle_Flick": "fidget",
+      "Scratch": "fidget",
+      "Shake_Off": "fidget",
+      "Stretch": "fidget",
+      "Yawn": "fidget",
+      "Groom": "fidget",
+      "Lick_Wound": "fidget",
+      "Tree_Rub": "fidget",
+      "Pant": "fidget"
+    },
+    "blend_default": 0.22,
+    "blend": {
+      "*>Hit": 0.06,
+      "*>Hit_L": 0.06,
+      "*>Hit_R": 0.06,
+      "*>Hit_Back": 0.06,
+      "*>Hit_Heavy": 0.05,
+      "*>Yelp": 0.05,
+      "*>Startle": 0.06,
+      "*>Knockdown": 0.06,
+      "*>Stagger": 0.08,
+      "*>Knockback": 0.05,
+      "*>Attack_Recoil": 0.05,
+      "*>Death": 0.08,
+      "*>Death_2": 0.12,
+      "*>Death_3": 0.12,
+      "Knockdown>Down": 0.15,
+      "Down>Get_Up": 0.15,
+      "Stun>Stun_Recover": 0.15,
+      "Crouch>Pounce": 0.04,
+      "*>Crouch": 0.15,
+      "Run>Run_Stop": 0.12,
+      "Walk>Walk_Stop": 0.18,
+      "Trot>Walk_Stop": 0.18,
+      "Walk_Start>Walk": 0.06,
+      "Walk_Start>Trot": 0.12,
+      "Run_Start>Run": 0.06,
+      "Lie_Down>Rest": 0.12,
+      "Rest>Doze": 0.5,
+      "Doze>Rest": 0.5,
+      "Doze>Wake": 0.08,
+      "Wake>Rest": 0.2,
+      "Sit_Down>Sit": 0.08,
+      "Sit>Sit_Up": 0.08,
+      "Run>Bluff_Stop": 0.08,
+      "*>Turn_L": 0.2,
+      "*>Turn_R": 0.2,
+      "*>Pace_L": 0.3,
+      "*>Pace_R": 0.3,
+      "Pace_L>Pace_R": 0.35,
+      "Pace_R>Pace_L": 0.35,
+      "Idle>Idle_2": 0.6,
+      "Idle_2>Idle": 0.6,
+      "*>Back_Off": 0.25,
+      "*>Track": 0.3,
+      "Track>*": 0.3,
+      "*>Sniff_Ground": 0.35
+    },
+    "chains": {
+      "notice_far": [
+        "Notice",
+        "Sniff_Air"
+      ],
+      "notice_near": [
+        "Startle"
+      ],
+      "noise": [
+        "Listen",
+        "Look_Around"
+      ],
+      "lost": [
+        "Sniff_Ground"
+      ],
+      "trail_found": [
+        "Sniff_Air"
+      ],
+      "trail_lost": [
+        "Look_Around",
+        "Sniff_Air"
+      ],
+      "search_end": [
+        "Look_Around"
+      ]
+    },
+    "idle_fidget_sec": [
+      3.5,
+      8.0
+    ],
+    "turn_in_place_deg": 55.0
+  },
+  "level_note": "level: zakres poziomu osobnika (losowany przy pojawieniu się; WildlifeActor.creature_level) — do oswajania (Wiara A: Leśnik 1–5, Goniec 5–10, Druid 10–20). TODO(blocker: B34)"
+}

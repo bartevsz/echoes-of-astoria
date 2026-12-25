@@ -1,0 +1,2764 @@
+{
+  "species": {
+    "black_wolf": {
+      "model": "res://assets/models/wildlife/black_wolf.glb",
+      "triangles": 13404,
+      "texture_size": 2048,
+      "markers": {
+        "Head": {
+          "bone": "head",
+          "rest": [
+            -0.0004,
+            0.8708,
+            -0.6437
+          ]
+        },
+        "Mouth": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            0.7904,
+            -0.7716
+          ]
+        },
+        "Chest": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.5384,
+            -0.21
+          ]
+        },
+        "Withers": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.8141,
+            -0.24
+          ]
+        },
+        "TailBase": {
+          "bone": "pelvis",
+          "rest": [
+            0.0,
+            0.6584,
+            0.4
+          ]
+        },
+        "AttackPoint": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            0.7934,
+            -0.772
+          ]
+        }
+      },
+      "feet": {
+        "FL": {
+          "tip": [
+            -0.085,
+            0.0054,
+            -0.355
+          ],
+          "toe_len": 0.0539
+        },
+        "HL": {
+          "tip": [
+            -0.08,
+            0.0054,
+            0.32
+          ],
+          "toe_len": 0.0539
+        },
+        "FR": {
+          "tip": [
+            0.085,
+            0.0054,
+            -0.355
+          ],
+          "toe_len": 0.0539
+        },
+        "HR": {
+          "tip": [
+            0.08,
+            0.0054,
+            0.32
+          ],
+          "toe_len": 0.0539
+        }
+      },
+      "clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Alert": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Walk": {
+          "length": 0.5,
+          "loop": true,
+          "ground_speed": 2.07,
+          "foot_contacts": {
+            "FL": 0.125,
+            "FR": 0.375,
+            "HL": 0.0,
+            "HR": 0.25
+          },
+          "slip": 0.0001,
+          "gait": "stepa"
+        },
+        "Run": {
+          "length": 0.4,
+          "loop": true,
+          "ground_speed": 6.4,
+          "foot_contacts": {
+            "FL": 0.216,
+            "FR": 0.176,
+            "HL": 0.0,
+            "HR": 0.036
+          },
+          "slip": 0.0,
+          "gait": "galop"
+        },
+        "Graze": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Lie_Down": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Rest": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Stand_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Attack": {
+          "length": 0.6667,
+          "loop": false,
+          "hit_time": 0.2667
+        },
+        "Hit": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Death": {
+          "length": 1.5,
+          "loop": false,
+          "fall_side": 1.0
+        },
+        "Trot": {
+          "length": 0.4667,
+          "loop": true,
+          "ground_speed": 3.2,
+          "foot_contacts": {
+            "FL": 0.2427,
+            "FR": 0.0093,
+            "HL": 0.0,
+            "HR": 0.2333
+          },
+          "slip": 0.0,
+          "gait": "klus"
+        },
+        "Howl": {
+          "length": 3.5,
+          "loop": false,
+          "events": {
+            "howl_start": 0.945,
+            "howl_end": 2.8
+          }
+        },
+        "Snarl": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Eat": {
+          "length": 3.2,
+          "loop": true
+        },
+        "Sniff_Ground": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Sniff_Air": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Look_Around": {
+          "length": 3.2,
+          "loop": false
+        },
+        "Listen": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Startle": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Notice": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Turn_L": {
+          "length": 0.7333,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.1833,
+            "FR": 0.55,
+            "HL": 0.0,
+            "HR": 0.3667
+          },
+          "slip": 0.0004,
+          "gait": "obrot",
+          "turn_rate": 1.9
+        },
+        "Turn_R": {
+          "length": 0.7333,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.1833,
+            "FR": 0.55,
+            "HL": 0.0,
+            "HR": 0.3667
+          },
+          "slip": 0.0004,
+          "gait": "obrot",
+          "turn_rate": 1.9
+        },
+        "Walk_Start": {
+          "length": 0.5,
+          "loop": false,
+          "ground_speed": 1.035,
+          "events": {
+            "full_speed": 0.5
+          }
+        },
+        "Walk_Stop": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 1.035,
+          "events": {
+            "stopped": 0.533
+          }
+        },
+        "Run_Start": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 3.2,
+          "events": {
+            "full_speed": 0.533
+          }
+        },
+        "Run_Stop": {
+          "length": 0.7333,
+          "loop": false,
+          "ground_speed": 3.2,
+          "events": {
+            "stopped": 0.733,
+            "skid": 0.088
+          }
+        },
+        "Back_Off": {
+          "length": 0.6667,
+          "loop": true,
+          "ground_speed": 1.035,
+          "foot_contacts": {
+            "FL": 0.0,
+            "FR": 0.3333,
+            "HL": 0.1667,
+            "HR": 0.5
+          },
+          "slip": 0.0001,
+          "gait": "cofanie",
+          "direction": "back"
+        },
+        "Leap": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "takeoff": 0.32,
+            "land": 0.8
+          }
+        },
+        "Jump_Down": {
+          "length": 0.8667,
+          "loop": false,
+          "events": {
+            "takeoff": 0.208,
+            "land": 0.451
+          }
+        },
+        "Limp": {
+          "length": 0.6667,
+          "loop": true,
+          "ground_speed": 1.3253,
+          "foot_contacts": {
+            "FL": 0.1667,
+            "FR": 0.5,
+            "HL": 0.0,
+            "HR": 0.3333
+          },
+          "slip": 0.0002,
+          "gait": "kulenie"
+        },
+        "Walk_Tired": {
+          "length": 0.6667,
+          "loop": true,
+          "ground_speed": 1.3455,
+          "foot_contacts": {
+            "FL": 0.1667,
+            "FR": 0.5,
+            "HL": 0.0,
+            "HR": 0.3333
+          },
+          "slip": 0.0001,
+          "gait": "zmeczony"
+        },
+        "Attack_Miss": {
+          "length": 0.9333,
+          "loop": false,
+          "events": {
+            "whiff": 0.327
+          }
+        },
+        "Attack_Recoil": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Hit_L": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_R": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Back": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Heavy": {
+          "length": 0.7333,
+          "loop": false
+        },
+        "Stagger": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Knockback": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Knockdown": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "ground": 0.62
+          }
+        },
+        "Down": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Get_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Stun": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Stun_Recover": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Yelp": {
+          "length": 0.5333,
+          "loop": false,
+          "events": {
+            "yelp": 0.096
+          }
+        },
+        "Stumble": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Idle_2": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Idle_Flick": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Pant": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Scratch": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Shake_Off": {
+          "length": 1.4,
+          "loop": false
+        },
+        "Stretch": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Yawn": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Groom": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Doze": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Wake": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Cower": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Lick_Wound": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Stare": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Death_2": {
+          "length": 3.4,
+          "loop": false,
+          "events": {
+            "knees": 1.156,
+            "last_breath": 1.836,
+            "on_side": 2.584,
+            "still": 3.033
+          },
+          "fall_side": -1.0
+        },
+        "Death_3": {
+          "length": 3.0,
+          "loop": false,
+          "events": {
+            "knees": 0.96,
+            "last_breath": 1.5,
+            "on_side": 2.16,
+            "still": 2.622
+          },
+          "fall_side": 1.0
+        },
+        "Track": {
+          "length": 0.6667,
+          "loop": true,
+          "ground_speed": 1.242,
+          "foot_contacts": {
+            "FL": 0.1667,
+            "FR": 0.5,
+            "HL": 0.0,
+            "HR": 0.3333
+          },
+          "slip": 0.0001,
+          "gait": "tropienie"
+        },
+        "Pace_L": {
+          "length": 0.6,
+          "loop": true,
+          "ground_speed": 1.5551,
+          "foot_contacts": {
+            "FL": 0.15,
+            "FR": 0.45,
+            "HL": 0.0,
+            "HR": 0.3
+          },
+          "slip": 0.0006,
+          "gait": "krazenie",
+          "pace_angle": 50.0
+        },
+        "Pace_R": {
+          "length": 0.6,
+          "loop": true,
+          "ground_speed": 1.5551,
+          "foot_contacts": {
+            "FL": 0.15,
+            "FR": 0.45,
+            "HL": 0.0,
+            "HR": 0.3
+          },
+          "slip": 0.0006,
+          "gait": "krazenie",
+          "pace_angle": 50.0
+        },
+        "Sit_Down": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Sit": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Sit_Up": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Bite_Quick": {
+          "length": 0.4667,
+          "loop": false,
+          "hit_time": 0.196
+        },
+        "Growl": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Hackles": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Bite_Lunge": {
+          "length": 0.9,
+          "loop": false,
+          "hit_time": 0.45,
+          "events": {
+            "takeoff": 0.288,
+            "land": 0.495
+          }
+        },
+        "Bite_Shake": {
+          "length": 1.4,
+          "loop": false,
+          "hit_time": 0.35,
+          "hit_times": [
+            0.35,
+            0.77
+          ]
+        },
+        "Mark_In": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Mark": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Mark_Out": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Howl_Call_In": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Howl_Call": {
+          "length": 2.6,
+          "loop": true
+        },
+        "Howl_Call_Out": {
+          "length": 1.0,
+          "loop": false
+        },
+        "Howl_Sit_In": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Howl_Sit": {
+          "length": 2.6,
+          "loop": true
+        },
+        "Howl_Sit_Out": {
+          "length": 1.0,
+          "loop": false
+        },
+        "Track_In": {
+          "length": 0.8,
+          "loop": false,
+          "ground_speed": 0.621
+        },
+        "Track_Out": {
+          "length": 0.8,
+          "loop": false,
+          "ground_speed": 0.621
+        },
+        "Groom_Sit_In": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Groom_Sit": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Groom_Sit_Out": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Ear_Scratch_In": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Ear_Scratch": {
+          "length": 2.4,
+          "loop": true
+        },
+        "Ear_Scratch_Out": {
+          "length": 0.7,
+          "loop": false
+        }
+      }
+    },
+    "lynx": {
+      "model": "res://assets/models/wildlife/lynx.glb",
+      "triangles": 13092,
+      "texture_size": 2048,
+      "markers": {
+        "Head": {
+          "bone": "head",
+          "rest": [
+            -0.0,
+            0.6327,
+            -0.529
+          ]
+        },
+        "Mouth": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            0.5489,
+            -0.5724
+          ]
+        },
+        "Chest": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.4259,
+            -0.18
+          ]
+        },
+        "Withers": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.6294,
+            -0.2
+          ]
+        },
+        "TailBase": {
+          "bone": "pelvis",
+          "rest": [
+            0.0,
+            0.5809,
+            0.37
+          ]
+        },
+        "AttackPoint": {
+          "bone": "leg_front_R_foot",
+          "rest": [
+            0.0,
+            0.0299,
+            -0.33
+          ]
+        }
+      },
+      "feet": {
+        "FL": {
+          "tip": [
+            -0.072,
+            0.0099,
+            -0.31
+          ],
+          "toe_len": 0.0506
+        },
+        "HL": {
+          "tip": [
+            -0.068,
+            0.0099,
+            0.28
+          ],
+          "toe_len": 0.0525
+        },
+        "FR": {
+          "tip": [
+            0.072,
+            0.0099,
+            -0.31
+          ],
+          "toe_len": 0.0506
+        },
+        "HR": {
+          "tip": [
+            0.068,
+            0.0099,
+            0.28
+          ],
+          "toe_len": 0.0525
+        }
+      },
+      "clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Alert": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Walk": {
+          "length": 0.6,
+          "loop": true,
+          "ground_speed": 1.591,
+          "foot_contacts": {
+            "FL": 0.144,
+            "FR": 0.444,
+            "HL": 0.0,
+            "HR": 0.3
+          },
+          "slip": 0.0775,
+          "gait": "stepa"
+        },
+        "Run": {
+          "length": 0.3667,
+          "loop": true,
+          "ground_speed": 6.9,
+          "foot_contacts": {
+            "FL": 0.1687,
+            "FR": 0.209,
+            "HL": 0.0,
+            "HR": 0.0183
+          },
+          "slip": 0.0,
+          "gait": "pol-skok"
+        },
+        "Graze": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Lie_Down": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Rest": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Stand_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Attack": {
+          "length": 0.6667,
+          "loop": false,
+          "hit_time": 0.2667
+        },
+        "Hit": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Death": {
+          "length": 1.5,
+          "loop": false,
+          "fall_side": 1.0
+        },
+        "Stalk": {
+          "length": 1.3333,
+          "loop": true,
+          "ground_speed": 0.75,
+          "foot_contacts": {
+            "FL": 0.3467,
+            "FR": 1.0133,
+            "HL": 0.0,
+            "HR": 0.6667
+          },
+          "slip": 0.0,
+          "gait": "skradanie"
+        },
+        "Eat": {
+          "length": 3.2,
+          "loop": true
+        },
+        "Sniff_Ground": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Sniff_Air": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Look_Around": {
+          "length": 3.2,
+          "loop": false
+        },
+        "Listen": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Startle": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Notice": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Turn_L": {
+          "length": 0.9,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.216,
+            "FR": 0.666,
+            "HL": 0.0,
+            "HR": 0.45
+          },
+          "slip": 0.0004,
+          "gait": "obrot",
+          "turn_rate": 2.0079
+        },
+        "Turn_R": {
+          "length": 0.9,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.216,
+            "FR": 0.666,
+            "HL": 0.0,
+            "HR": 0.45
+          },
+          "slip": 0.0004,
+          "gait": "obrot",
+          "turn_rate": 2.07
+        },
+        "Walk_Start": {
+          "length": 0.5,
+          "loop": false,
+          "ground_speed": 0.7968,
+          "events": {
+            "full_speed": 0.5
+          }
+        },
+        "Walk_Stop": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 0.7968,
+          "events": {
+            "stopped": 0.533
+          }
+        },
+        "Run_Start": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 3.45,
+          "events": {
+            "full_speed": 0.533
+          }
+        },
+        "Run_Stop": {
+          "length": 0.7333,
+          "loop": false,
+          "ground_speed": 3.45,
+          "events": {
+            "stopped": 0.733,
+            "skid": 0.088
+          }
+        },
+        "Back_Off": {
+          "length": 0.7667,
+          "loop": true,
+          "ground_speed": 0.7968,
+          "foot_contacts": {
+            "FL": 0.0,
+            "FR": 0.3833,
+            "HL": 0.1917,
+            "HR": 0.575
+          },
+          "slip": 0.0,
+          "gait": "cofanie",
+          "direction": "back"
+        },
+        "Leap": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "takeoff": 0.32,
+            "land": 0.8
+          }
+        },
+        "Jump_Down": {
+          "length": 0.8667,
+          "loop": false,
+          "events": {
+            "takeoff": 0.208,
+            "land": 0.451
+          }
+        },
+        "Limp": {
+          "length": 0.7667,
+          "loop": true,
+          "ground_speed": 1.0142,
+          "foot_contacts": {
+            "FL": 0.184,
+            "FR": 0.5673,
+            "HL": 0.0,
+            "HR": 0.3833
+          },
+          "slip": 0.0001,
+          "gait": "kulenie"
+        },
+        "Walk_Tired": {
+          "length": 0.7667,
+          "loop": true,
+          "ground_speed": 1.0358,
+          "foot_contacts": {
+            "FL": 0.184,
+            "FR": 0.5673,
+            "HL": 0.0,
+            "HR": 0.3833
+          },
+          "slip": 0.0001,
+          "gait": "zmeczony"
+        },
+        "Attack_Miss": {
+          "length": 0.9333,
+          "loop": false,
+          "events": {
+            "whiff": 0.327
+          }
+        },
+        "Attack_Recoil": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Hit_L": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_R": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Back": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Heavy": {
+          "length": 0.7333,
+          "loop": false
+        },
+        "Stagger": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Knockback": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Knockdown": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "ground": 0.62
+          }
+        },
+        "Down": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Get_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Stun": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Stun_Recover": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Yelp": {
+          "length": 0.5333,
+          "loop": false,
+          "events": {
+            "yelp": 0.096
+          }
+        },
+        "Stumble": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Idle_2": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Idle_Flick": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Pant": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Scratch": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Shake_Off": {
+          "length": 1.4,
+          "loop": false
+        },
+        "Stretch": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Yawn": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Groom": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Doze": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Wake": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Cower": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Lick_Wound": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Stare": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Death_2": {
+          "length": 3.4,
+          "loop": false,
+          "events": {
+            "knees": 1.156,
+            "last_breath": 1.836,
+            "on_side": 2.584,
+            "still": 3.033
+          },
+          "fall_side": -1.0
+        },
+        "Death_3": {
+          "length": 3.0,
+          "loop": false,
+          "events": {
+            "knees": 0.96,
+            "last_breath": 1.5,
+            "on_side": 2.16,
+            "still": 2.622
+          },
+          "fall_side": 1.0
+        },
+        "Track": {
+          "length": 0.8,
+          "loop": true,
+          "ground_speed": 0.9561,
+          "foot_contacts": {
+            "FL": 0.192,
+            "FR": 0.592,
+            "HL": 0.0,
+            "HR": 0.4
+          },
+          "slip": 0.0,
+          "gait": "tropienie"
+        },
+        "Pace_L": {
+          "length": 0.7333,
+          "loop": true,
+          "ground_speed": 1.1987,
+          "foot_contacts": {
+            "FL": 0.176,
+            "FR": 0.5427,
+            "HL": 0.0,
+            "HR": 0.3667
+          },
+          "slip": 0.0005,
+          "gait": "krazenie",
+          "pace_angle": 55.0
+        },
+        "Pace_R": {
+          "length": 0.7333,
+          "loop": true,
+          "ground_speed": 1.1987,
+          "foot_contacts": {
+            "FL": 0.176,
+            "FR": 0.5427,
+            "HL": 0.0,
+            "HR": 0.3667
+          },
+          "slip": 0.0005,
+          "gait": "krazenie",
+          "pace_angle": 55.0
+        },
+        "Sit_Down": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Sit": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Sit_Up": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Bite_Quick": {
+          "length": 0.4333,
+          "loop": false,
+          "hit_time": 0.182
+        },
+        "Crouch": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Pounce": {
+          "length": 1.1,
+          "loop": false,
+          "hit_time": 0.66,
+          "events": {
+            "takeoff": 0.264,
+            "land": 0.638
+          }
+        },
+        "Hiss": {
+          "length": 1.4,
+          "loop": false,
+          "events": {
+            "hiss": 0.28
+          }
+        },
+        "Swipe_Quick": {
+          "length": 0.5333,
+          "loop": false,
+          "hit_time": 0.224
+        },
+        "Mark_In": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Mark": {
+          "length": 2.4,
+          "loop": true
+        },
+        "Mark_Out": {
+          "length": 0.6,
+          "loop": false
+        },
+        "Wash_In": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Wash": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Wash_Out": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Squat_In": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Squat": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Squat_Out": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Sleep_In": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Sleep": {
+          "length": 6.0,
+          "loop": true
+        },
+        "Sleep_Out": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Groom_Sit_In": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Groom_Sit": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Groom_Sit_Out": {
+          "length": 0.8,
+          "loop": false
+        }
+      }
+    },
+    "bear": {
+      "model": "res://assets/models/wildlife/bear.glb",
+      "triangles": 14936,
+      "texture_size": 2048,
+      "markers": {
+        "Head": {
+          "bone": "head",
+          "rest": [
+            -0.0,
+            0.9641,
+            -0.8755
+          ]
+        },
+        "Mouth": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            0.8261,
+            -1.0132
+          ]
+        },
+        "Chest": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.7761,
+            -0.18
+          ]
+        },
+        "Withers": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            1.2173,
+            -0.3
+          ]
+        },
+        "TailBase": {
+          "bone": "pelvis",
+          "rest": [
+            0.0,
+            0.9311,
+            0.8
+          ]
+        },
+        "AttackPoint": {
+          "bone": "leg_front_R_foot",
+          "rest": [
+            0.17,
+            0.0811,
+            -0.64
+          ]
+        }
+      },
+      "feet": {
+        "FL": {
+          "tip": [
+            -0.17,
+            0.0511,
+            -0.6
+          ],
+          "toe_len": 0.1031
+        },
+        "HL": {
+          "tip": [
+            -0.155,
+            0.0491,
+            0.31
+          ],
+          "toe_len": 0.1122
+        },
+        "FR": {
+          "tip": [
+            0.17,
+            0.0511,
+            -0.6
+          ],
+          "toe_len": 0.1031
+        },
+        "HR": {
+          "tip": [
+            0.155,
+            0.0491,
+            0.31
+          ],
+          "toe_len": 0.1122
+        }
+      },
+      "clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Alert": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Walk": {
+          "length": 0.6667,
+          "loop": true,
+          "ground_speed": 1.8242,
+          "foot_contacts": {
+            "FL": 0.1467,
+            "FR": 0.48,
+            "HL": 0.0,
+            "HR": 0.3333
+          },
+          "slip": 0.0524,
+          "gait": "stepa"
+        },
+        "Run": {
+          "length": 0.4667,
+          "loop": true,
+          "ground_speed": 5.4,
+          "foot_contacts": {
+            "FL": 0.2613,
+            "FR": 0.21,
+            "HL": 0.0,
+            "HR": 0.0467
+          },
+          "slip": 0.0,
+          "gait": "galop"
+        },
+        "Graze": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Lie_Down": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Rest": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Stand_Up": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Attack": {
+          "length": 0.8667,
+          "loop": false,
+          "hit_time": 0.3467
+        },
+        "Hit": {
+          "length": 0.4333,
+          "loop": false
+        },
+        "Death": {
+          "length": 1.8,
+          "loop": false,
+          "fall_side": 1.0
+        },
+        "Rear_Up": {
+          "length": 3.2,
+          "loop": false,
+          "events": {
+            "roar_start": 1.152,
+            "roar_end": 2.304,
+            "upright": 0.96
+          }
+        },
+        "Eat": {
+          "length": 3.2,
+          "loop": true
+        },
+        "Sniff_Ground": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Sniff_Air": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Look_Around": {
+          "length": 3.2,
+          "loop": false
+        },
+        "Listen": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Startle": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Notice": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Turn_L": {
+          "length": 1.0,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.22,
+            "FR": 0.72,
+            "HL": 0.0,
+            "HR": 0.5
+          },
+          "slip": 0.0,
+          "gait": "obrot",
+          "turn_rate": 1.1
+        },
+        "Turn_R": {
+          "length": 1.0,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.22,
+            "FR": 0.72,
+            "HL": 0.0,
+            "HR": 0.5
+          },
+          "slip": 0.0,
+          "gait": "obrot",
+          "turn_rate": 1.1
+        },
+        "Walk_Start": {
+          "length": 0.5,
+          "loop": false,
+          "ground_speed": 0.9127,
+          "events": {
+            "full_speed": 0.5
+          }
+        },
+        "Walk_Stop": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 0.9127,
+          "events": {
+            "stopped": 0.533
+          }
+        },
+        "Run_Start": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 2.7,
+          "events": {
+            "full_speed": 0.533
+          }
+        },
+        "Run_Stop": {
+          "length": 0.7333,
+          "loop": false,
+          "ground_speed": 2.7,
+          "events": {
+            "stopped": 0.733,
+            "skid": 0.088
+          }
+        },
+        "Back_Off": {
+          "length": 0.8667,
+          "loop": true,
+          "ground_speed": 0.9127,
+          "foot_contacts": {
+            "FL": 0.0,
+            "FR": 0.4333,
+            "HL": 0.2167,
+            "HR": 0.65
+          },
+          "slip": 0.0,
+          "gait": "cofanie",
+          "direction": "back"
+        },
+        "Leap": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "takeoff": 0.32,
+            "land": 0.8
+          }
+        },
+        "Jump_Down": {
+          "length": 0.8667,
+          "loop": false,
+          "events": {
+            "takeoff": 0.208,
+            "land": 0.451
+          }
+        },
+        "Limp": {
+          "length": 0.8667,
+          "loop": true,
+          "ground_speed": 1.1783,
+          "foot_contacts": {
+            "FL": 0.1907,
+            "FR": 0.624,
+            "HL": 0.0,
+            "HR": 0.4333
+          },
+          "slip": 0.0,
+          "gait": "kulenie"
+        },
+        "Walk_Tired": {
+          "length": 0.8667,
+          "loop": true,
+          "ground_speed": 1.1865,
+          "foot_contacts": {
+            "FL": 0.1907,
+            "FR": 0.624,
+            "HL": 0.0,
+            "HR": 0.4333
+          },
+          "slip": 0.0,
+          "gait": "zmeczony"
+        },
+        "Attack_Miss": {
+          "length": 0.9333,
+          "loop": false,
+          "events": {
+            "whiff": 0.327
+          }
+        },
+        "Attack_Recoil": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Hit_L": {
+          "length": 0.4333,
+          "loop": false
+        },
+        "Hit_R": {
+          "length": 0.4333,
+          "loop": false
+        },
+        "Hit_Back": {
+          "length": 0.4333,
+          "loop": false
+        },
+        "Hit_Heavy": {
+          "length": 0.7333,
+          "loop": false
+        },
+        "Stagger": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Knockback": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Knockdown": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "ground": 0.62
+          }
+        },
+        "Down": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Get_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Stun": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Stun_Recover": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Yelp": {
+          "length": 0.5333,
+          "loop": false,
+          "events": {
+            "yelp": 0.096
+          }
+        },
+        "Stumble": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Idle_2": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Idle_Flick": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Pant": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Scratch": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Shake_Off": {
+          "length": 1.4,
+          "loop": false
+        },
+        "Stretch": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Yawn": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Groom": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Doze": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Wake": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Cower": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Lick_Wound": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Stare": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Death_2": {
+          "length": 3.9,
+          "loop": false,
+          "events": {
+            "knees": 1.326,
+            "last_breath": 2.106,
+            "on_side": 2.964,
+            "still": 3.479
+          },
+          "fall_side": -1.0
+        },
+        "Death_3": {
+          "length": 3.5,
+          "loop": false,
+          "events": {
+            "knees": 1.12,
+            "last_breath": 1.75,
+            "on_side": 2.52,
+            "still": 3.059
+          },
+          "fall_side": 1.0
+        },
+        "Track": {
+          "length": 0.9,
+          "loop": true,
+          "ground_speed": 1.0952,
+          "foot_contacts": {
+            "FL": 0.198,
+            "FR": 0.648,
+            "HL": 0.0,
+            "HR": 0.45
+          },
+          "slip": 0.0,
+          "gait": "tropienie"
+        },
+        "Pace_L": {
+          "length": 0.8,
+          "loop": true,
+          "ground_speed": 1.369,
+          "foot_contacts": {
+            "FL": 0.176,
+            "FR": 0.576,
+            "HL": 0.0,
+            "HR": 0.4
+          },
+          "slip": 0.0,
+          "gait": "krazenie",
+          "pace_angle": 40.0
+        },
+        "Pace_R": {
+          "length": 0.8,
+          "loop": true,
+          "ground_speed": 1.369,
+          "foot_contacts": {
+            "FL": 0.176,
+            "FR": 0.576,
+            "HL": 0.0,
+            "HR": 0.4
+          },
+          "slip": 0.0,
+          "gait": "krazenie",
+          "pace_angle": 40.0
+        },
+        "Bluff_Stop": {
+          "length": 1.5,
+          "loop": false,
+          "events": {
+            "slam": 0.9,
+            "huff": 1.02
+          }
+        },
+        "Paw_Slam": {
+          "length": 1.3,
+          "loop": false,
+          "events": {
+            "slam": 0.611
+          }
+        },
+        "Roar": {
+          "length": 2.2,
+          "loop": false,
+          "events": {
+            "roar_start": 0.594,
+            "roar_end": 1.584
+          }
+        },
+        "Maul": {
+          "length": 1.8,
+          "loop": false,
+          "hit_time": 0.486,
+          "hit_times": [
+            0.486,
+            0.936,
+            1.386
+          ]
+        },
+        "Bite_Quick": {
+          "length": 0.6,
+          "loop": false,
+          "hit_time": 0.252
+        },
+        "Tree_Rub": {
+          "length": 3.2,
+          "loop": false
+        },
+        "Squat_In": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Squat": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Squat_Out": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Sleep_In": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Sleep": {
+          "length": 6.0,
+          "loop": true
+        },
+        "Sleep_Out": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Ear_Scratch_In": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Ear_Scratch": {
+          "length": 2.4,
+          "loop": true
+        },
+        "Ear_Scratch_Out": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Sit_Down": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Sit": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Sit_Up": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Stand_Two_In": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Stand_Two": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Stand_Two_Out": {
+          "length": 1.2,
+          "loop": false
+        },
+        "Tree_Scratch_In": {
+          "length": 1.6,
+          "loop": false
+        },
+        "Tree_Scratch": {
+          "length": 2.4,
+          "loop": true,
+          "events": {
+            "scrape_1": 0.02,
+            "scrape_2": 0.6,
+            "scrape_3": 1.2,
+            "scrape_4": 1.8
+          },
+          "trunk_dist": 0.95
+        },
+        "Tree_Scratch_Out": {
+          "length": 1.4,
+          "loop": false
+        }
+      }
+    },
+    "deer": {
+      "model": "res://assets/models/wildlife/deer.glb",
+      "triangles": 15100,
+      "texture_size": 2048,
+      "markers": {
+        "Head": {
+          "bone": "head",
+          "rest": [
+            0.0001,
+            1.5851,
+            -0.8229
+          ]
+        },
+        "Mouth": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            1.395,
+            -1.075
+          ]
+        },
+        "Chest": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.975,
+            -0.22
+          ]
+        },
+        "Withers": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            1.2744,
+            -0.34
+          ]
+        },
+        "TailBase": {
+          "bone": "pelvis",
+          "rest": [
+            0.0,
+            1.12,
+            0.72
+          ]
+        },
+        "AttackPoint": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            2.09,
+            -0.97
+          ]
+        }
+      },
+      "feet": {
+        "FL": {
+          "tip": [
+            -0.115,
+            0.0,
+            -0.54
+          ],
+          "toe_len": 0.1526
+        },
+        "HL": {
+          "tip": [
+            -0.115,
+            0.0,
+            0.5
+          ],
+          "toe_len": 0.1526
+        },
+        "FR": {
+          "tip": [
+            0.115,
+            0.0,
+            -0.54
+          ],
+          "toe_len": 0.1526
+        },
+        "HR": {
+          "tip": [
+            0.115,
+            -0.0,
+            0.5
+          ],
+          "toe_len": 0.1526
+        }
+      },
+      "clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Alert": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Walk": {
+          "length": 0.6667,
+          "loop": true,
+          "ground_speed": 2.0049,
+          "foot_contacts": {
+            "FL": 0.1667,
+            "FR": 0.5,
+            "HL": 0.0,
+            "HR": 0.3333
+          },
+          "slip": 0.1074,
+          "gait": "stepa"
+        },
+        "Run": {
+          "length": 0.5,
+          "loop": true,
+          "ground_speed": 6.8,
+          "foot_contacts": {
+            "FL": 0.21,
+            "FR": 0.265,
+            "HL": 0.0,
+            "HR": 0.06
+          },
+          "slip": 0.0,
+          "gait": "galop"
+        },
+        "Graze": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Lie_Down": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Rest": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Stand_Up": {
+          "length": 1.6,
+          "loop": false
+        },
+        "Attack": {
+          "length": 0.6667,
+          "loop": false,
+          "hit_time": 0.2667
+        },
+        "Hit": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Death": {
+          "length": 1.6,
+          "loop": false,
+          "fall_side": 1.0
+        },
+        "Sniff_Ground": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Sniff_Air": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Look_Around": {
+          "length": 3.2,
+          "loop": false
+        },
+        "Listen": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Startle": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Notice": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Turn_L": {
+          "length": 1.0,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.25,
+            "FR": 0.75,
+            "HL": 0.0,
+            "HR": 0.5
+          },
+          "slip": 0.0011,
+          "gait": "obrot",
+          "turn_rate": 1.2164
+        },
+        "Turn_R": {
+          "length": 1.0,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.25,
+            "FR": 0.75,
+            "HL": 0.0,
+            "HR": 0.5
+          },
+          "slip": 0.0011,
+          "gait": "obrot",
+          "turn_rate": 1.2164
+        },
+        "Walk_Start": {
+          "length": 0.5,
+          "loop": false,
+          "ground_speed": 1.0039,
+          "events": {
+            "full_speed": 0.5
+          }
+        },
+        "Walk_Stop": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 1.0039,
+          "events": {
+            "stopped": 0.533
+          }
+        },
+        "Run_Start": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 3.4,
+          "events": {
+            "full_speed": 0.533
+          }
+        },
+        "Run_Stop": {
+          "length": 0.7333,
+          "loop": false,
+          "ground_speed": 3.4,
+          "events": {
+            "stopped": 0.733,
+            "skid": 0.088
+          }
+        },
+        "Back_Off": {
+          "length": 0.8667,
+          "loop": true,
+          "ground_speed": 1.0039,
+          "foot_contacts": {
+            "FL": 0.0,
+            "FR": 0.4333,
+            "HL": 0.2167,
+            "HR": 0.65
+          },
+          "slip": 0.0001,
+          "gait": "cofanie",
+          "direction": "back"
+        },
+        "Leap": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "takeoff": 0.32,
+            "land": 0.8
+          }
+        },
+        "Jump_Down": {
+          "length": 0.8667,
+          "loop": false,
+          "events": {
+            "takeoff": 0.208,
+            "land": 0.451
+          }
+        },
+        "Limp": {
+          "length": 0.8667,
+          "loop": true,
+          "ground_speed": 1.2888,
+          "foot_contacts": {
+            "FL": 0.2167,
+            "FR": 0.65,
+            "HL": 0.0,
+            "HR": 0.4333
+          },
+          "slip": 0.0006,
+          "gait": "kulenie"
+        },
+        "Walk_Tired": {
+          "length": 0.8667,
+          "loop": true,
+          "ground_speed": 1.3051,
+          "foot_contacts": {
+            "FL": 0.2167,
+            "FR": 0.65,
+            "HL": 0.0,
+            "HR": 0.4333
+          },
+          "slip": 0.0004,
+          "gait": "zmeczony"
+        },
+        "Attack_Miss": {
+          "length": 0.9333,
+          "loop": false,
+          "events": {
+            "whiff": 0.327
+          }
+        },
+        "Attack_Recoil": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Hit_L": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_R": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Back": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Heavy": {
+          "length": 0.7333,
+          "loop": false
+        },
+        "Stagger": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Knockback": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Knockdown": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "ground": 0.62
+          }
+        },
+        "Down": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Get_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Stun": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Stun_Recover": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Yelp": {
+          "length": 0.5333,
+          "loop": false,
+          "events": {
+            "yelp": 0.096
+          }
+        },
+        "Stumble": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Idle_2": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Idle_Flick": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Pant": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Scratch": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Shake_Off": {
+          "length": 1.4,
+          "loop": false
+        },
+        "Stretch": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Yawn": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Groom": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Doze": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Wake": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Cower": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Lick_Wound": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Stare": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Death_2": {
+          "length": 3.4,
+          "loop": false,
+          "events": {
+            "knees": 1.156,
+            "last_breath": 1.836,
+            "on_side": 2.584,
+            "still": 3.033
+          },
+          "fall_side": -1.0
+        },
+        "Death_3": {
+          "length": 3.0,
+          "loop": false,
+          "events": {
+            "knees": 0.96,
+            "last_breath": 1.5,
+            "on_side": 2.16,
+            "still": 2.622
+          },
+          "fall_side": 1.0
+        },
+        "Stomp": {
+          "length": 1.2,
+          "loop": false,
+          "events": {
+            "stomp_1": 0.42,
+            "stomp_2": 0.816
+          }
+        },
+        "Horn_Threat": {
+          "length": 1.6,
+          "loop": false,
+          "events": {
+            "feint": 0.992
+          }
+        },
+        "Snort": {
+          "length": 1.1,
+          "loop": false,
+          "events": {
+            "snort": 0.363
+          }
+        },
+        "Hoof_Strike": {
+          "length": 1.2,
+          "loop": false,
+          "hit_time": 0.66
+        }
+      }
+    },
+    "goat": {
+      "model": "res://assets/models/wildlife/goat.glb",
+      "triangles": 13548,
+      "texture_size": 2048,
+      "markers": {
+        "Head": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            0.9715,
+            -0.5421
+          ]
+        },
+        "Mouth": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            0.815,
+            -0.6846
+          ]
+        },
+        "Chest": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.5825,
+            -0.14
+          ]
+        },
+        "Withers": {
+          "bone": "chest",
+          "rest": [
+            0.0,
+            0.8406,
+            -0.18
+          ]
+        },
+        "TailBase": {
+          "bone": "pelvis",
+          "rest": [
+            0.0,
+            0.715,
+            0.48
+          ]
+        },
+        "AttackPoint": {
+          "bone": "head",
+          "rest": [
+            0.0,
+            1.06,
+            -0.52
+          ]
+        }
+      },
+      "feet": {
+        "FL": {
+          "tip": [
+            -0.085,
+            0.0,
+            -0.33
+          ],
+          "toe_len": 0.0943
+        },
+        "HL": {
+          "tip": [
+            -0.085,
+            0.0,
+            0.34
+          ],
+          "toe_len": 0.0943
+        },
+        "FR": {
+          "tip": [
+            0.085,
+            0.0,
+            -0.33
+          ],
+          "toe_len": 0.0943
+        },
+        "HR": {
+          "tip": [
+            0.085,
+            0.0,
+            0.34
+          ],
+          "toe_len": 0.0943
+        }
+      },
+      "clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Alert": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Walk": {
+          "length": 0.5333,
+          "loop": true,
+          "ground_speed": 1.5977,
+          "foot_contacts": {
+            "FL": 0.1333,
+            "FR": 0.4,
+            "HL": 0.0,
+            "HR": 0.2667
+          },
+          "slip": 0.0519,
+          "gait": "stepa"
+        },
+        "Run": {
+          "length": 0.4,
+          "loop": true,
+          "ground_speed": 5.8,
+          "foot_contacts": {
+            "FL": 0.172,
+            "FR": 0.212,
+            "HL": 0.0,
+            "HR": 0.04
+          },
+          "slip": 0.0,
+          "gait": "galop"
+        },
+        "Graze": {
+          "length": 4.0,
+          "loop": true
+        },
+        "Lie_Down": {
+          "length": 1.8,
+          "loop": false
+        },
+        "Rest": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Stand_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Attack": {
+          "length": 0.6667,
+          "loop": false,
+          "hit_time": 0.2667
+        },
+        "Hit": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Death": {
+          "length": 1.5,
+          "loop": false,
+          "fall_side": 1.0
+        },
+        "Sniff_Ground": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Sniff_Air": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Look_Around": {
+          "length": 3.2,
+          "loop": false
+        },
+        "Listen": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Startle": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Notice": {
+          "length": 1.3,
+          "loop": false
+        },
+        "Turn_L": {
+          "length": 0.8,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.2,
+            "FR": 0.6,
+            "HL": 0.0,
+            "HR": 0.4
+          },
+          "slip": 0.0009,
+          "gait": "obrot",
+          "turn_rate": 1.9476
+        },
+        "Turn_R": {
+          "length": 0.8,
+          "loop": true,
+          "foot_contacts": {
+            "FL": 0.2,
+            "FR": 0.6,
+            "HL": 0.0,
+            "HR": 0.4
+          },
+          "slip": 0.0009,
+          "gait": "obrot",
+          "turn_rate": 1.9476
+        },
+        "Walk_Start": {
+          "length": 0.5,
+          "loop": false,
+          "ground_speed": 0.7998,
+          "events": {
+            "full_speed": 0.5
+          }
+        },
+        "Walk_Stop": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 0.7998,
+          "events": {
+            "stopped": 0.533
+          }
+        },
+        "Run_Start": {
+          "length": 0.5333,
+          "loop": false,
+          "ground_speed": 2.9,
+          "events": {
+            "full_speed": 0.533
+          }
+        },
+        "Run_Stop": {
+          "length": 0.7333,
+          "loop": false,
+          "ground_speed": 2.9,
+          "events": {
+            "stopped": 0.733,
+            "skid": 0.088
+          }
+        },
+        "Back_Off": {
+          "length": 0.7,
+          "loop": true,
+          "ground_speed": 0.7998,
+          "foot_contacts": {
+            "FL": 0.0,
+            "FR": 0.35,
+            "HL": 0.175,
+            "HR": 0.525
+          },
+          "slip": 0.0001,
+          "gait": "cofanie",
+          "direction": "back"
+        },
+        "Leap": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "takeoff": 0.32,
+            "land": 0.8
+          }
+        },
+        "Jump_Down": {
+          "length": 0.8667,
+          "loop": false,
+          "events": {
+            "takeoff": 0.208,
+            "land": 0.451
+          }
+        },
+        "Limp": {
+          "length": 0.7,
+          "loop": true,
+          "ground_speed": 1.0343,
+          "foot_contacts": {
+            "FL": 0.175,
+            "FR": 0.525,
+            "HL": 0.0,
+            "HR": 0.35
+          },
+          "slip": 0.0004,
+          "gait": "kulenie"
+        },
+        "Walk_Tired": {
+          "length": 0.7,
+          "loop": true,
+          "ground_speed": 1.0397,
+          "foot_contacts": {
+            "FL": 0.175,
+            "FR": 0.525,
+            "HL": 0.0,
+            "HR": 0.35
+          },
+          "slip": 0.0003,
+          "gait": "zmeczony"
+        },
+        "Attack_Miss": {
+          "length": 0.9333,
+          "loop": false,
+          "events": {
+            "whiff": 0.327
+          }
+        },
+        "Attack_Recoil": {
+          "length": 0.7,
+          "loop": false
+        },
+        "Hit_L": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_R": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Back": {
+          "length": 0.4,
+          "loop": false
+        },
+        "Hit_Heavy": {
+          "length": 0.7333,
+          "loop": false
+        },
+        "Stagger": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Knockback": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Knockdown": {
+          "length": 1.0,
+          "loop": false,
+          "events": {
+            "ground": 0.62
+          }
+        },
+        "Down": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Get_Up": {
+          "length": 1.5,
+          "loop": false
+        },
+        "Stun": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Stun_Recover": {
+          "length": 1.1,
+          "loop": false
+        },
+        "Yelp": {
+          "length": 0.5333,
+          "loop": false,
+          "events": {
+            "yelp": 0.096
+          }
+        },
+        "Stumble": {
+          "length": 0.9,
+          "loop": false
+        },
+        "Idle_2": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Idle_Flick": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Pant": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Scratch": {
+          "length": 2.4,
+          "loop": false
+        },
+        "Shake_Off": {
+          "length": 1.4,
+          "loop": false
+        },
+        "Stretch": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Yawn": {
+          "length": 2.0,
+          "loop": false
+        },
+        "Groom": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Doze": {
+          "length": 5.0,
+          "loop": true
+        },
+        "Wake": {
+          "length": 0.8,
+          "loop": false
+        },
+        "Cower": {
+          "length": 2.0,
+          "loop": true
+        },
+        "Lick_Wound": {
+          "length": 2.6,
+          "loop": false
+        },
+        "Stare": {
+          "length": 3.0,
+          "loop": true
+        },
+        "Death_2": {
+          "length": 3.4,
+          "loop": false,
+          "events": {
+            "knees": 1.156,
+            "last_breath": 1.836,
+            "on_side": 2.584,
+            "still": 3.033
+          },
+          "fall_side": -1.0
+        },
+        "Death_3": {
+          "length": 3.0,
+          "loop": false,
+          "events": {
+            "knees": 0.96,
+            "last_breath": 1.5,
+            "on_side": 2.16,
+            "still": 2.622
+          },
+          "fall_side": 1.0
+        },
+        "Stomp": {
+          "length": 1.2,
+          "loop": false,
+          "events": {
+            "stomp_1": 0.42,
+            "stomp_2": 0.816
+          }
+        },
+        "Horn_Threat": {
+          "length": 1.6,
+          "loop": false,
+          "events": {
+            "feint": 0.992
+          }
+        },
+        "Snort": {
+          "length": 1.1,
+          "loop": false,
+          "events": {
+            "snort": 0.363
+          }
+        },
+        "Headbutt_Charge": {
+          "length": 1.3,
+          "loop": false,
+          "hit_time": 0.715
+        }
+      }
+    }
+  },
+  "version": "2026-12-24",
+  "fps": 30,
+  "note": "Kontrakt klipów zwierząt (generate_wildlife.py). Klipy w miejscu (bez root motion), przód -Z. speed_scale klipu ruchu = prędkość_aktora / ground_speed (stopy bez poślizgu). hit_time = moment kontaktu ataku. foot_contacts = czasy postawienia łap (s) w pętli. Sekwencja leżenia: Lie_Down -> Rest (pętla) -> Stand_Up."
+}

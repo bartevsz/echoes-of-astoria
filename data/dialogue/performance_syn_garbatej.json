@@ -1,0 +1,27 @@
+{
+ "_uwagi": "Klucz: rozmowa → numer wypowiedzi w data/quests/syn_garbatej.json (dialogs). face = wagi min, cues = [chwila s, gest]; listener = mina i gesty słuchającego.",
+ "garbata": {
+  "0": {"face": {"sad": 0.9, "brow_up": 0.25}, "cues": [[0.0, "g_plea"], [3.0, "g_despair"]], "listener": {"face": {"brow_down": 0.25}, "cues": [[2.6, "e_nod"]]}},
+  "1": {"face": {"brow_up": 0.35}, "cues": [[0.0, "e_belt_open"]], "listener": {"face": {"sad": 0.7}}},
+  "2": {"face": {"sad": 0.6}, "cues": [[0.0, "g_wring"], [3.2, "g_heart"], [6.6, "g_point_forest"], [10.0, "g_eye"]], "points": {"forest": true}, "listener": {"face": {"brow_down": 0.2}, "cues": [[3.0, "e_nod"], [9.0, "e_nod"]]}},
+  "3": {"face": {"brow_up": 0.5}, "cues": [[0.0, "e_open"]], "listener": {"face": {"sad": 0.6}}},
+  "4": {"face": {"sad": 1.0, "brow_up": 0.2}, "cues": [[0.0, "g_clasp"], [2.6, "g_despair"], [5.4, "g_eye"]], "listener": {"face": {"sad": 0.25}, "cues": [[2.4, "e_nod"]]}},
+  "5": {"face": {"brow_up": 0.2}, "cues": [[0.0, "e_give"]], "listener": {"face": {"sad": 0.4, "brow_up": 0.3}}},
+  "6": {"face": {"sad": 0.35, "smile": 0.25}, "cues": [[0.0, "g_heart"], [2.8, "g_give"], [6.0, "g_clasp"]], "listener": {"face": {}, "cues": [[5.5, "e_nod"]]}}
+ },
+ "aleksandr": {
+  "0": {"face": {"smile": 0.2}, "cues": [[0.0, "e_nod"]], "listener": {"face": {"sad": 0.3}}},
+  "1": {"face": {"sad": 0.3}, "cues": [[0.0, "a_nod"]], "listener": {"face": {}, "cues": [[0.4, "e_nod"]]}},
+  "2": {"face": {"brow_down": 0.15}, "cues": [[0.0, "e_belt"]], "listener": {"face": {"sad": 0.45, "brow_up": 0.3}}},
+  "3": {"face": {"sad": 0.85}, "cues": [[0.0, "a_down"], [2.6, "a_shrug"], [5.0, "a_crossed"]], "listener": {"face": {"brow_down": 0.2}, "cues": [[4.5, "e_nod"]]}},
+  "4": {"face": {"brow_up": 0.35}, "cues": [[0.0, "e_open"]], "listener": {"face": {"sad": 0.5}}},
+  "5": {"face": {"sad": 0.35}, "cues": [[0.0, "a_nod"], [1.0, "a_point_field"]], "points": {"field": true}, "listener": {"face": {}, "cues": [[1.6, "e_nod"]]}},
+  "6": {"face": {"brow_up": 0.4}, "cues": [[0.0, "e_firm"]], "listener": {"face": {"brow_down": 0.4}}},
+  "7": {"face": {"brow_down": 0.6, "sad": 0.25}, "cues": [[0.0, "a_explain"]], "listener": {"face": {}, "cues": [[1.2, "e_nod"]]}},
+  "8": {"face": {"brow_down": 0.25, "smile": 0.2}, "cues": [[0.0, "e_belt"]], "listener": {"face": {"brow_up": 0.35}}},
+  "9": {"face": {"brow_down": 0.5, "sad": 0.2}, "cues": [[0.0, "a_explain"], [2.4, "a_weigh"]], "listener": {"face": {"brow_down": 0.2}, "cues": [[3.4, "e_nod"]]}},
+  "10": {"face": {"brow_down": 0.3}, "cues": [[0.0, "e_firm"]], "listener": {"face": {"sad": 0.3}}},
+  "11": {"face": {"sad": 0.25, "smile": 0.35}, "cues": [[0.0, "a_nod"], [2.2, "a_explain"]], "listener": {"face": {"smile": 0.2}, "cues": [[3.0, "e_nod"]]}},
+  "12": {"face": {"smile": 0.3}, "cues": [[0.0, "e_chest"]], "listener": {"face": {"sad": 0.3}, "cues": [[0.7, "a_nod"]]}}
+ }
+}

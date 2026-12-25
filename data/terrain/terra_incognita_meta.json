@@ -1,0 +1,22 @@
+{
+  "source_map": "res://assets/maps/terra_incognita_map.jpg",
+  "heightmap": "res://data/terrain/terra_incognita_height.r16",
+  "splatmap": "res://data/terrain/terra_incognita_splat.png",
+  "watermap": "res://data/terrain/terra_incognita_water.png",
+  "landmap": "res://data/terrain/terra_incognita_land.png",
+  "resolution": [
+    1024,
+    575
+  ],
+  "world_size_x": 2048.0,
+  "world_size_z": 1151.511077158136,
+  "height_min_m": -19.305130004882812,
+  "height_max_m": 140.0,
+  "sea_level_m": 0.0,
+  "splat_channels": {
+    "R": "trawa",
+    "G": "las",
+    "B": "skala",
+    "A": "piasek"
+  }
+}

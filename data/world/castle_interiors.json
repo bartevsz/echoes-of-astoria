@@ -1,0 +1,6100 @@
+{
+ "opis": "Wyposażenie zamku (assets/blender/castle_interiors.py). Układ planu: x wschód, y północ, z góra; Godot = (x, z, -y), obrót wokół osi pionowej.",
+ "rekwizyty": [
+  {
+   "id": "wielka_sala_throne_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/throne.glb",
+   "poz": [
+    -8.75,
+    -12.5,
+    0.4
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_tapestry_b_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/tapestry_b.glb",
+   "poz": [
+    -9.496,
+    -12.5,
+    3.5
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_candelabra_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/candelabra.glb",
+   "poz": [
+    -8.95,
+    -13.95,
+    0.4
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -8.9,
+    -10.95,
+    0.4
+   ],
+   "obrot": 78.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_armor_stand_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -9.104,
+    -9.45,
+    0.0
+   ],
+   "obrot": 78.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_carpet_runner_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/carpet_runner.glb",
+   "poz": [
+    -1.75,
+    -12.5,
+    0.022
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_long_table_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/long_table.glb",
+   "poz": [
+    -2.35,
+    -10.45,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_bench_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -3.3,
+    -9.72,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -3.4,
+    -11.28,
+    0.0
+   ],
+   "obrot": 176.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_3",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -1.7,
+    -11.36,
+    0.0
+   ],
+   "obrot": 214.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_candles_cluster_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -2.0,
+    -10.5,
+    0.735
+   ],
+   "obrot": 40.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_long_table_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/long_table.glb",
+   "poz": [
+    -3.55,
+    -15.05,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_4",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -4.7,
+    -14.22,
+    0.0
+   ],
+   "obrot": 2.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_5",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -2.6,
+    -14.2,
+    0.0
+   ],
+   "obrot": 354.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_bench_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -3.9,
+    -15.8,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_6",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -2.2,
+    -15.92,
+    0.0
+   ],
+   "obrot": 187.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_candles_cluster_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -4.4,
+    -15.1,
+    0.737
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_long_table_3",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/long_table.glb",
+   "poz": [
+    1.05,
+    -15.2,
+    0.0
+   ],
+   "obrot": 3.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_bench_3",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    0.6,
+    -14.46,
+    0.0
+   ],
+   "obrot": 2.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_high_chair_7",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    2.4,
+    -14.36,
+    0.0
+   ],
+   "obrot": 14.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_fireplace_great_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/fireplace_great.glb",
+   "poz": [
+    -1.9,
+    -17.75,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_woodpile_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/village/woodpile.glb",
+   "poz": [
+    -4.75,
+    -17.875,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wielka_sala_chandelier_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/chandelier.glb",
+   "poz": [
+    -4.1,
+    -13.0,
+    6.3
+   ],
+   "obrot": 10.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_chandelier_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/chandelier.glb",
+   "poz": [
+    1.6,
+    -13.0,
+    6.1
+   ],
+   "obrot": 37.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_tapestry_a_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/tapestry_a.glb",
+   "poz": [
+    -4.0,
+    -6.704,
+    3.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_wall_torch_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -7.4,
+    -6.704,
+    2.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_banner_long_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/banner_long.glb",
+   "poz": [
+    -5.9,
+    -18.296,
+    5.75
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_banner_long_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/banner_long.glb",
+   "poz": [
+    2.1,
+    -18.296,
+    5.75
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_shield_wall_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    3.4,
+    -18.296,
+    2.1
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_bench_4",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -7.2,
+    -18.086,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_barrel_1",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    4.25,
+    -17.901,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_wall_torch_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    4.796,
+    -10.55,
+    2.1
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_wall_torch_3",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    4.796,
+    -14.45,
+    2.1
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wielka_sala_tapestry_a_2",
+   "pokoj": "wielka_sala",
+   "model": "res://assets/models/castle/props/tapestry_a.glb",
+   "poz": [
+    4.796,
+    -16.6,
+    4.3
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuchnia_fireplace_great_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/fireplace_great.glb",
+   "poz": [
+    -13.2,
+    -13.511,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 0.93
+  },
+  {
+   "id": "kuchnia_kitchen_table_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/kitchen_table.glb",
+   "poz": [
+    -12.75,
+    -16.25,
+    0.0
+   ],
+   "obrot": 8.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuchnia_bench_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -12.9,
+    -16.98,
+    0.0
+   ],
+   "obrot": 184.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuchnia_cask_rack_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/cask_rack.glb",
+   "poz": [
+    -15.35,
+    -17.24,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 0.84
+  },
+  {
+   "id": "kuchnia_barrel_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    -15.445,
+    -14.42,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 0.88
+  },
+  {
+   "id": "kuchnia_kitchen_shelf_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/kitchen_shelf.glb",
+   "poz": [
+    -10.304,
+    -17.1,
+    1.35
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuchnia_hanging_pots_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/hanging_pots.glb",
+   "poz": [
+    -10.304,
+    -13.95,
+    2.3
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuchnia_hams_herbs_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/hams_herbs.glb",
+   "poz": [
+    -14.0,
+    -16.0,
+    3.45
+   ],
+   "obrot": 80.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuchnia_grain_sacks_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/props/grain_sacks.glb",
+   "poz": [
+    -10.95,
+    -13.85,
+    0.0
+   ],
+   "obrot": 285.0,
+   "skala": 0.85
+  },
+  {
+   "id": "kuchnia_candles_cluster_1",
+   "pokoj": "kuchnia",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -13.68,
+    -16.13,
+    0.81
+   ],
+   "obrot": 20.0,
+   "skala": 0.62
+  },
+  {
+   "id": "klatka_chandelier_1",
+   "pokoj": "klatka",
+   "model": "res://assets/models/castle/props/chandelier.glb",
+   "poz": [
+    -13.05,
+    -9.55,
+    12.4
+   ],
+   "obrot": 15.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klatka_wall_torch_1",
+   "pokoj": "klatka",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -11.6,
+    -6.704,
+    2.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klatka_shield_wall_1",
+   "pokoj": "klatka",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    -14.75,
+    -6.704,
+    2.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klatka_wall_torch_2",
+   "pokoj": "klatka",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -11.6,
+    -6.704,
+    -2.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klatka_tapestry_c_1",
+   "pokoj": "klatka",
+   "model": "res://assets/models/castle/props/tapestry_c.glb",
+   "poz": [
+    -11.4,
+    -6.704,
+    7.3
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klatka_banner_long_1",
+   "pokoj": "klatka",
+   "model": "res://assets/models/castle/props/banner_long.glb",
+   "poz": [
+    -11.3,
+    -6.704,
+    11.55
+   ],
+   "obrot": 0.0,
+   "skala": 0.85
+  },
+  {
+   "id": "galeria_tapestry_a_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/tapestry_a.glb",
+   "poz": [
+    -5.4,
+    -6.704,
+    7.3
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "galeria_armor_stand_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -1.4,
+    -7.086,
+    4.0
+   ],
+   "obrot": 10.0,
+   "skala": 1.0
+  },
+  {
+   "id": "galeria_shield_wall_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    2.1,
+    -6.704,
+    5.9
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "galeria_tapestry_b_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/tapestry_b.glb",
+   "poz": [
+    -9.496,
+    -12.2,
+    7.3
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "galeria_wall_sconce_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/wall_sconce.glb",
+   "poz": [
+    -9.496,
+    -10.3,
+    5.7
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "galeria_bookshelf_low_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -9.26,
+    -13.8,
+    4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "galeria_high_chair_1",
+   "pokoj": "galeria",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -8.4,
+    -17.55,
+    4.0
+   ],
+   "obrot": 160.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_bookshelf_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -15.56,
+    -17.08,
+    4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_bookshelf_2",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -15.56,
+    -13.92,
+    4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_bookshelf_3",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -14.45,
+    -13.24,
+    4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_bookshelf_4",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -14.5,
+    -18.06,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_bookshelf_low_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -10.54,
+    -17.2,
+    4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_bookshelf_5",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -10.54,
+    -13.95,
+    4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_rug_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/rug.glb",
+   "poz": [
+    -12.95,
+    -15.95,
+    4.0
+   ],
+   "obrot": 12.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_desk_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -12.7,
+    -16.1,
+    4.0
+   ],
+   "obrot": 14.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_high_chair_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -12.55,
+    -15.3,
+    4.0
+   ],
+   "obrot": 335.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_candles_cluster_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -13.2,
+    -16.15,
+    4.713
+   ],
+   "obrot": 70.0,
+   "skala": 1.0
+  },
+  {
+   "id": "biblioteka_chest_iron_1",
+   "pokoj": "biblioteka",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -12.35,
+    -17.97,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_carpet_runner_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/carpet_runner.glb",
+   "poz": [
+    -4.9,
+    -8.05,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_tapestry_c_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/tapestry_c.glb",
+   "poz": [
+    -3.4,
+    -9.496,
+    11.35
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_tapestry_a_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/tapestry_a.glb",
+   "poz": [
+    -0.4,
+    -9.496,
+    11.35
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_bench_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -3.4,
+    -9.286,
+    8.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_wall_sconce_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/wall_sconce.glb",
+   "poz": [
+    -5.1,
+    -9.496,
+    9.7
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_wall_sconce_2",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/wall_sconce.glb",
+   "poz": [
+    2.85,
+    -9.496,
+    9.7
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_armor_stand_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -6.1,
+    -7.065,
+    8.0
+   ],
+   "obrot": 354.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_tapestry_b_1",
+   "pokoj": "korytarz",
+   "model": "res://assets/models/castle/props/tapestry_b.glb",
+   "poz": [
+    4.796,
+    -8.1,
+    11.35
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_rug_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/rug.glb",
+   "poz": [
+    -6.35,
+    -14.3,
+    8.0
+   ],
+   "obrot": 92.0,
+   "skala": 1.25
+  },
+  {
+   "id": "rada_map_table_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/map_table.glb",
+   "poz": [
+    -6.35,
+    -14.3,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_high_chair_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -5.4,
+    -14.9,
+    8.0
+   ],
+   "obrot": 268.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_high_chair_2",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -5.42,
+    -13.85,
+    8.0
+   ],
+   "obrot": 280.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_high_chair_3",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -7.28,
+    -14.75,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_high_chair_4",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -7.55,
+    -13.55,
+    8.0
+   ],
+   "obrot": 62.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_chandelier_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/chandelier.glb",
+   "poz": [
+    -6.35,
+    -14.3,
+    11.45
+   ],
+   "obrot": 22.0,
+   "skala": 0.85
+  },
+  {
+   "id": "rada_tapestry_b_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/tapestry_b.glb",
+   "poz": [
+    -3.504,
+    -14.3,
+    11.35
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_shield_wall_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    -3.504,
+    -12.4,
+    10.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_chest_iron_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -3.83,
+    -16.7,
+    8.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "rada_bookshelf_1",
+   "pokoj": "rada",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -8.5,
+    -10.34,
+    8.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_bed_canopy_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/bed_canopy.glb",
+   "poz": [
+    -0.12,
+    -13.3,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_wardrobe_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/wardrobe.glb",
+   "poz": [
+    -0.945,
+    -15.9,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_chest_iron_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    1.42,
+    -13.35,
+    8.0
+   ],
+   "obrot": 92.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_fireplace_great_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/fireplace_great.glb",
+   "poz": [
+    4.36,
+    -16.55,
+    8.0
+   ],
+   "obrot": 270.0,
+   "skala": 0.8
+  },
+  {
+   "id": "komnata_pana_rug_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/rug.glb",
+   "poz": [
+    2.45,
+    -16.45,
+    8.0
+   ],
+   "obrot": 88.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_high_chair_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    1.75,
+    -15.95,
+    8.0
+   ],
+   "obrot": 98.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_desk_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    0.95,
+    -17.8,
+    8.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_high_chair_2",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    1.2,
+    -16.95,
+    8.0
+   ],
+   "obrot": 194.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_candles_cluster_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    0.45,
+    -17.8,
+    8.713
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_washstand_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/washstand.glb",
+   "poz": [
+    -1.045,
+    -11.7,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_tapestry_a_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/tapestry_a.glb",
+   "poz": [
+    -0.25,
+    -10.104,
+    11.35
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_bookshelf_low_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    3.5,
+    -10.34,
+    8.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "komnata_pana_armor_stand_1",
+   "pokoj": "komnata_pana",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    4.39,
+    -12.7,
+    8.0
+   ],
+   "obrot": 255.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_memorial_table_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/memorial_table.glb",
+   "poz": [
+    -13.05,
+    -17.8,
+    8.02
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_wall_relief_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/wall_relief.glb",
+   "poz": [
+    -13.05,
+    -18.296,
+    10.3
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_candelabra_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/candelabra.glb",
+   "poz": [
+    -14.55,
+    -17.5,
+    8.02
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_stone_vase_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/stone_vase.glb",
+   "poz": [
+    -11.6,
+    -17.8,
+    8.02
+   ],
+   "obrot": 0.0,
+   "skala": 0.8
+  },
+  {
+   "id": "kaplica_knight_statue_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/knight_statue.glb",
+   "poz": [
+    -15.1,
+    -13.75,
+    8.02
+   ],
+   "obrot": 42.0,
+   "skala": 0.62
+  },
+  {
+   "id": "kaplica_banner_long_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/banner_long.glb",
+   "poz": [
+    -15.796,
+    -17.2,
+    11.35
+   ],
+   "obrot": 90.0,
+   "skala": 0.78
+  },
+  {
+   "id": "kaplica_bookshelf_low_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -10.54,
+    -17.25,
+    8.02
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_bench_low_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/bench_low.glb",
+   "poz": [
+    -12.75,
+    -14.55,
+    8.02
+   ],
+   "obrot": 184.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_bench_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -11.4,
+    -13.214,
+    8.02
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_tapestry_c_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/tapestry_c.glb",
+   "poz": [
+    -13.1,
+    -13.004,
+    11.4
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_shield_wall_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    -11.3,
+    -13.004,
+    9.95
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kaplica_wall_sconce_1",
+   "pokoj": "kaplica",
+   "model": "res://assets/models/castle/props/wall_sconce.glb",
+   "poz": [
+    -10.304,
+    -13.9,
+    9.7
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_lantern_hanging_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    -6.0,
+    -13.4,
+    14.75
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_wardrobe_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/castle/props/wardrobe.glb",
+   "poz": [
+    -8.4,
+    -17.704,
+    12.0
+   ],
+   "obrot": 189.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_crate_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    -4.6,
+    -7.5,
+    12.0
+   ],
+   "obrot": 12.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_barrel_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    -8.95,
+    -10.3,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_cart_wheel_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/props/cart_wheel.glb",
+   "poz": [
+    -4.25,
+    -14.4,
+    12.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_armor_stand_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -4.472,
+    -12.3,
+    12.0
+   ],
+   "obrot": 303.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_bookshelf_low_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -5.0,
+    -16.4,
+    12.0
+   ],
+   "obrot": 215.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_chest_iron_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -8.9,
+    -14.2,
+    12.0
+   ],
+   "obrot": 70.0,
+   "skala": 1.0
+  },
+  {
+   "id": "strych_grain_sacks_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/props/grain_sacks.glb",
+   "poz": [
+    -6.4,
+    -17.5,
+    12.0
+   ],
+   "obrot": 200.0,
+   "skala": 0.9
+  },
+  {
+   "id": "strych_high_chair_1",
+   "pokoj": "strych",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -6.4,
+    -14.9,
+    12.0
+   ],
+   "obrot": 118.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_cell_cot_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    4.395,
+    -8.6,
+    12.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_cell_cot_2",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    4.35,
+    -10.6,
+    12.0
+   ],
+   "obrot": 90.0,
+   "skala": 0.62
+  },
+  {
+   "id": "cela_2_candles_cluster_1",
+   "pokoj": "cela_2",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -1.55,
+    -17.95,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 0.7
+  },
+  {
+   "id": "ukryta_komnata_desk_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    4.37,
+    -14.9,
+    12.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_high_chair_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    3.6,
+    -14.75,
+    12.0
+   ],
+   "obrot": 65.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_candles_cluster_2",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    4.35,
+    -14.45,
+    12.713
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_high_chair_2",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    0.9,
+    -8.6,
+    12.0
+   ],
+   "obrot": 285.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_arrow_barrel_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    1.35,
+    -7.75,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_chest_iron_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -0.9,
+    -13.6,
+    12.0
+   ],
+   "obrot": 262.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_bookshelf_low_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    2.6,
+    -18.06,
+    12.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_bucket_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    1.6,
+    -17.8,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ukryta_komnata_amphora_1",
+   "pokoj": "ukryta_komnata",
+   "model": "res://assets/models/props/amphora.glb",
+   "poz": [
+    -0.9,
+    -17.5,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_warden_table_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    -7.0,
+    -9.3,
+    -4.0
+   ],
+   "obrot": 96.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_high_chair_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -7.75,
+    -9.15,
+    -4.0
+   ],
+   "obrot": 97.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_high_chair_2",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -6.75,
+    -8.05,
+    -4.0
+   ],
+   "obrot": 340.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_wall_torch_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -6.004,
+    -10.95,
+    -2.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_weapon_rack_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    -9.2,
+    -11.6,
+    -4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_stocks_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/stocks.glb",
+   "poz": [
+    -7.35,
+    -16.9,
+    -4.0
+   ],
+   "obrot": 28.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_shackles_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/shackles.glb",
+   "poz": [
+    -8.9,
+    -18.296,
+    -1.9
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_bucket_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    -9.295,
+    -17.6,
+    -4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "straznica_lochu_barrel_1",
+   "pokoj": "straznica_lochu",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    -6.399,
+    -14.5,
+    -4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_cel_wall_torch_1",
+   "pokoj": "korytarz_cel",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    4.796,
+    -12.0,
+    -1.58
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "korytarz_cel_lantern_hanging_1",
+   "pokoj": "korytarz_cel",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    -3.0,
+    -12.5,
+    -0.55
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_1_cell_cot_1",
+   "pokoj": "cela_1",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    -5.195,
+    -16.8,
+    -4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_1_bucket_1",
+   "pokoj": "cela_1",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    -2.75,
+    -18.095,
+    -4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_1_shackles_1",
+   "pokoj": "cela_1",
+   "model": "res://assets/models/castle/props/shackles.glb",
+   "poz": [
+    -4.1,
+    -18.296,
+    -2.1
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_2_skeleton_sitting_1",
+   "pokoj": "cela_2",
+   "model": "res://assets/models/castle/props/skeleton_sitting.glb",
+   "poz": [
+    -0.9,
+    -18.296,
+    -4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_2_shackles_1",
+   "pokoj": "cela_2",
+   "model": "res://assets/models/castle/props/shackles.glb",
+   "poz": [
+    0.45,
+    -18.296,
+    -2.1
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_3_hanging_cage_1",
+   "pokoj": "cela_3",
+   "model": "res://assets/models/castle/props/hanging_cage.glb",
+   "poz": [
+    3.5,
+    -16.75,
+    -0.55
+   ],
+   "obrot": 24.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_3_shackles_1",
+   "pokoj": "cela_3",
+   "model": "res://assets/models/castle/props/shackles.glb",
+   "poz": [
+    4.796,
+    -15.2,
+    -2.1
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_3_bucket_1",
+   "pokoj": "cela_3",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    2.0,
+    -17.9,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 0.9
+  },
+  {
+   "id": "cela_4_bucket_1",
+   "pokoj": "cela_4",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    -5.2,
+    -7.15,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_4_shackles_1",
+   "pokoj": "cela_4",
+   "model": "res://assets/models/castle/props/shackles.glb",
+   "poz": [
+    -5.596,
+    -9.0,
+    -2.1
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_5_cell_cot_1",
+   "pokoj": "cela_5",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    -0.7,
+    -7.105,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_5_bucket_1",
+   "pokoj": "cela_5",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    0.95,
+    -7.05,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cela_6_cell_cot_1",
+   "pokoj": "cela_6",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    2.6,
+    -7.105,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klucznik_warden_table_1",
+   "pokoj": "klucznik",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    -12.6,
+    -17.87,
+    -4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klucznik_high_chair_1",
+   "pokoj": "klucznik",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -12.4,
+    -17.1,
+    -4.0
+   ],
+   "obrot": 192.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klucznik_candles_cluster_1",
+   "pokoj": "klucznik",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -13.0,
+    -17.9,
+    -3.243
+   ],
+   "obrot": 0.0,
+   "skala": 0.9
+  },
+  {
+   "id": "klucznik_cell_cot_1",
+   "pokoj": "klucznik",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    -14.5,
+    -13.405,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klucznik_chest_iron_1",
+   "pokoj": "klucznik",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -12.7,
+    -13.33,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "klucznik_bookshelf_low_1",
+   "pokoj": "klucznik",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -11.2,
+    -13.24,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_treasure_open_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/treasure_open.glb",
+   "poz": [
+    -17.405,
+    -13.72,
+    -4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_chest_iron_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -17.377,
+    -12.52,
+    -4.0
+   ],
+   "obrot": 265.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_treasure_open_2",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/treasure_open.glb",
+   "poz": [
+    -18.95,
+    -16.04,
+    -4.0
+   ],
+   "obrot": 186.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_gold_pile_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/gold_pile.glb",
+   "poz": [
+    -20.3,
+    -15.86,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_treasure_open_3",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/treasure_open.glb",
+   "poz": [
+    -21.72,
+    -16.048,
+    -4.0
+   ],
+   "obrot": 175.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_gold_pile_2",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/gold_pile.glb",
+   "poz": [
+    -21.0,
+    -13.0,
+    -4.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.2
+  },
+  {
+   "id": "skarbiec_armor_stand_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -21.8,
+    -11.6,
+    -4.0
+   ],
+   "obrot": 60.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_knight_statue_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/knight_statue.glb",
+   "poz": [
+    -22.0,
+    -14.75,
+    -4.0
+   ],
+   "obrot": 80.0,
+   "skala": 0.6
+  },
+  {
+   "id": "skarbiec_shield_wall_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    -20.4,
+    -16.496,
+    -2.1
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "skarbiec_candles_cluster_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -20.05,
+    -13.9,
+    -4.0
+   ],
+   "obrot": 0.0,
+   "skala": 0.7
+  },
+  {
+   "id": "skarbiec_lantern_hanging_1",
+   "pokoj": "skarbiec",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    -19.9,
+    -12.9,
+    -0.55
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "relikwiarz_crate_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    -17.6,
+    -13.3,
+    0.0
+   ],
+   "obrot": 6.0,
+   "skala": 1.0
+  },
+  {
+   "id": "relikwiarz_crate_2",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    -17.62,
+    -13.26,
+    0.817
+   ],
+   "obrot": 24.0,
+   "skala": 0.8
+  },
+  {
+   "id": "relikwiarz_wardrobe_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/castle/props/wardrobe.glb",
+   "poz": [
+    -19.0,
+    -15.96,
+    0.0
+   ],
+   "obrot": 173.0,
+   "skala": 1.0
+  },
+  {
+   "id": "relikwiarz_bookshelf_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -21.2,
+    -16.26,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "relikwiarz_cask_rack_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/castle/props/cask_rack.glb",
+   "poz": [
+    -20.4,
+    -12.0,
+    0.0
+   ],
+   "obrot": 5.0,
+   "skala": 1.0
+  },
+  {
+   "id": "relikwiarz_amphora_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/props/amphora.glb",
+   "poz": [
+    -21.9,
+    -13.0,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "relikwiarz_grain_sacks_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/props/grain_sacks.glb",
+   "poz": [
+    -20.4,
+    -13.6,
+    0.0
+   ],
+   "obrot": 160.0,
+   "skala": 0.9
+  },
+  {
+   "id": "relikwiarz_candles_cluster_1",
+   "pokoj": "relikwiarz",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -18.45,
+    -12.75,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_rug_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/rug.glb",
+   "poz": [
+    -20.0,
+    -13.5,
+    4.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.1
+  },
+  {
+   "id": "tajne_studium_desk_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -19.85,
+    -13.3,
+    4.0
+   ],
+   "obrot": 268.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_high_chair_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -19.0,
+    -13.45,
+    4.0
+   ],
+   "obrot": 262.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_candles_cluster_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -19.95,
+    -12.75,
+    4.716
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_bookshelf_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -17.24,
+    -13.35,
+    4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_bookshelf_2",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -18.75,
+    -16.26,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_bookshelf_3",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -20.4,
+    -16.26,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_chest_iron_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -21.85,
+    -16.17,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "tajne_studium_armillary_1",
+   "pokoj": "tajne_studium",
+   "model": "res://assets/models/castle/props/armillary.glb",
+   "poz": [
+    -21.75,
+    -11.75,
+    4.0
+   ],
+   "obrot": 20.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cysterna_bucket_1",
+   "pokoj": "cysterna",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    9.0,
+    5.7,
+    -4.0
+   ],
+   "obrot": 20.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cysterna_skeleton_sitting_1",
+   "pokoj": "cysterna",
+   "model": "res://assets/models/castle/props/skeleton_sitting.glb",
+   "poz": [
+    13.033,
+    -0.184,
+    -4.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cysterna_shackles_1",
+   "pokoj": "cysterna",
+   "model": "res://assets/models/castle/props/shackles.glb",
+   "poz": [
+    6.392,
+    5.608,
+    -2.1
+   ],
+   "obrot": 45.0,
+   "skala": 1.0
+  },
+  {
+   "id": "cysterna_wall_torch_1",
+   "pokoj": "cysterna",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    12.608,
+    5.608,
+    -2.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_weapon_rack_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    -22.7,
+    -7.8,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_weapon_rack_2",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    -20.9,
+    -7.8,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_shield_wall_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    -21.8,
+    -8.096,
+    2.55
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_wall_torch_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -19.0,
+    -8.096,
+    2.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_armor_stand_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -18.73,
+    -5.9,
+    0.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_armor_stand_2",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    -18.796,
+    -3.8,
+    0.0
+   ],
+   "obrot": 282.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_arrow_barrel_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    -23.75,
+    -6.9,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_anvil_stump_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/props/anvil_stump.glb",
+   "poz": [
+    -21.4,
+    -5.1,
+    0.0
+   ],
+   "obrot": 40.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_0_warden_table_1",
+   "pokoj": "donzon_0",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    -22.2,
+    -3.65,
+    0.0
+   ],
+   "obrot": 2.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_warden_table_1",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    -21.3,
+    -4.9,
+    4.0
+   ],
+   "obrot": 12.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_bench_1",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -21.5,
+    -4.2,
+    4.0
+   ],
+   "obrot": 14.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_bench_2",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -21.0,
+    -5.72,
+    4.0
+   ],
+   "obrot": 187.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_bunk_bed_1",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/castle/props/bunk_bed.glb",
+   "poz": [
+    -21.95,
+    -7.57,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_wall_torch_1",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -20.0,
+    -8.096,
+    6.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_barrel_1",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    -18.85,
+    -5.95,
+    4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_4_bench_3",
+   "pokoj": "donzon_4",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -18.614,
+    -4.6,
+    4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_rug_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/rug.glb",
+   "poz": [
+    -21.2,
+    -4.6,
+    8.0
+   ],
+   "obrot": 6.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_desk_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -21.2,
+    -4.5,
+    8.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_high_chair_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -21.05,
+    -3.72,
+    8.0
+   ],
+   "obrot": 352.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_candles_cluster_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -21.7,
+    -4.45,
+    8.713
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_bookshelf_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -22.6,
+    -7.86,
+    8.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_bookshelf_2",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -20.75,
+    -7.86,
+    8.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_chest_iron_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -18.73,
+    -4.6,
+    8.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_8_shield_wall_1",
+   "pokoj": "donzon_8",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    -18.404,
+    -5.9,
+    9.9
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_12_map_table_1",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/map_table.glb",
+   "poz": [
+    -21.2,
+    -5.0,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.15
+  },
+  {
+   "id": "donzon_12_chandelier_1",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/chandelier.glb",
+   "poz": [
+    -21.2,
+    -5.0,
+    15.45
+   ],
+   "obrot": 5.0,
+   "skala": 0.85
+  },
+  {
+   "id": "donzon_12_high_chair_1",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -22.75,
+    -4.9,
+    12.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_12_high_chair_2",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -20.6,
+    -4.05,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_12_high_chair_3",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -21.5,
+    -5.98,
+    12.0
+   ],
+   "obrot": 170.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_12_bookshelf_1",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -22.9,
+    -7.86,
+    12.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_12_armillary_1",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/armillary.glb",
+   "poz": [
+    -18.88,
+    -6.15,
+    12.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_12_tapestry_b_1",
+   "pokoj": "donzon_12",
+   "model": "res://assets/models/castle/props/tapestry_b.glb",
+   "poz": [
+    -19.2,
+    -8.096,
+    15.3
+   ],
+   "obrot": 180.0,
+   "skala": 0.6
+  },
+  {
+   "id": "donzon_16_bookshelf_1",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -22.7,
+    -7.86,
+    16.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_bookshelf_2",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -22.35,
+    -5.3,
+    16.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_bookshelf_3",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -22.78,
+    -5.3,
+    16.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_bookshelf_4",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -21.0,
+    -4.6,
+    16.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_bookshelf_low_1",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -18.64,
+    -6.35,
+    16.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_desk_1",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -18.85,
+    -4.6,
+    16.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_high_chair_1",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -19.42,
+    -4.75,
+    16.0
+   ],
+   "obrot": 80.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_candles_cluster_1",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -18.8,
+    -4.2,
+    16.713
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_16_chest_iron_1",
+   "pokoj": "donzon_16",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -19.1,
+    -7.77,
+    16.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_alchemy_table_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/alchemy_table.glb",
+   "poz": [
+    -22.5,
+    -7.67,
+    20.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_cauldron_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/props/cauldron.glb",
+   "poz": [
+    -21.1,
+    -4.6,
+    20.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_kitchen_shelf_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/kitchen_shelf.glb",
+   "poz": [
+    -18.404,
+    -6.0,
+    21.3
+   ],
+   "obrot": 270.0,
+   "skala": 0.9
+  },
+  {
+   "id": "donzon_20_hams_herbs_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/hams_herbs.glb",
+   "poz": [
+    -20.0,
+    -3.2,
+    23.45
+   ],
+   "obrot": 8.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_armillary_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/armillary.glb",
+   "poz": [
+    -18.95,
+    -4.5,
+    20.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_desk_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -22.9,
+    -5.2,
+    20.0
+   ],
+   "obrot": 80.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_candles_cluster_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -22.95,
+    -4.8,
+    20.713
+   ],
+   "obrot": 0.0,
+   "skala": 0.9
+  },
+  {
+   "id": "donzon_20_amphora_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/props/amphora.glb",
+   "poz": [
+    -19.7,
+    -6.2,
+    20.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_20_chest_iron_1",
+   "pokoj": "donzon_20",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -19.4,
+    -7.77,
+    20.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_24_lantern_hanging_1",
+   "pokoj": "donzon_24",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    -21.0,
+    -5.4,
+    27.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_24_cell_cot_1",
+   "pokoj": "donzon_24",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    -22.6,
+    -7.695,
+    24.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_24_arrow_barrel_1",
+   "pokoj": "donzon_24",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    -18.68,
+    -5.8,
+    24.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_24_chest_iron_1",
+   "pokoj": "donzon_24",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -23.6,
+    -5.3,
+    24.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_24_crate_1",
+   "pokoj": "donzon_24",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    -20.8,
+    -3.2,
+    24.0
+   ],
+   "obrot": 20.0,
+   "skala": 0.9
+  },
+  {
+   "id": "donzon_szczyt_banner_pole_1",
+   "pokoj": "donzon_szczyt",
+   "model": "res://assets/models/castle/props/banner_pole.glb",
+   "poz": [
+    -20.6,
+    -5.0,
+    28.0
+   ],
+   "obrot": 60.0,
+   "skala": 1.0
+  },
+  {
+   "id": "donzon_szczyt_crate_1",
+   "pokoj": "donzon_szczyt",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    -18.95,
+    -7.55,
+    28.0
+   ],
+   "obrot": 10.0,
+   "skala": 0.9
+  },
+  {
+   "id": "donzon_szczyt_bench_1",
+   "pokoj": "donzon_szczyt",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -18.614,
+    -4.0,
+    28.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_0_barrel_1",
+   "pokoj": "wieza_SE_0",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    27.801,
+    -13.1,
+    0.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_0_barrel_2",
+   "pokoj": "wieza_SE_0",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    27.733,
+    -13.89,
+    0.0
+   ],
+   "obrot": 282.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_0_crate_1",
+   "pokoj": "wieza_SE_0",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    26.345,
+    -11.198,
+    0.0
+   ],
+   "obrot": 321.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_0_grain_sacks_1",
+   "pokoj": "wieza_SE_0",
+   "model": "res://assets/models/props/grain_sacks.glb",
+   "poz": [
+    24.8,
+    -10.482,
+    0.0
+   ],
+   "obrot": 8.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_0_wheelbarrow_1",
+   "pokoj": "wieza_SE_0",
+   "model": "res://assets/models/farm/wheelbarrow.glb",
+   "poz": [
+    24.112,
+    -15.287,
+    0.0
+   ],
+   "obrot": 20.0,
+   "skala": 0.85
+  },
+  {
+   "id": "wieza_SE_0_lantern_hanging_1",
+   "pokoj": "wieza_SE_0",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    24.3,
+    -13.95,
+    3.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_4_weapon_rack_1",
+   "pokoj": "wieza_SE_4",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    21.754,
+    -16.496,
+    4.0
+   ],
+   "obrot": 135.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_4_arrow_barrel_1",
+   "pokoj": "wieza_SE_4",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    20.68,
+    -13.1,
+    4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_4_archery_target_1",
+   "pokoj": "wieza_SE_4",
+   "model": "res://assets/models/castle/props/archery_target.glb",
+   "poz": [
+    24.675,
+    -15.351,
+    4.0
+   ],
+   "obrot": 105.0,
+   "skala": 0.85
+  },
+  {
+   "id": "wieza_SE_4_wall_torch_1",
+   "pokoj": "wieza_SE_4",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    20.732,
+    -15.892,
+    6.0
+   ],
+   "obrot": 135.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_8_bench_1",
+   "pokoj": "wieza_SE_8",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    27.19,
+    -16.274,
+    8.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_8_wall_torch_1",
+   "pokoj": "wieza_SE_8",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    26.807,
+    -16.952,
+    10.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_8_weapon_rack_1",
+   "pokoj": "wieza_SE_8",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    26.846,
+    -11.404,
+    8.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_8_arrow_barrel_1",
+   "pokoj": "wieza_SE_8",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    23.616,
+    -15.829,
+    8.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_12_bunk_bed_1",
+   "pokoj": "wieza_SE_12",
+   "model": "res://assets/models/castle/props/bunk_bed.glb",
+   "poz": [
+    21.917,
+    -11.567,
+    12.0
+   ],
+   "obrot": 45.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_12_cell_cot_1",
+   "pokoj": "wieza_SE_12",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    20.805,
+    -14.05,
+    12.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_12_chest_iron_1",
+   "pokoj": "wieza_SE_12",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    25.325,
+    -12.175,
+    12.0
+   ],
+   "obrot": 150.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_12_candles_cluster_1",
+   "pokoj": "wieza_SE_12",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    25.325,
+    -12.175,
+    12.626
+   ],
+   "obrot": 0.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_SE_12_high_chair_1",
+   "pokoj": "wieza_SE_12",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    23.886,
+    -12.405,
+    12.0
+   ],
+   "obrot": 200.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_16_crate_1",
+   "pokoj": "wieza_SE_16",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    26.123,
+    -16.905,
+    16.0
+   ],
+   "obrot": 233.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_16_arrow_barrel_1",
+   "pokoj": "wieza_SE_16",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    24.95,
+    -17.57,
+    16.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_16_arrow_barrel_2",
+   "pokoj": "wieza_SE_16",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    25.52,
+    -17.545,
+    16.0
+   ],
+   "obrot": 190.0,
+   "skala": 0.95
+  },
+  {
+   "id": "wieza_SE_16_winch_1",
+   "pokoj": "wieza_SE_16",
+   "model": "res://assets/models/castle/props/winch.glb",
+   "poz": [
+    23.172,
+    -13.54,
+    16.0
+   ],
+   "obrot": 160.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_SE_16_lantern_hanging_1",
+   "pokoj": "wieza_SE_16",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    24.6,
+    -13.95,
+    19.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_szczyt_ballista_1",
+   "pokoj": "wieza_SE_szczyt",
+   "model": "res://assets/models/castle/props/ballista.glb",
+   "poz": [
+    24.55,
+    -14.2,
+    20.0
+   ],
+   "obrot": 45.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_SE_szczyt_arrow_barrel_1",
+   "pokoj": "wieza_SE_szczyt",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    27.92,
+    -13.95,
+    20.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_-4_crate_1",
+   "pokoj": "wieza_NE_-4",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    27.543,
+    8.2,
+    -4.0
+   ],
+   "obrot": 284.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_-4_barrel_1",
+   "pokoj": "wieza_NE_-4",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    27.701,
+    7.1,
+    -4.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_-4_amphora_1",
+   "pokoj": "wieza_NE_-4",
+   "model": "res://assets/models/props/amphora.glb",
+   "poz": [
+    26.731,
+    10.331,
+    -4.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_-4_skeleton_sitting_1",
+   "pokoj": "wieza_NE_-4",
+   "model": "res://assets/models/castle/props/skeleton_sitting.glb",
+   "poz": [
+    23.9,
+    11.696,
+    -4.0
+   ],
+   "obrot": 360.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_-4_wall_torch_1",
+   "pokoj": "wieza_NE_-4",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    25.1,
+    11.696,
+    -2.0
+   ],
+   "obrot": 360.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_0_crate_1",
+   "pokoj": "wieza_NE_0",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    26.32,
+    5.114,
+    0.0
+   ],
+   "obrot": 230.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_0_crate_2",
+   "pokoj": "wieza_NE_0",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    27.646,
+    7.05,
+    0.0
+   ],
+   "obrot": 355.0,
+   "skala": 0.9
+  },
+  {
+   "id": "wieza_NE_0_shield_wall_1",
+   "pokoj": "wieza_NE_0",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    27.521,
+    5.611,
+    1.9
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_0_wall_torch_1",
+   "pokoj": "wieza_NE_0",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    26.177,
+    4.267,
+    2.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_0_chest_iron_1",
+   "pokoj": "wieza_NE_0",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    25.022,
+    9.345,
+    0.0
+   ],
+   "obrot": 240.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_4_grain_sacks_1",
+   "pokoj": "wieza_NE_4",
+   "model": "res://assets/models/props/grain_sacks.glb",
+   "poz": [
+    21.664,
+    10.195,
+    4.0
+   ],
+   "obrot": 51.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_4_barrel_1",
+   "pokoj": "wieza_NE_4",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    22.502,
+    11.053,
+    4.0
+   ],
+   "obrot": 45.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_4_barrel_2",
+   "pokoj": "wieza_NE_4",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    20.834,
+    6.9,
+    4.0
+   ],
+   "obrot": 120.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_4_hams_herbs_1",
+   "pokoj": "wieza_NE_4",
+   "model": "res://assets/models/castle/props/hams_herbs.glb",
+   "poz": [
+    22.8,
+    8.8,
+    7.45
+   ],
+   "obrot": 30.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_4_lantern_hanging_1",
+   "pokoj": "wieza_NE_4",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    24.2,
+    7.6,
+    7.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_8_bench_1",
+   "pokoj": "wieza_NE_8",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    27.054,
+    10.159,
+    8.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_8_armor_stand_1",
+   "pokoj": "wieza_NE_8",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    26.975,
+    5.591,
+    8.0
+   ],
+   "obrot": 217.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_8_wall_torch_1",
+   "pokoj": "wieza_NE_8",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    26.637,
+    10.873,
+    10.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_8_warden_table_1",
+   "pokoj": "wieza_NE_8",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    23.166,
+    8.668,
+    8.0
+   ],
+   "obrot": 50.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_12_bed_canopy_1",
+   "pokoj": "wieza_NE_12",
+   "model": "res://assets/models/castle/props/bed_canopy.glb",
+   "poz": [
+    21.365,
+    7.8,
+    12.0
+   ],
+   "obrot": 90.0,
+   "skala": 0.9
+  },
+  {
+   "id": "wieza_NE_12_washstand_1",
+   "pokoj": "wieza_NE_12",
+   "model": "res://assets/models/castle/props/washstand.glb",
+   "poz": [
+    22.012,
+    4.834,
+    12.0
+   ],
+   "obrot": 135.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_12_rug_1",
+   "pokoj": "wieza_NE_12",
+   "model": "res://assets/models/castle/props/rug.glb",
+   "poz": [
+    25.14,
+    7.458,
+    12.0
+   ],
+   "obrot": 95.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_NE_12_desk_1",
+   "pokoj": "wieza_NE_12",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    25.786,
+    7.06,
+    12.0
+   ],
+   "obrot": 65.0,
+   "skala": 0.9
+  },
+  {
+   "id": "wieza_NE_12_high_chair_1",
+   "pokoj": "wieza_NE_12",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    25.252,
+    7.478,
+    12.0
+   ],
+   "obrot": 72.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_12_candles_cluster_1",
+   "pokoj": "wieza_NE_12",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    25.579,
+    6.723,
+    12.642
+   ],
+   "obrot": 0.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_NE_16_map_table_1",
+   "pokoj": "wieza_NE_16",
+   "model": "res://assets/models/castle/props/map_table.glb",
+   "poz": [
+    24.742,
+    7.896,
+    16.0
+   ],
+   "obrot": 100.0,
+   "skala": 0.9
+  },
+  {
+   "id": "wieza_NE_16_high_chair_1",
+   "pokoj": "wieza_NE_16",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    23.119,
+    7.407,
+    16.0
+   ],
+   "obrot": 85.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_16_candles_cluster_1",
+   "pokoj": "wieza_NE_16",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    24.682,
+    8.375,
+    16.72
+   ],
+   "obrot": 0.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_NE_16_armor_stand_1",
+   "pokoj": "wieza_NE_16",
+   "model": "res://assets/models/castle/props/armor_stand.glb",
+   "poz": [
+    24.45,
+    11.314,
+    16.0
+   ],
+   "obrot": 10.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_16_chest_iron_1",
+   "pokoj": "wieza_NE_16",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    27.77,
+    7.8,
+    16.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_16_bookshelf_low_1",
+   "pokoj": "wieza_NE_16",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    26.788,
+    10.388,
+    16.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_20_arrow_barrel_1",
+   "pokoj": "wieza_NE_20",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    22.206,
+    4.675,
+    20.0
+   ],
+   "obrot": 135.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_20_bench_1",
+   "pokoj": "wieza_NE_20",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    24.2,
+    4.114,
+    20.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_20_chest_iron_1",
+   "pokoj": "wieza_NE_20",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    21.075,
+    5.877,
+    20.0
+   ],
+   "obrot": 135.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_20_bucket_1",
+   "pokoj": "wieza_NE_20",
+   "model": "res://assets/models/castle/props/bucket.glb",
+   "poz": [
+    25.797,
+    8.381,
+    20.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_20_lantern_hanging_1",
+   "pokoj": "wieza_NE_20",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    24.2,
+    7.8,
+    23.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_szczyt_banner_pole_1",
+   "pokoj": "wieza_NE_szczyt",
+   "model": "res://assets/models/castle/props/banner_pole.glb",
+   "poz": [
+    24.2,
+    7.8,
+    24.0
+   ],
+   "obrot": 45.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_szczyt_stone_brazier_1",
+   "pokoj": "wieza_NE_szczyt",
+   "model": "res://assets/models/props/stone_brazier.glb",
+   "poz": [
+    21.076,
+    7.8,
+    24.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NE_szczyt_bench_1",
+   "pokoj": "wieza_NE_szczyt",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    24.2,
+    11.486,
+    24.0
+   ],
+   "obrot": 360.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_0_woodpile_1",
+   "pokoj": "wieza_NW_0",
+   "model": "res://assets/models/village/woodpile.glb",
+   "poz": [
+    -18.824,
+    10.5,
+    0.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_0_woodpile_2",
+   "pokoj": "wieza_NW_0",
+   "model": "res://assets/models/village/woodpile.glb",
+   "poz": [
+    -19.881,
+    12.76,
+    0.0
+   ],
+   "obrot": 319.0,
+   "skala": 0.9
+  },
+  {
+   "id": "wieza_NW_0_crate_1",
+   "pokoj": "wieza_NW_0",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    -22.7,
+    13.666,
+    0.0
+   ],
+   "obrot": 10.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_0_wall_torch_1",
+   "pokoj": "wieza_NW_0",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -18.304,
+    9.35,
+    2.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_0_chopping_block_1",
+   "pokoj": "wieza_NW_0",
+   "model": "res://assets/models/props/chopping_block.glb",
+   "poz": [
+    -23.797,
+    10.881,
+    0.0
+   ],
+   "obrot": 40.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_4_kitchen_shelf_1",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/castle/props/kitchen_shelf.glb",
+   "poz": [
+    -24.955,
+    7.545,
+    5.2
+   ],
+   "obrot": 135.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_4_kitchen_table_1",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/castle/props/kitchen_table.glb",
+   "poz": [
+    -24.682,
+    7.818,
+    4.0
+   ],
+   "obrot": 135.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_NW_4_hams_herbs_1",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/castle/props/hams_herbs.glb",
+   "poz": [
+    -23.7,
+    8.9,
+    7.45
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_4_hams_herbs_2",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/castle/props/hams_herbs.glb",
+   "poz": [
+    -21.8,
+    11.6,
+    7.45
+   ],
+   "obrot": 10.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_4_chest_iron_1",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -22.0,
+    6.73,
+    4.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_4_amphora_1",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/props/amphora.glb",
+   "poz": [
+    -20.208,
+    10.474,
+    4.0
+   ],
+   "obrot": 0.0,
+   "skala": 0.9
+  },
+  {
+   "id": "wieza_NW_4_candles_cluster_1",
+   "pokoj": "wieza_NW_4",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -24.411,
+    7.523,
+    4.65
+   ],
+   "obrot": 135.0,
+   "skala": 0.7
+  },
+  {
+   "id": "wieza_NW_8_bench_1",
+   "pokoj": "wieza_NW_8",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -19.593,
+    12.907,
+    8.0
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_8_weapon_rack_1",
+   "pokoj": "wieza_NW_8",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    -24.569,
+    13.022,
+    8.0
+   ],
+   "obrot": 45.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_8_wall_torch_1",
+   "pokoj": "wieza_NW_8",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -19.445,
+    13.055,
+    10.1
+   ],
+   "obrot": 315.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_8_barrel_1",
+   "pokoj": "wieza_NW_8",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    -23.674,
+    9.268,
+    8.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_12_cell_cot_1",
+   "pokoj": "wieza_NW_12",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    -22.2,
+    6.824,
+    12.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.05
+  },
+  {
+   "id": "wieza_NW_12_bookshelf_low_1",
+   "pokoj": "wieza_NW_12",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    -19.612,
+    7.712,
+    12.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_12_desk_1",
+   "pokoj": "wieza_NW_12",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -21.755,
+    11.522,
+    12.0
+   ],
+   "obrot": 160.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_12_high_chair_1",
+   "pokoj": "wieza_NW_12",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -21.968,
+    10.798,
+    12.0
+   ],
+   "obrot": 160.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_12_candles_cluster_1",
+   "pokoj": "wieza_NW_12",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -21.297,
+    11.303,
+    12.713
+   ],
+   "obrot": 0.0,
+   "skala": 0.85
+  },
+  {
+   "id": "wieza_NW_12_chest_iron_1",
+   "pokoj": "wieza_NW_12",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -23.756,
+    9.21,
+    12.0
+   ],
+   "obrot": 125.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_16_armillary_1",
+   "pokoj": "wieza_NW_16",
+   "model": "res://assets/models/castle/props/armillary.glb",
+   "poz": [
+    -21.95,
+    9.867,
+    16.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_16_desk_1",
+   "pokoj": "wieza_NW_16",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -25.67,
+    10.85,
+    16.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_16_high_chair_1",
+   "pokoj": "wieza_NW_16",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -24.17,
+    9.953,
+    16.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_16_candles_cluster_1",
+   "pokoj": "wieza_NW_16",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -25.751,
+    10.45,
+    16.713
+   ],
+   "obrot": 90.0,
+   "skala": 0.85
+  },
+  {
+   "id": "wieza_NW_16_map_table_1",
+   "pokoj": "wieza_NW_16",
+   "model": "res://assets/models/castle/props/map_table.glb",
+   "poz": [
+    -20.696,
+    10.847,
+    16.0
+   ],
+   "obrot": 20.0,
+   "skala": 0.75
+  },
+  {
+   "id": "wieza_NW_20_bookshelf_1",
+   "pokoj": "wieza_NW_20",
+   "model": "res://assets/models/castle/props/bookshelf.glb",
+   "poz": [
+    -18.54,
+    10.3,
+    20.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_20_chest_iron_1",
+   "pokoj": "wieza_NW_20",
+   "model": "res://assets/models/castle/props/chest_iron.glb",
+   "poz": [
+    -20.029,
+    7.422,
+    20.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_20_armillary_1",
+   "pokoj": "wieza_NW_20",
+   "model": "res://assets/models/castle/props/armillary.glb",
+   "poz": [
+    -21.325,
+    11.816,
+    20.0
+   ],
+   "obrot": 30.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wieza_NW_20_telescope_1",
+   "pokoj": "wieza_NW_20",
+   "model": "res://assets/models/castle/props/telescope.glb",
+   "poz": [
+    -23.331,
+    9.169,
+    20.0
+   ],
+   "obrot": 200.0,
+   "skala": 0.75
+  },
+  {
+   "id": "wieza_NW_20_lantern_hanging_1",
+   "pokoj": "wieza_NW_20",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    -22.2,
+    10.3,
+    23.45
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_szczyt_telescope_1",
+   "pokoj": "wieza_NW_szczyt",
+   "model": "res://assets/models/castle/props/telescope.glb",
+   "poz": [
+    -22.1,
+    10.5,
+    24.0
+   ],
+   "obrot": 225.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_szczyt_desk_1",
+   "pokoj": "wieza_NW_szczyt",
+   "model": "res://assets/models/castle/props/desk.glb",
+   "poz": [
+    -25.67,
+    10.3,
+    24.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_szczyt_high_chair_1",
+   "pokoj": "wieza_NW_szczyt",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    -24.349,
+    10.375,
+    24.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wieza_NW_szczyt_candles_cluster_1",
+   "pokoj": "wieza_NW_szczyt",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    -25.76,
+    9.85,
+    24.713
+   ],
+   "obrot": 90.0,
+   "skala": 0.8
+  },
+  {
+   "id": "wartownia_bench_1",
+   "pokoj": "wartownia",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    32.4,
+    -9.086,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wartownia_shield_wall_1",
+   "pokoj": "wartownia",
+   "model": "res://assets/models/castle/props/shield_wall.glb",
+   "poz": [
+    32.4,
+    -9.296,
+    1.9
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wartownia_weapon_rack_1",
+   "pokoj": "wartownia",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    30.45,
+    -9.0,
+    0.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "wartownia_wall_torch_1",
+   "pokoj": "wartownia",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    31.55,
+    -9.296,
+    2.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "odzwierny_cell_cot_1",
+   "pokoj": "odzwierny",
+   "model": "res://assets/models/castle/props/cell_cot.glb",
+   "poz": [
+    32.63,
+    0.095,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "odzwierny_warden_table_1",
+   "pokoj": "odzwierny",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    30.45,
+    0.11,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 0.9
+  },
+  {
+   "id": "odzwierny_high_chair_1",
+   "pokoj": "odzwierny",
+   "model": "res://assets/models/castle/props/high_chair.glb",
+   "poz": [
+    31.36,
+    0.08,
+    0.0
+   ],
+   "obrot": 262.0,
+   "skala": 1.0
+  },
+  {
+   "id": "odzwierny_candles_cluster_1",
+   "pokoj": "odzwierny",
+   "model": "res://assets/models/castle/props/candles_cluster.glb",
+   "poz": [
+    30.1,
+    0.1,
+    0.686
+   ],
+   "obrot": 0.0,
+   "skala": 0.8
+  },
+  {
+   "id": "odzwierny_bookshelf_low_1",
+   "pokoj": "odzwierny",
+   "model": "res://assets/models/castle/props/bookshelf_low.glb",
+   "poz": [
+    28.14,
+    -0.5,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "mechanizm_winch_1",
+   "pokoj": "mechanizm",
+   "model": "res://assets/models/castle/props/winch.glb",
+   "poz": [
+    31.6,
+    -4.4,
+    8.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "mechanizm_wall_torch_1",
+   "pokoj": "mechanizm",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    33.596,
+    -3.2,
+    10.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "mechanizm_wall_torch_2",
+   "pokoj": "mechanizm",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    33.596,
+    -5.9,
+    10.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "mechanizm_arrow_barrel_1",
+   "pokoj": "mechanizm",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    33.32,
+    -6.7,
+    8.0
+   ],
+   "obrot": 270.0,
+   "skala": 1.0
+  },
+  {
+   "id": "mechanizm_crate_1",
+   "pokoj": "mechanizm",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    33.092,
+    -8.75,
+    8.0
+   ],
+   "obrot": 276.0,
+   "skala": 1.0
+  },
+  {
+   "id": "mechanizm_cauldron_1",
+   "pokoj": "mechanizm",
+   "model": "res://assets/models/props/cauldron.glb",
+   "poz": [
+    30.4,
+    -7.2,
+    8.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "taras_bramy_ballista_1",
+   "pokoj": "taras_bramy",
+   "model": "res://assets/models/castle/props/ballista.glb",
+   "poz": [
+    31.35,
+    -4.4,
+    12.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "taras_bramy_arrow_barrel_1",
+   "pokoj": "taras_bramy",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    31.0,
+    -2.4,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "taras_bramy_stone_brazier_1",
+   "pokoj": "taras_bramy",
+   "model": "res://assets/models/props/stone_brazier.glb",
+   "poz": [
+    32.6,
+    -7.0,
+    12.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_bunk_bed_1",
+   "pokoj": "koszary",
+   "model": "res://assets/models/castle/props/bunk_bed.glb",
+   "poz": [
+    -11.4,
+    15.47,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_bunk_bed_2",
+   "pokoj": "koszary",
+   "model": "res://assets/models/castle/props/bunk_bed.glb",
+   "poz": [
+    -9.0,
+    15.443,
+    0.0
+   ],
+   "obrot": 1.5,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_bunk_bed_3",
+   "pokoj": "koszary",
+   "model": "res://assets/models/castle/props/bunk_bed.glb",
+   "poz": [
+    -6.75,
+    15.47,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_weapon_rack_1",
+   "pokoj": "koszary",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    -12.3,
+    12.6,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_fireplace_great_1",
+   "pokoj": "koszary",
+   "model": "res://assets/models/castle/props/fireplace_great.glb",
+   "poz": [
+    -4.84,
+    13.65,
+    0.0
+   ],
+   "obrot": 270.0,
+   "skala": 0.8
+  },
+  {
+   "id": "koszary_long_table_1",
+   "pokoj": "koszary",
+   "model": "res://assets/models/castle/props/long_table.glb",
+   "poz": [
+    -8.1,
+    13.6,
+    0.0
+   ],
+   "obrot": 2.0,
+   "skala": 0.8
+  },
+  {
+   "id": "koszary_bench_1",
+   "pokoj": "koszary",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -8.6,
+    14.22,
+    0.0
+   ],
+   "obrot": 2.0,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_bench_2",
+   "pokoj": "koszary",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    -7.6,
+    12.98,
+    0.0
+   ],
+   "obrot": 183.0,
+   "skala": 1.0
+  },
+  {
+   "id": "koszary_lantern_hanging_1",
+   "pokoj": "koszary",
+   "model": "res://assets/models/castle/props/lantern_hanging.glb",
+   "poz": [
+    -9.9,
+    13.6,
+    2.95
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuznia_forge_1",
+   "pokoj": "kuznia",
+   "model": "res://assets/models/castle/props/forge.glb",
+   "poz": [
+    -1.0,
+    18.85,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuznia_anvil_stump_1",
+   "pokoj": "kuznia",
+   "model": "res://assets/models/props/anvil_stump.glb",
+   "poz": [
+    -0.6,
+    17.2,
+    0.0
+   ],
+   "obrot": 20.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuznia_barrel_1",
+   "pokoj": "kuznia",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    0.55,
+    18.95,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuznia_weapon_rack_1",
+   "pokoj": "kuznia",
+   "model": "res://assets/models/props/weapon_rack.glb",
+   "poz": [
+    1.9,
+    19.3,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "kuznia_warden_table_1",
+   "pokoj": "kuznia",
+   "model": "res://assets/models/castle/props/warden_table.glb",
+   "poz": [
+    2.4,
+    16.9,
+    0.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.0
+  },
+  {
+   "id": "stajnia_trough_1",
+   "pokoj": "stajnia",
+   "model": "res://assets/models/village/trough.glb",
+   "poz": [
+    9.784,
+    -20.69,
+    0.0
+   ],
+   "obrot": 200.0,
+   "skala": 1.0
+  },
+  {
+   "id": "stajnia_trough_2",
+   "pokoj": "stajnia",
+   "model": "res://assets/models/village/trough.glb",
+   "poz": [
+    12.993,
+    -19.567,
+    0.0
+   ],
+   "obrot": 200.0,
+   "skala": 1.0
+  },
+  {
+   "id": "stajnia_haystack_1",
+   "pokoj": "stajnia",
+   "model": "res://assets/models/farm/haystack.glb",
+   "poz": [
+    16.459,
+    -17.685,
+    0.0
+   ],
+   "obrot": 200.0,
+   "skala": 0.85
+  },
+  {
+   "id": "stajnia_lantern_post_1",
+   "pokoj": "stajnia",
+   "model": "res://assets/models/farm/lantern_post.glb",
+   "poz": [
+    12.6,
+    -16.0,
+    0.0
+   ],
+   "obrot": 200.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_knight_statue_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/knight_statue.glb",
+   "poz": [
+    12.6,
+    -4.4,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_training_dummy_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/training_dummy.glb",
+   "poz": [
+    -11.6,
+    6.6,
+    0.0
+   ],
+   "obrot": 20.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_training_dummy_2",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/training_dummy.glb",
+   "poz": [
+    -9.4,
+    7.4,
+    0.0
+   ],
+   "obrot": 340.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_archery_target_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/archery_target.glb",
+   "poz": [
+    -14.9,
+    8.3,
+    0.0
+   ],
+   "obrot": 95.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_arrow_barrel_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/arrow_barrel.glb",
+   "poz": [
+    -6.9,
+    8.6,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_cart_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/farm/cart.glb",
+   "poz": [
+    2.4,
+    10.4,
+    0.0
+   ],
+   "obrot": 25.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_crate_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    0.2,
+    11.6,
+    0.0
+   ],
+   "obrot": 12.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_crate_2",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/crate.glb",
+   "poz": [
+    0.9,
+    12.5,
+    0.0
+   ],
+   "obrot": 60.0,
+   "skala": 0.9
+  },
+  {
+   "id": "dziedziniec_wheelbarrow_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/farm/wheelbarrow.glb",
+   "poz": [
+    11.4,
+    6.6,
+    0.0
+   ],
+   "obrot": 160.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_stone_brazier_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/stone_brazier.glb",
+   "poz": [
+    11.0,
+    -8.9,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_stone_brazier_2",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/stone_brazier.glb",
+   "poz": [
+    11.0,
+    -16.3,
+    0.0
+   ],
+   "obrot": 30.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_banner_pole_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/banner_pole.glb",
+   "poz": [
+    11.4,
+    -10.2,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_banner_pole_2",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/castle/props/banner_pole.glb",
+   "poz": [
+    11.4,
+    -14.6,
+    0.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_stone_brazier_3",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/stone_brazier.glb",
+   "poz": [
+    24.6,
+    -0.9,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_stone_brazier_4",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/stone_brazier.glb",
+   "poz": [
+    -5.2,
+    9.7,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "dziedziniec_stone_bench_1",
+   "pokoj": "dziedziniec",
+   "model": "res://assets/models/props/stone_bench.glb",
+   "poz": [
+    13.9,
+    1.0,
+    0.0
+   ],
+   "obrot": 250.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ogrod_stone_bench_1",
+   "pokoj": "ogrod",
+   "model": "res://assets/models/props/stone_bench.glb",
+   "poz": [
+    -20.2,
+    3.9,
+    0.0
+   ],
+   "obrot": 200.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ogrod_herb_bed_1",
+   "pokoj": "ogrod",
+   "model": "res://assets/models/monks/herb_bed.glb",
+   "poz": [
+    -25.9,
+    3.1,
+    0.08
+   ],
+   "obrot": 82.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ogrod_herb_bed_2",
+   "pokoj": "ogrod",
+   "model": "res://assets/models/monks/herb_bed.glb",
+   "poz": [
+    -23.9,
+    2.9,
+    0.08
+   ],
+   "obrot": 96.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ogrod_skep_1",
+   "pokoj": "ogrod",
+   "model": "res://assets/models/monks/skep.glb",
+   "poz": [
+    -22.2,
+    4.2,
+    0.05
+   ],
+   "obrot": 5.0,
+   "skala": 1.0
+  },
+  {
+   "id": "ogrod_lantern_post_1",
+   "pokoj": "ogrod",
+   "model": "res://assets/models/farm/lantern_post.glb",
+   "poz": [
+    -19.2,
+    1.8,
+    0.0
+   ],
+   "obrot": 120.0,
+   "skala": 1.0
+  },
+  {
+   "id": "zaulek_woodpile_1",
+   "pokoj": "zaulek",
+   "model": "res://assets/models/village/woodpile.glb",
+   "poz": [
+    -8.6,
+    -20.2,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "zaulek_barrel_1",
+   "pokoj": "zaulek",
+   "model": "res://assets/models/village/barrel.glb",
+   "poz": [
+    -10.0,
+    -20.1,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "zaulek_chopping_block_1",
+   "pokoj": "zaulek",
+   "model": "res://assets/models/props/chopping_block.glb",
+   "poz": [
+    -5.0,
+    -20.7,
+    0.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "zaulek_wall_torch_1",
+   "pokoj": "zaulek",
+   "model": "res://assets/models/castle/props/wall_torch.glb",
+   "poz": [
+    -10.7,
+    -19.504,
+    2.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "taras_kaplicy_stone_vase_1",
+   "pokoj": "taras_kaplicy",
+   "model": "res://assets/models/castle/props/stone_vase.glb",
+   "poz": [
+    -23.5,
+    -10.3,
+    8.0
+   ],
+   "obrot": 40.0,
+   "skala": 0.85
+  },
+  {
+   "id": "taras_kaplicy_stone_bench_1",
+   "pokoj": "taras_kaplicy",
+   "model": "res://assets/models/props/stone_bench.glb",
+   "poz": [
+    -20.5,
+    -16.5,
+    8.0
+   ],
+   "obrot": 180.0,
+   "skala": 1.0
+  },
+  {
+   "id": "taras_ganku_stone_vase_1",
+   "pokoj": "taras_ganku",
+   "model": "res://assets/models/castle/props/stone_vase.glb",
+   "poz": [
+    9.0,
+    -7.1,
+    4.0
+   ],
+   "obrot": 0.0,
+   "skala": 1.0
+  },
+  {
+   "id": "taras_ganku_bench_1",
+   "pokoj": "taras_ganku",
+   "model": "res://assets/models/village/bench.glb",
+   "poz": [
+    6.35,
+    -12.2,
+    4.0
+   ],
+   "obrot": 90.0,
+   "skala": 1.0
+  }
+ ],
+ "nazwy": {
+  "kaplica": "Sala pamięci rodu"
+ },
+ "swiatla": [
+  {
+   "pokoj": "wielka_sala",
+   "poz": [
+    -8.948,
+    -13.95,
+    2.18
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.0,
+   "energia": 2.16,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wielka_sala_candelabra_1"
+  },
+  {
+   "pokoj": "wielka_sala",
+   "poz": [
+    -1.9,
+    -17.08,
+    0.83
+   ],
+   "kolor": "#ff8a44",
+   "zasieg": 8.0,
+   "energia": 4.32,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "wielka_sala_fireplace_great_1"
+  },
+  {
+   "pokoj": "wielka_sala",
+   "poz": [
+    -4.098,
+    -13.0,
+    5.056
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 9.0,
+   "energia": 4.05,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "wielka_sala_chandelier_1"
+  },
+  {
+   "pokoj": "wielka_sala",
+   "poz": [
+    1.602,
+    -12.999,
+    4.856
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 9.0,
+   "energia": 3.51,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wielka_sala_chandelier_2"
+  },
+  {
+   "pokoj": "wielka_sala",
+   "poz": [
+    -7.4,
+    -6.948,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.0,
+   "energia": 2.03,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wielka_sala_wall_torch_1"
+  },
+  {
+   "pokoj": "wielka_sala",
+   "poz": [
+    4.552,
+    -10.55,
+    2.535
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.0,
+   "energia": 2.03,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wielka_sala_wall_torch_2"
+  },
+  {
+   "pokoj": "kuchnia",
+   "poz": [
+    -13.2,
+    -14.135,
+    0.777
+   ],
+   "kolor": "#ff8a44",
+   "zasieg": 7.0,
+   "energia": 4.05,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "kuchnia_fireplace_great_1"
+  },
+  {
+   "pokoj": "kuchnia",
+   "poz": [
+    -13.677,
+    -16.109,
+    1.045
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 4.5,
+   "energia": 1.22,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "kuchnia_candles_cluster_1"
+  },
+  {
+   "pokoj": "klatka",
+   "poz": [
+    -13.048,
+    -9.549,
+    11.156
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 9.0,
+   "energia": 4.05,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "klatka_chandelier_1"
+  },
+  {
+   "pokoj": "klatka",
+   "poz": [
+    -11.6,
+    -6.948,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.0,
+   "energia": 2.03,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "klatka_wall_torch_1"
+  },
+  {
+   "pokoj": "klatka",
+   "poz": [
+    -11.6,
+    -6.948,
+    -1.565
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.0,
+   "energia": 1.76,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "klatka_wall_torch_2"
+  },
+  {
+   "pokoj": "galeria",
+   "poz": [
+    -9.289,
+    -10.301,
+    6.019
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.0,
+   "energia": 1.76,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "galeria_wall_sconce_1"
+  },
+  {
+   "pokoj": "biblioteka",
+   "poz": [
+    -13.224,
+    -16.124,
+    5.043
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.0,
+   "energia": 2.16,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "biblioteka_candles_cluster_1"
+  },
+  {
+   "pokoj": "korytarz",
+   "poz": [
+    -5.099,
+    -9.289,
+    10.019
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 5.5,
+   "energia": 1.76,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "korytarz_wall_sconce_1"
+  },
+  {
+   "pokoj": "korytarz",
+   "poz": [
+    2.851,
+    -9.289,
+    10.019
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 5.5,
+   "energia": 1.76,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "korytarz_wall_sconce_2"
+  },
+  {
+   "pokoj": "rada",
+   "poz": [
+    -6.348,
+    -14.299,
+    10.405
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.51,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "rada_chandelier_1"
+  },
+  {
+   "pokoj": "komnata_pana",
+   "poz": [
+    3.824,
+    -16.55,
+    8.68
+   ],
+   "kolor": "#ff8a44",
+   "zasieg": 7.0,
+   "energia": 3.78,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "komnata_pana_fireplace_great_1"
+  },
+  {
+   "pokoj": "komnata_pana",
+   "poz": [
+    0.466,
+    -17.769,
+    9.043
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 5.5,
+   "energia": 1.76,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "komnata_pana_candles_cluster_1"
+  },
+  {
+   "pokoj": "kaplica",
+   "poz": [
+    -14.548,
+    -17.5,
+    9.8
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.5,
+   "energia": 2.43,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "kaplica_candelabra_1"
+  },
+  {
+   "pokoj": "kaplica",
+   "poz": [
+    -10.511,
+    -13.899,
+    10.019
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 5.0,
+   "energia": 1.49,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "kaplica_wall_sconce_1"
+  },
+  {
+   "pokoj": "strych",
+   "poz": [
+    -5.995,
+    -13.4,
+    14.388
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.5,
+   "energia": 3.92,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "strych_lantern_hanging_1"
+  },
+  {
+   "pokoj": "strych",
+   "poz": [
+    -7.2,
+    -9.0,
+    15.75
+   ],
+   "kolor": "#9fb8e0",
+   "zasieg": 6.0,
+   "energia": 1.1,
+   "cien": false,
+   "migotanie": false,
+   "zrodlo": "lukarna"
+  },
+  {
+   "pokoj": "cela_2",
+   "poz": [
+    -1.55,
+    -17.95,
+    -3.6
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 4.0,
+   "energia": 0.9,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "cela_2_candles_cluster_1"
+  },
+  {
+   "pokoj": "ukryta_komnata",
+   "poz": [
+    4.366,
+    -14.419,
+    13.043
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 2.97,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "ukryta_komnata_candles_cluster_2"
+  },
+  {
+   "pokoj": "ukryta_komnata",
+   "poz": [
+    -1.8,
+    -9.0,
+    15.75
+   ],
+   "kolor": "#9fb8e0",
+   "zasieg": 6.0,
+   "energia": 1.1,
+   "cien": false,
+   "migotanie": false,
+   "zrodlo": "lukarna"
+  },
+  {
+   "pokoj": "straznica_lochu",
+   "poz": [
+    -6.248,
+    -10.95,
+    -1.565
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.5,
+   "energia": 2.29,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "straznica_lochu_wall_torch_1"
+  },
+  {
+   "pokoj": "korytarz_cel",
+   "poz": [
+    4.552,
+    -12.0,
+    -1.145
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.0,
+   "energia": 3.51,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "korytarz_cel_wall_torch_1"
+  },
+  {
+   "pokoj": "korytarz_cel",
+   "poz": [
+    -2.995,
+    -12.5,
+    -0.912
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 4.32,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "korytarz_cel_lantern_hanging_1"
+  },
+  {
+   "pokoj": "klucznik",
+   "poz": [
+    -12.985,
+    -17.872,
+    -2.938
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.0,
+   "energia": 2.16,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "klucznik_candles_cluster_1"
+  },
+  {
+   "pokoj": "skarbiec",
+   "poz": [
+    -20.039,
+    -13.878,
+    -3.745
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.5,
+   "energia": 4.05,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "skarbiec_candles_cluster_1"
+  },
+  {
+   "pokoj": "skarbiec",
+   "poz": [
+    -19.895,
+    -12.9,
+    -0.912
+   ],
+   "kolor": "#9fb8e0",
+   "zasieg": 8.0,
+   "energia": 2.97,
+   "cien": true,
+   "migotanie": false,
+   "zrodlo": "skarbiec_lantern_hanging_1"
+  },
+  {
+   "pokoj": "relikwiarz",
+   "poz": [
+    -18.434,
+    -12.719,
+    0.33
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.0,
+   "energia": 1.76,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "relikwiarz_candles_cluster_1"
+  },
+  {
+   "pokoj": "tajne_studium",
+   "poz": [
+    -19.934,
+    -12.719,
+    5.046
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.5,
+   "energia": 2.43,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "tajne_studium_candles_cluster_1"
+  },
+  {
+   "pokoj": "cysterna",
+   "poz": [
+    12.436,
+    5.436,
+    -1.565
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 5.0,
+   "energia": 1.08,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "cysterna_wall_torch_1"
+  },
+  {
+   "pokoj": "cysterna",
+   "poz": [
+    9.5,
+    2.5,
+    -1.1
+   ],
+   "kolor": "#9fb8e0",
+   "zasieg": 8.0,
+   "energia": 3.2,
+   "cien": true,
+   "migotanie": false,
+   "zrodlo": "studnia"
+  },
+  {
+   "pokoj": "donzon_0",
+   "poz": [
+    -19.0,
+    -7.852,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 9.0,
+   "energia": 5.47,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_0_wall_torch_1"
+  },
+  {
+   "pokoj": "donzon_4",
+   "poz": [
+    -20.0,
+    -7.852,
+    6.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.65,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_4_wall_torch_1"
+  },
+  {
+   "pokoj": "donzon_8",
+   "poz": [
+    -21.684,
+    -4.419,
+    9.043
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.46,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_8_candles_cluster_1"
+  },
+  {
+   "pokoj": "donzon_12",
+   "poz": [
+    -21.198,
+    -5.0,
+    14.405
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 9.0,
+   "energia": 4.37,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_12_chandelier_1"
+  },
+  {
+   "pokoj": "donzon_16",
+   "poz": [
+    -18.784,
+    -4.169,
+    17.043
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.28,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_16_candles_cluster_1"
+  },
+  {
+   "pokoj": "donzon_20",
+   "poz": [
+    -21.1,
+    -4.6,
+    21.0
+   ],
+   "kolor": "#93cf7a",
+   "zasieg": 5.5,
+   "energia": 2.03,
+   "cien": false,
+   "migotanie": false,
+   "zrodlo": "donzon_20_cauldron_1"
+  },
+  {
+   "pokoj": "donzon_20",
+   "poz": [
+    -22.935,
+    -4.772,
+    21.018
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 5.5,
+   "energia": 2.03,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_20_candles_cluster_1"
+  },
+  {
+   "pokoj": "donzon_24",
+   "poz": [
+    -20.995,
+    -5.4,
+    27.088
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.5,
+   "energia": 4.19,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "donzon_24_lantern_hanging_1"
+  },
+  {
+   "pokoj": "wieza_SE_0",
+   "poz": [
+    24.305,
+    -13.95,
+    3.088
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.5,
+   "energia": 4.19,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_SE_0_lantern_hanging_1"
+  },
+  {
+   "pokoj": "wieza_SE_4",
+   "poz": [
+    20.905,
+    -15.719,
+    6.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.65,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_SE_4_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_SE_8",
+   "poz": [
+    26.635,
+    -16.779,
+    10.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.65,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_SE_8_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_SE_12",
+   "poz": [
+    25.338,
+    -12.15,
+    12.906
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 7.5,
+   "energia": 3.09,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_SE_12_candles_cluster_1"
+  },
+  {
+   "pokoj": "wieza_SE_16",
+   "poz": [
+    24.605,
+    -13.95,
+    19.088
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.5,
+   "energia": 4.01,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_SE_16_lantern_hanging_1"
+  },
+  {
+   "pokoj": "wieza_NE_-4",
+   "poz": [
+    25.1,
+    11.452,
+    -1.565
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 5.0,
+   "energia": 1.22,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_-4_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_NE_0",
+   "poz": [
+    26.004,
+    4.44,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.46,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_0_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_NE_4",
+   "poz": [
+    24.205,
+    7.6,
+    7.088
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.83,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_4_lantern_hanging_1"
+  },
+  {
+   "pokoj": "wieza_NE_8",
+   "poz": [
+    26.464,
+    10.7,
+    10.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.46,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_8_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_NE_12",
+   "poz": [
+    25.592,
+    6.747,
+    12.922
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 7.5,
+   "energia": 3.09,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_12_candles_cluster_1"
+  },
+  {
+   "pokoj": "wieza_NE_16",
+   "poz": [
+    24.695,
+    8.399,
+    17.0
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.28,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_16_candles_cluster_1"
+  },
+  {
+   "pokoj": "wieza_NE_20",
+   "poz": [
+    24.205,
+    7.8,
+    23.088
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.83,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_20_lantern_hanging_1"
+  },
+  {
+   "pokoj": "wieza_NE_szczyt",
+   "poz": [
+    21.076,
+    7.8,
+    25.13
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 9.0,
+   "energia": 4.37,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NE_szczyt_stone_brazier_1"
+  },
+  {
+   "pokoj": "wieza_NW_0",
+   "poz": [
+    -18.548,
+    9.35,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.46,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_0_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_NW_4",
+   "poz": [
+    -24.435,
+    7.515,
+    4.905
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.09,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_4_candles_cluster_1"
+  },
+  {
+   "pokoj": "wieza_NW_8",
+   "poz": [
+    -19.618,
+    12.882,
+    10.535
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.5,
+   "energia": 3.46,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_8_wall_torch_1"
+  },
+  {
+   "pokoj": "wieza_NW_12",
+   "poz": [
+    -21.283,
+    11.33,
+    13.005
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 7.5,
+   "energia": 3.09,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_12_candles_cluster_1"
+  },
+  {
+   "pokoj": "wieza_NW_16",
+   "poz": [
+    -25.778,
+    10.464,
+    17.005
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 8.0,
+   "energia": 3.28,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_16_candles_cluster_1"
+  },
+  {
+   "pokoj": "wieza_NW_20",
+   "poz": [
+    -22.195,
+    10.3,
+    23.088
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 7.5,
+   "energia": 3.65,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_20_lantern_hanging_1"
+  },
+  {
+   "pokoj": "wieza_NW_szczyt",
+   "poz": [
+    -25.785,
+    9.863,
+    24.993
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 7.5,
+   "energia": 2.74,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wieza_NW_szczyt_candles_cluster_1"
+  },
+  {
+   "pokoj": "wartownia",
+   "poz": [
+    31.55,
+    -9.052,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.0,
+   "energia": 2.29,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "wartownia_wall_torch_1"
+  },
+  {
+   "pokoj": "odzwierny",
+   "poz": [
+    30.113,
+    0.125,
+    0.966
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 5.5,
+   "energia": 2.16,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "odzwierny_candles_cluster_1"
+  },
+  {
+   "pokoj": "mechanizm",
+   "poz": [
+    33.352,
+    -3.2,
+    10.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.0,
+   "energia": 2.97,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "mechanizm_wall_torch_1"
+  },
+  {
+   "pokoj": "koszary",
+   "poz": [
+    -5.376,
+    13.65,
+    0.68
+   ],
+   "kolor": "#ff8a44",
+   "zasieg": 7.0,
+   "energia": 3.51,
+   "cien": true,
+   "migotanie": true,
+   "zrodlo": "koszary_fireplace_great_1"
+  },
+  {
+   "pokoj": "koszary",
+   "poz": [
+    -9.895,
+    13.6,
+    2.588
+   ],
+   "kolor": "#ffb066",
+   "zasieg": 6.5,
+   "energia": 2.7,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "koszary_lantern_hanging_1"
+  },
+  {
+   "pokoj": "kuznia",
+   "poz": [
+    -1.126,
+    18.963,
+    1.14
+   ],
+   "kolor": "#ff8a44",
+   "zasieg": 7.0,
+   "energia": 3.51,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "kuznia_forge_1"
+  },
+  {
+   "pokoj": "stajnia",
+   "poz": [
+    12.205,
+    -16.144,
+    1.83
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 7.0,
+   "energia": 2.16,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "stajnia_lantern_post_1"
+  },
+  {
+   "pokoj": "dziedziniec",
+   "poz": [
+    11.0,
+    -8.9,
+    1.13
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 9.0,
+   "energia": 3.51,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "dziedziniec_stone_brazier_1"
+  },
+  {
+   "pokoj": "dziedziniec",
+   "poz": [
+    24.6,
+    -0.9,
+    1.13
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 9.0,
+   "energia": 3.24,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "dziedziniec_stone_brazier_3"
+  },
+  {
+   "pokoj": "dziedziniec",
+   "poz": [
+    -5.2,
+    9.7,
+    1.13
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 8.0,
+   "energia": 2.97,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "dziedziniec_stone_brazier_4"
+  },
+  {
+   "pokoj": "ogrod",
+   "poz": [
+    -19.41,
+    2.164,
+    1.83
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.5,
+   "energia": 1.89,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "ogrod_lantern_post_1"
+  },
+  {
+   "pokoj": "zaulek",
+   "poz": [
+    -10.7,
+    -19.748,
+    2.435
+   ],
+   "kolor": "#ff9a4a",
+   "zasieg": 6.0,
+   "energia": 2.03,
+   "cien": false,
+   "migotanie": true,
+   "zrodlo": "zaulek_wall_torch_1"
+  }
+ ]
+}

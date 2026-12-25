@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/vegetation/fallen_log.res" id="1_p6d7r"]
+
+[node name="FallenLog" type="MeshInstance3D" unique_id=172990811]
+mesh = ExtResource("1_p6d7r")

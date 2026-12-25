@@ -1,0 +1,611 @@
+{
+ "source": "assets/concepts/npc_twarze.png",
+ "villagers": {
+  "bogumil": {
+   "name": "Bogumił",
+   "face": 1,
+   "model": "res://assets/models/npc/bogumil.glb",
+   "variants": [
+    {
+     "parts": [
+      "cloak"
+     ]
+    },
+    {
+     "parts": []
+    }
+   ]
+  },
+  "radek": {
+   "name": "Radek",
+   "face": 2,
+   "model": "res://assets/models/npc/radek.glb",
+   "variants": [
+    {
+     "parts": [
+      "pouches"
+     ]
+    },
+    {
+     "parts": [],
+     "tint": {
+      "leather": "#c9b8a8"
+     }
+    }
+   ]
+  },
+  "milosz": {
+   "name": "Miłosz",
+   "face": 3,
+   "model": "res://assets/models/npc/milosz.glb",
+   "variants": [
+    {
+     "parts": [
+      "cloak",
+      "pouches"
+     ]
+    },
+    {
+     "parts": [
+      "pouches"
+     ],
+     "tint": {
+      "cloak": "#b8c4a0",
+      "cloth": "#d8c8b0"
+     }
+    }
+   ]
+  },
+  "dobromir": {
+   "name": "Dobromir",
+   "face": 4,
+   "model": "res://assets/models/npc/dobromir.glb",
+   "variants": [
+    {
+     "parts": [
+      "apron",
+      "pouches"
+     ]
+    },
+    {
+     "parts": [
+      "pouches"
+     ],
+     "tint": {
+      "cloth": "#c0a890"
+     }
+    }
+   ]
+  },
+  "jagna": {
+   "name": "Jagna",
+   "face": 5,
+   "model": "res://assets/models/npc/jagna.glb",
+   "variants": [
+    {
+     "parts": [
+      "shawl",
+      "beads"
+     ]
+    },
+    {
+     "parts": [
+      "beads"
+     ],
+     "tint": {
+      "cloth": "#c0c0c0"
+     }
+    }
+   ]
+  },
+  "wojtek": {
+   "name": "Wojtek",
+   "face": 6,
+   "model": "res://assets/models/npc/wojtek.glb",
+   "variants": [
+    {
+     "parts": [
+      "vest",
+      "pouches"
+     ]
+    },
+    {
+     "parts": [],
+     "tint": {
+      "cloth": "#d0b89c"
+     }
+    }
+   ]
+  },
+  "zygfryd": {
+   "name": "Zygfryd",
+   "face": 7,
+   "model": "res://assets/models/npc/zygfryd.glb",
+   "variants": [
+    {
+     "parts": [
+      "tabard"
+     ]
+    },
+    {
+     "parts": []
+    }
+   ]
+  },
+  "sulimir": {
+   "name": "Sulimir",
+   "face": 8,
+   "model": "res://assets/models/npc/sulimir.glb",
+   "variants": [
+    {
+     "parts": [
+      "cloak",
+      "amulet"
+     ]
+    },
+    {
+     "parts": [
+      "pouches",
+      "amulet"
+     ],
+     "tint": {
+      "cloak": "#b0a8a0",
+      "cloth": "#c8c0b8"
+     }
+    }
+   ]
+  },
+  "jarek": {
+   "name": "Jarek",
+   "face": 9,
+   "model": "res://assets/models/npc/jarek.glb",
+   "variants": [
+    {
+     "parts": [
+      "pouches",
+      "strap"
+     ]
+    },
+    {
+     "parts": [],
+     "tint": {
+      "leather": "#b0a090"
+     }
+    }
+   ]
+  }
+ },
+ "folk_note": "Nowe postacie (25.12): imiona wg claude/npc-imiona-i-herb.md. TODO(blocker: B278): Radek dubluje imię mieszkańca. heraldry: odmiana godła Ala Solus, przypisanie robocze TODO(blocker: B280).",
+ "folk": {
+  "torsten": {
+   "name": "Torsten",
+   "role": "dowódca zbrojnych",
+   "group": "zamek",
+   "height": 1.01,
+   "model": "res://assets/models/npc/folk/torsten.glb",
+   "variants": [
+    {
+     "parts": [
+      "cloak"
+     ]
+    },
+    {
+     "parts": [
+      "tabard"
+     ]
+    }
+   ],
+   "heraldry": "martialis"
+  },
+  "hyn": {
+   "name": "Hyn",
+   "role": "rycerz",
+   "group": "zamek",
+   "height": 1.03,
+   "model": "res://assets/models/npc/folk/hyn.glb",
+   "variants": [
+    {
+     "parts": [
+      "tabard"
+     ]
+    },
+    {
+     "parts": [
+      "cloak"
+     ]
+    }
+   ],
+   "heraldry": "martialis"
+  },
+  "vit": {
+   "name": "Vít",
+   "role": "młody strażnik",
+   "group": "zamek",
+   "height": 0.97,
+   "model": "res://assets/models/npc/folk/vit.glb",
+   "variants": [
+    {
+     "parts": [
+      "spear",
+      "tabard"
+     ]
+    },
+    {
+     "parts": [
+      "spear"
+     ],
+     "tint": {
+      "cloth": "#d6c6b0"
+     }
+    }
+   ],
+   "heraldry": "radialis"
+  },
+  "alstr": {
+   "name": "Alstr",
+   "role": "kasztelan",
+   "group": "zamek",
+   "height": 0.99,
+   "model": "res://assets/models/npc/folk/alstr.glb",
+   "variants": [
+    {
+     "parts": [
+      "ledger"
+     ]
+    },
+    {
+     "parts": [
+      "cloak"
+     ],
+     "tint": {
+      "cloth": "#c8c0d8"
+     }
+    }
+   ],
+   "heraldry": "radialis"
+  },
+  "astrid": {
+   "name": "Astrid",
+   "role": "służąca",
+   "group": "zamek",
+   "height": 0.93,
+   "model": "res://assets/models/npc/folk/astrid.glb",
+   "variants": [
+    {
+     "parts": [
+      "apron"
+     ]
+    },
+    {
+     "parts": [
+      "shawl"
+     ],
+     "tint": {
+      "cloth": "#c8d0d8"
+     }
+    }
+   ]
+  },
+  "hajib": {
+   "name": "Hajib",
+   "role": "szlachcic",
+   "group": "zamek",
+   "height": 1.01,
+   "model": "res://assets/models/npc/folk/hajib.glb",
+   "variants": [
+    {
+     "parts": [
+      "chain"
+     ]
+    },
+    {
+     "parts": [
+      "chain",
+      "cloak"
+     ],
+     "tint": {
+      "cloth": "#c8b0d0"
+     }
+    }
+   ],
+   "heraldry": "ascendens"
+  },
+  "sigrid": {
+   "name": "Sigrid",
+   "role": "szlachcianka",
+   "group": "zamek",
+   "height": 0.95,
+   "model": "res://assets/models/npc/folk/sigrid.glb",
+   "variants": [
+    {
+     "parts": [
+      "veil"
+     ]
+    },
+    {
+     "parts": [
+      "veil",
+      "mantle"
+     ],
+     "tint": {
+      "cloth": "#b8c0e0"
+     }
+    }
+   ],
+   "heraldry": "ascendens"
+  },
+  "knut": {
+   "name": "Knut",
+   "role": "drwal",
+   "group": "las",
+   "height": 1.04,
+   "model": "res://assets/models/npc/folk/knut.glb",
+   "variants": [
+    {
+     "parts": [
+      "apron"
+     ]
+    },
+    {
+     "parts": [
+      "fur"
+     ],
+     "tint": {
+      "leather": "#d8ccc0"
+     }
+    }
+   ]
+  },
+  "matr": {
+   "name": "Matr",
+   "role": "młody drwal",
+   "group": "las",
+   "height": 1.02,
+   "model": "res://assets/models/npc/folk/matr.glb",
+   "variants": [
+    {
+     "parts": [
+      "rope"
+     ]
+    },
+    {
+     "parts": [
+      "pad"
+     ],
+     "tint": {
+      "cloth": "#e0c8b0"
+     }
+    }
+   ]
+  },
+  "radek_smolarz": {
+   "name": "Radek",
+   "role": "smolarz",
+   "group": "las",
+   "height": 0.98,
+   "model": "res://assets/models/npc/folk/radek_smolarz.glb",
+   "variants": [
+    {
+     "parts": [
+      "apron",
+      "poker"
+     ]
+    },
+    {
+     "parts": [
+      "hood",
+      "poker"
+     ],
+     "tint": {
+      "cloth": "#c8c0b8"
+     }
+    }
+   ]
+  },
+  "biela": {
+   "name": "Biela",
+   "role": "rolniczka",
+   "group": "pola",
+   "height": 0.94,
+   "model": "res://assets/models/npc/folk/biela.glb",
+   "variants": [
+    {
+     "parts": [
+      "apron"
+     ]
+    },
+    {
+     "parts": [
+      "basket"
+     ],
+     "tint": {
+      "cloth": "#e8d8c0"
+     }
+    }
+   ]
+  },
+  "sven": {
+   "name": "Sven",
+   "role": "stary rolnik",
+   "group": "pola",
+   "height": 0.97,
+   "model": "res://assets/models/npc/folk/sven.glb",
+   "variants": [
+    {
+     "parts": [
+      "fork"
+     ]
+    },
+    {
+     "parts": [
+      "vest"
+     ],
+     "tint": {
+      "cloth": "#d8ccb8"
+     }
+    }
+   ]
+  },
+  "leif": {
+   "name": "Leif",
+   "role": "chłopak od kóz",
+   "group": "pola",
+   "height": 0.86,
+   "model": "res://assets/models/npc/folk/leif.glb",
+   "variants": [
+    {
+     "parts": [
+      "vest"
+     ]
+    },
+    {
+     "parts": [
+      "cap"
+     ],
+     "tint": {
+      "cloth": "#d8e0c8"
+     }
+    }
+   ]
+  },
+  "vojt": {
+   "name": "Vojt",
+   "role": "opat",
+   "group": "klasztor",
+   "height": 0.98,
+   "model": "res://assets/models/npc/folk/vojt.glb",
+   "variants": [
+    {
+     "parts": [
+      "book"
+     ]
+    },
+    {
+     "parts": [
+      "cane"
+     ],
+     "tint": {
+      "cloak": "#e0d8d0"
+     }
+    }
+   ],
+   "heraldry": "dimidiatio"
+  },
+  "einar": {
+   "name": "Einar",
+   "role": "nowicjusz",
+   "group": "klasztor",
+   "height": 0.96,
+   "model": "res://assets/models/npc/folk/einar.glb",
+   "variants": [
+    {
+     "parts": [
+      "books"
+     ]
+    },
+    {
+     "parts": [
+      "broom"
+     ],
+     "tint": {
+      "cloak": "#d8d0c4"
+     }
+    }
+   ]
+  },
+  "haldor": {
+   "name": "Haldor",
+   "role": "zielarz",
+   "group": "klasztor",
+   "height": 0.98,
+   "model": "res://assets/models/npc/folk/haldor.glb",
+   "variants": [
+    {
+     "parts": [
+      "herbs"
+     ]
+    },
+    {
+     "parts": [
+      "mortar"
+     ],
+     "tint": {
+      "cloak": "#e0d0b8"
+     }
+    }
+   ],
+   "heraldry": "curvata"
+  },
+  "prokop": {
+   "name": "Prokop",
+   "role": "skryba (świecki)",
+   "group": "klasztor",
+   "height": 0.95,
+   "model": "res://assets/models/npc/folk/prokop.glb",
+   "variants": [
+    {
+     "parts": [
+      "book"
+     ]
+    },
+    {
+     "parts": [
+      "scroll"
+     ],
+     "tint": {
+      "cloak": "#d8c0c0",
+      "cloth": "#d8d0c4"
+     }
+    }
+   ]
+  },
+  "ulf": {
+   "name": "Ulf",
+   "role": "kucharz",
+   "group": "klasztor",
+   "height": 0.99,
+   "model": "res://assets/models/npc/folk/ulf.glb",
+   "variants": [
+    {
+     "parts": [
+      "apron"
+     ]
+    },
+    {
+     "parts": [
+      "smock"
+     ],
+     "tint": {
+      "cloth": "#c0c8b0"
+     }
+    }
+   ]
+  }
+ },
+ "heraldry_fields": {
+  "dimidiatio": [
+   "#86887f",
+   "#d6ceba"
+  ],
+  "ascendens": [
+   "#4a3826",
+   "#4a3826"
+  ],
+  "aquilinus": [
+   "#26345a",
+   "#26345a"
+  ],
+  "radialis": [
+   "#8e2c22",
+   "#8e2c22"
+  ],
+  "martialis": [
+   "#2c2927",
+   "#2c2927"
+  ],
+  "curvata": [
+   "#566e4c",
+   "#566e4c"
+  ]
+ }
+}

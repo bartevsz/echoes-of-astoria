@@ -1,0 +1,695 @@
+{
+  "version": "2026-12-22",
+  "note": "Wartości testowe przeciwników AI (Rush). TODO(blocker: B19) liczby i promienie, TODO(blocker: B21) obrażenia i ogłuszenia, TODO(blocker: B25) parametry strzelców z kuszą (sekcja ranged). B20 zamknięte 22.12: kusza. B24 zamknięte 22.12: przeciwnicy używają tego samego automatycznego parry co gracz (decyzja użytkownika). Wartości B19 i B21 zatwierdzone bez zmian 22.12. 22.12: sprint usunięty z gry (decyzja użytkownika); nowa sekcja evasion (uniki AI, TODO(blocker: B19)); 23.12: przewrót usunięty z gry (decyzja użytkownika), dawne manewry przewrotu to pojedyncze uniki (klucze *_dodge_*). 22.12: sekcja behaviour (patrol, percepcja, taktyka, reakcje, emocje, przejścia animacji) — TODO(blocker: B33).",
+  "levels": [
+    5,
+    10
+  ],
+  "tiers": {
+    "note": "23.12: HP przeciwników wg poziomu 5-10 (drabinka testowa użytkownika 150, 300, ... podwajana; 'i tak dalej do 20k' = podwajanie, TODO(blocker: B38) interpretacja i wartości). Poziom przeciwnika (perki, XP) zostaje spójny z HP: wiersz poziomu nadpisuje HP z data/hp_table.json (tabela dla 5-10 daje 782..2143).",
+    "list": [
+      {
+        "hp": 300,
+        "level": 5
+      },
+      {
+        "hp": 600,
+        "level": 6
+      },
+      {
+        "hp": 1200,
+        "level": 7
+      },
+      {
+        "hp": 2400,
+        "level": 8
+      },
+      {
+        "hp": 4800,
+        "level": 9
+      },
+      {
+        "hp": 9600,
+        "level": 10
+      }
+    ]
+  },
+  "awareness": {
+    "note": "23.12, claude/enemies.md §10: obserwacja, ostrzeżenie, atak. attack_dist / warn_dist: granice stref [m]; warn_sec: czas w strefie ostrzeżenia do ataku (zakres 5-10); forget_sec: po tylu sekundach bez widoku gracza wróg wraca na posterunek; sight_grace_sec: krótkie zasłonięcie nie zeruje licznika. Zasięg obserwacji = detect_radius. Areny (spawn_at) atakują od razu.",
+    "enabled": true,
+    "attack_dist": 5.0,
+    "warn_dist": 12.0,
+    "warn_sec": 10.0,
+    "forget_sec": 3.0,
+    "sight_grace_sec": 0.6
+  },
+  "damage_scale": 0.09,
+  "detect_radius": 38.0,
+  "hearing_radius": 10.0,
+  "leash_radius": 90.0,
+  "lost_contact_sec": 0.6,
+  "search_wait_sec": [
+    2.0,
+    4.0
+  ],
+  "sense_interval": 0.2,
+  "evasion": {
+    "dodge_chance": 0.35,
+    "heavy_dodge_chance": 0.55,
+    "side_vs_back": 0.7,
+    "threat_reach": 2.6,
+    "reaction_sec": [
+      0.06,
+      0.18
+    ],
+    "cooldown_sec": [
+      1.2,
+      2.4
+    ],
+    "stamina_reserve": 7.0,
+    "gap_dodge_range": [
+      4.5,
+      8.0
+    ],
+    "gap_dodge_chance": 0.25,
+    "retreat_hp": 0.3,
+    "aimed_dodge_chance": 0.35,
+    "aimed_dodge_range": 32.0
+  },
+  "turn_speed": 7.5,
+  "attack_cooldown": [
+    0.15,
+    0.8
+  ],
+  "heavy_chance": 0.25,
+  "heavy_hold_sec": [
+    0.5,
+    0.9
+  ],
+  "stun_sec": {
+    "light": 0.35,
+    "heavy": 0.7
+  },
+  "weapon_switch": {
+    "note": "23.12: bandyta na przemian używa kuszy i miecza jednoręcznego (wymaganie użytkownika). Z dystansu strzela; miecz, gdy gracz bliżej niż to_melee_dist, po bolts_before_melee bełtach albo gdy kusza nienaładowana a gracz bliżej niż reload_risk_dist (oba tylko poniżej to_ranged_dist); kusza znów powyżej to_ranged_dist z czystą linią. TODO(blocker: B46) wszystkie liczby to wartości startowe do strojenia. Skutek: Sala Ostrzy (miecze) i Strzelnica (kusze) nie są już salami jednego typu walki (TODO(blocker: B102)).",
+    "to_melee_dist": 5.0,
+    "to_ranged_dist": 9.0,
+    "note_withdraw": "24.12: to_ranged_dist_withdraw obowiązuje przez ranged_after_sec po udanym wycofaniu, TODO(blocker: B264).",
+    "to_ranged_dist_withdraw": 6.5,
+    "min_mode_sec": 3.0,
+    "bolts_before_melee": 4,
+    "reload_risk_dist": 7.0,
+    "stow_sec": 0.45,
+    "draw_sec": 0.45,
+    "abort_retry_sec": 1.0
+  },
+  "appearances": {
+    "note": "23.12: stroje przeciwników wg concept artu (wrogowie_bandyta_lotr_zbir.png) zamiast barwionego manekina; broń → strój w weapons.<broń>.appearance. Sylwetka nie zmienia kapsuły kolizji ani HP (TODO(blocker: B101)). Broń w dłoni to istniejące modele broni, nie te z concept artu (zakrzywione sztylety, wyszczerbiony krótki miecz) (TODO(blocker: B100)).",
+    "bandit": {"model": "res://assets/models/enemies/bandit.glb",
+      "variants": [
+        {"parts": ["hat", "hood_down", "capelet", "cloak", "pouches"], "tint": {}},
+        {"parts": ["hood_up", "capelet", "pouches", "quiver"], "tint": {"cloak": "#b4c4a0", "cloth": "#e8d2b4", "leather": "#e0d8d0"}},
+        {"parts": ["hat", "feather", "cloak", "pauldron", "quiver"], "tint": {"cloak": "#e0a896", "cloth": "#c2ccd8", "leather": "#ffecd8"}},
+        {"parts": ["hood_down", "pauldron", "pouches", "quiver"], "tint": {"cloak": "#a8a8b4", "cloth": "#f0e4c4", "leather": "#c8beb8"}}
+      ], "speed_mult": 0.8,
+      "alternates": {"ranged": "crossbow", "melee": "sword_1h"},
+      "stowed": [
+        {"weapon": "crossbow", "model": "res://assets/models/crossbow.glb", "hide": ["Bolt", "StringDrawn"], "bone": "UpperChest", "origin": [-0.031, 1.29, -0.262], "axis_y": [0.55, 0.83, 0.0], "axis_z": [0.0, 0.0, 1.0]},
+        {"weapon": "sword_1h", "model": "res://assets/models/sword_1h.glb", "bone": "Hips", "origin": [0.222, 1.0, 0.03], "axis_y": [0.10, -1.0, -0.36], "axis_z": [0.0, 0.0, 1.0]}
+      ]},
+    "rogue": {"model": "res://assets/models/enemies/rogue.glb",
+      "variants": [
+        {"parts": ["hood", "scarf", "cloak", "knives", "pouches"], "tint": {}},
+        {"parts": ["headband", "cloak", "knives", "pauldron"], "tint": {"cloak": "#f0b0a0", "cloth": "#d8d0e8", "leather": "#e8d0c0"}},
+        {"parts": ["hood", "pouches", "knives", "kneepads", "pauldron"], "tint": {"cloth": "#d8e4c8", "leather": "#d0d0d0"}},
+        {"parts": ["headband", "scarf", "pouches", "kneepads"], "tint": {"cloak": "#c8d0f0", "cloth": "#ffe8d0", "leather": "#fff0e0"}}
+      ], "speed_mult": 1.0},
+    "thug": {"model": "res://assets/models/enemies/thug.glb",
+      "variants": [
+        {"parts": ["gorget", "pouches"], "tint": {}},
+        {"parts": ["cap", "pauldron_l", "gorget"], "tint": {"cloth": "#d0c0b0", "leather": "#d8d0cc"}},
+        {"parts": ["hide", "pauldron_r", "pouches"], "tint": {"cloth": "#c0c8d0", "leather": "#ffe8d4"}},
+        {"parts": ["cap", "pauldron_l", "pauldron_r", "hide"], "tint": {"cloth": "#e8d8b0", "leather": "#c4bcb8"}}
+      ], "speed_mult": 0.6}
+  },
+  "corpse_sec": 8.0,
+  "weapons": {
+    "dagger": {"appearance": "rogue", 
+      "range": 1.5,
+      "weight": 1.0
+    },
+    "sword_1h": {"appearance": "bandit", 
+      "range": 1.9,
+      "weight": 1.0
+    },
+    "sword_2h": {"appearance": "thug", 
+      "range": 2.2,
+      "weight": 1.0
+    },
+    "axe": {"appearance": "thug", 
+      "range": 2.1,
+      "weight": 1.0
+    },
+    "crossbow": {"appearance": "bandit", 
+      "range": 30.0,
+      "weight": 1.0
+    }
+  },
+  "ranged": {
+    "shoot_range": 30.0,
+    "prefer_range": 16.0,
+    "keep_distance": 7.0,
+    "aim_sec": [
+      0.35,
+      0.7
+    ],
+    "fire_facing": 0.95,
+    "spread_deg": 0.8,
+    "spread_per_m": 0.05,
+    "lead_factor": 0.5,
+    "reload_scale": 1.25
+  },
+  "director": {
+    "total": 12,
+    "pack_size": [
+      2,
+      6
+    ],
+    "pack_spacing": 40.0,
+    "member_spacing": 3.5,
+    "activate_radius": 110.0,
+    "despawn_radius": 150.0,
+    "max_active": 64,
+    "spawns_per_tick": 2,
+    "respawn_sec": 75.0,
+    "safe_spawn_radius": 60.0,
+    "settlement_clear_radius": 30.0,
+    "max_slope_step": 1.1,
+    "pressure_min_engaged": 6,
+    "pressure_interval": 8.0,
+    "pressure_radius": 130.0,
+    "anim_full_distance": 30.0,
+    "anim_mid_distance": 70.0
+  },
+  "behaviour": {
+    "note": "22.12 system zachowań przeciwników (agent zachowań). Wszystkie liczby TODO(blocker: B33) — do zatwierdzenia przez użytkownika. Klipy wyłącznie z anim_map.json (behaviour_clips / behaviour_meta); brak klucza = zachowanie bez specjalnego klipu. Koszty staminy to sumy stałych StaminaSystem (bez nowych liczb), obrażenia z DamageCache (lekkie/ciężkie).",
+    "perception": {
+      "fov_deg": 150.0,
+      "instant_spot_radius": 5.0,
+      "spot_time_near": 0.15,
+      "spot_time_far": 1.25,
+      "presence_rate": 2.6,
+      "hearing_noise": {
+        "idle": 0.0,
+        "walk": 0.6,
+        "run": 1.6,
+        "attack": 1.3,
+        "evade": 1.2,
+        "jump": 1.1
+      },
+      "hearing_rate": 1.4,
+      "decay_per_sec": 0.22,
+      "suspicious": 0.28,
+      "doze_factor": 0.35,
+      "glimpse_memory_sec": 4.0
+    },
+    "patrol": {
+      "patrol_chance": 0.55,
+      "radius": [
+        5.0,
+        13.0
+      ],
+      "points": [
+        3,
+        5
+      ],
+      "speed": 1.45,
+      "pause_sec": [
+        2.5,
+        6.0
+      ],
+      "listen_chance": 0.35,
+      "look_chance": 0.55,
+      "turn_in_place_deg": 55.0
+    },
+    "investigate": {
+      "notice_sec": [
+        0.45,
+        0.8
+      ],
+      "observe_sec": [
+        0.8,
+        1.6
+      ],
+      "speed": 1.2,
+      "inspect_sec": [
+        1.6,
+        2.8
+      ],
+      "give_up_sec": 12.0
+    },
+    "search": {
+      "spots": [
+        2,
+        4
+      ],
+      "spot_radius": 6.5,
+      "trail_ahead": 5.0,
+      "track_chance": 0.6,
+      "look_sec": [
+        1.4,
+        2.4
+      ],
+      "speed": 1.6,
+      "lost_after_sec": 14.0
+    },
+    "spot": {
+      "reaction_sec": [
+        0.22,
+        0.4
+      ],
+      "combat_enter_chance": 0.75,
+      "draw_chance": 0.25,
+      "call_radius": 30.0,
+      "call_chance": 0.7,
+      "point_chance": 0.4,
+      "ally_alert_awareness": 0.85
+    },
+    "tactics": {
+      "max_attackers": 2,
+      "cautious_range": [
+        5.0,
+        11.0
+      ],
+      "cautious_chance": 0.45,
+      "cautious_speed": 1.3,
+      "circle_range": [
+        2.9,
+        5.2
+      ],
+      "circle_chance": 0.5,
+      "circle_sec": [
+        1.2,
+        3.2
+      ],
+      "strafe_speed": 1.6,
+      "wait_chance": 0.3,
+      "wait_sec": [
+        0.6,
+        1.5
+      ],
+      "taunt_cooldown_sec": [
+        7.0,
+        14.0
+      ],
+      "taunt_chance": 0.35,
+      "combo_max": 3,
+      "combo_gap_sec": [
+        0.05,
+        0.18
+      ],
+      "feint_chance": 0.12,
+      "jump_range": [
+        3.0,
+        4.2
+      ],
+      "jump_chance": 0.35,
+      "jump_cooldown_sec": [
+        5.0,
+        9.0
+      ],
+      "jump_up_velocity": 4.2,
+      "charge_range": [
+        6.0,
+        10.0
+      ],
+      "charge_chance": 0.4,
+      "charge_cooldown_sec": [
+        7.0,
+        12.0
+      ],
+      "charge_windup_sec": 0.5,
+      "charge_max_run_sec": 1.8,
+      "side_attack_deg": 65.0,
+      "spin_chance": 0.6,
+      "slam_chance": 0.12,
+      "special_chance": 0.1,
+      "special_cooldown_sec": [
+        10.0,
+        18.0
+      ],
+      "special_windup_sec": 1.1,
+      "finisher_target_hp": 0.2,
+      "finisher_chance": 0.7,
+      "counter_window_sec": 0.7,
+      "counter_chance": 0.65,
+      "kick_chance": 0.35,
+      "kick_cooldown_sec": [
+        4.0,
+        8.0
+      ],
+      "retreat_stamina": 0.22,
+      "retreat_sec": [
+        1.0,
+        2.2
+      ],
+      "stance_switch_hp": 0.5,
+      "cover_chance": 0.45,
+      "cover_heavy_chance": 0.7,
+      "cover_aimed_chance": 0.3,
+      "cover_cooldown_sec": [
+        3.0,
+        6.0
+      ],
+      "guard_chance": 0.35,
+      "guard_react_chance": 0.4,
+      "backoff_chance": 0.7,
+      "bait_chance": 0.25,
+      "bait_sec": [
+        1.2,
+        2.4
+      ],
+      "press_max_sec": 5.0,
+      "token_cooldown_sec": [
+        1.5,
+        3.0
+      ]
+    },
+    "costs": {
+      "attack_jump": [
+        "COST_JUMP",
+        "COST_LIGHT_ATTACK"
+      ],
+      "attack_spin": [
+        "COST_LIGHT_ATTACK",
+        "COST_DODGE"
+      ],
+      "attack_charge": [
+        "COST_CHARGE_ATTACK",
+        "COST_LIGHT_ATTACK"
+      ],
+      "attack_slam": [
+        "COST_LIGHT_ATTACK",
+        "COST_HEAVY_CHARGE_PER_SEC"
+      ],
+      "attack_feint": [
+        "COST_LIGHT_ATTACK"
+      ],
+      "attack_special": [
+        "COST_LIGHT_ATTACK"
+      ],
+      "power_windup_per_sec": [
+        "COST_HEAVY_CHARGE_PER_SEC"
+      ],
+      "attack_finisher": [
+        "COST_LIGHT_ATTACK",
+        "COST_LIGHT_ATTACK"
+      ],
+      "counter_attack": [
+        "COST_LIGHT_ATTACK"
+      ],
+      "kick": [
+        "COST_DODGE"
+      ],
+      "charge_windup": [
+        "COST_DODGE"
+      ],
+      "vault_low": [
+        "COST_JUMP"
+      ],
+      "climb_up": [
+        "COST_JUMP"
+      ]
+    },
+    "attacks": {
+      "attack_jump": {
+        "heavy": true,
+        "arc_dot": 0.3
+      },
+      "attack_spin": {
+        "heavy": false,
+        "arc_dot": -1.0
+      },
+      "attack_charge": {
+        "heavy": true,
+        "arc_dot": 0.3
+      },
+      "attack_slam": {
+        "heavy": true,
+        "arc_dot": -1.0
+      },
+      "attack_special": {
+        "heavy": true,
+        "arc_dot": 0.2
+      },
+      "attack_finisher": {
+        "heavy": true,
+        "arc_dot": 0.45
+      },
+      "counter_attack": {
+        "heavy": false,
+        "arc_dot": 0.3
+      },
+      "kick": {
+        "heavy": false,
+        "arc_dot": 0.5
+      }
+    },
+    "withdraw": {
+      "note": "24.12, uwaga użytkownika I1: kara za cios i wycofanie. TODO(blocker: B264) wszystkie liczby startowe. recover.miss_sec: kara po chybieniu lekkim ciosem [s], ciężki ×heavy_mult, trafienie ×hit_mult, blok gracza ×block_mult. reach_margin: zapas do zasięgu broni gracza (2,35 m). kinds: step_speed [m/s] kroki do tyłu, strafe_speed krążenie, ring [m] poza zasięgiem, ground [m] zapas ustępowania (odnawia go własny atak), run_sec najdłuższy bieg pod naporem (0 = nie biega), dash_chance odskok, circle_sec czas do następnego natarcia, stand_guard_chance blok zamiast ataku pod ścianą. max_lull_sec: tyle ciszy w grupie, zanim ktoś z wolnym żetonem zaatakuje.",
+      "recover": {
+        "miss_sec": {"dagger": 0.5, "sword_1h": 0.65, "sword_2h": 0.9, "axe": 1.05},
+        "heavy_mult": 1.45,
+        "hit_mult": 0.3,
+        "block_mult": 0.6
+      },
+      "reach_margin": 0.25, "diagonal_deg": 35.0,
+      "note_step_in": "step_in: o tyle metrów przed zasięgiem broni wróg zaczyna cios, bo w zamachu nadal idzie do przodu.",
+      "step_in": 0.6,
+      "idle_gap_sec": 0.35,
+      "press_on_sec": 0.35,
+      "max_sec": 2.4,
+      "min_ground": 0.6,
+      "run_min_ground": 2.0,
+      "ground_regen": 0.6,
+      "stand_sec": [2.0, 3.2],
+      "max_lull_sec": 2.4,
+      "ranged_after_sec": 1.5,
+      "rage_press_chance": 0.5,
+      "note_streak": "Po streak_escape trafieniach pod rząd (przerwy poniżej streak_gap_sec) wróg z szansą klasy streak_escape_chance odskakuje albo podnosi blok; dalsze ogłuszenia w tej serii trwają najwyżej streak_stun_sec (bez przyklęku i powalenia).",
+      "streak_escape": 2,
+      "streak_gap_sec": 1.2,
+      "streak_stun_sec": 0.3,
+      "pick_sec": 0.2,
+      "step_probe": 1.6,
+      "run_probe": 3.0,
+      "max_drop": 1.1,
+      "kinds": {
+        "rogue": {"step_speed": 3.4, "strafe_speed": 2.1, "ring": [0.8, 1.8], "ground": 8.0, "run_sec": 1.3, "dash_chance": 0.6, "after_hit_chance": 0.9, "streak_escape_chance": 0.9, "stand_guard_chance": 0.25, "circle_sec": [0.7, 1.7]},
+        "bandit": {"step_speed": 2.8, "strafe_speed": 1.8, "ring": [0.6, 1.7], "ground": 7.0, "run_sec": 1.4, "dash_chance": 0.25, "after_hit_chance": 0.75, "streak_escape_chance": 0.75, "stand_guard_chance": 0.45, "circle_sec": [0.9, 2.1]},
+        "thug": {"step_speed": 1.9, "strafe_speed": 1.4, "ring": [0.3, 1.3], "ground": 3.0, "run_sec": 0.0, "dash_chance": 0.0, "after_hit_chance": 0.35, "streak_escape_chance": 0.5, "stand_guard_chance": 0.3, "circle_sec": [1.1, 2.3]}
+      }
+    },
+    "footwork": {
+      "note": "24.12, TODO(blocker: B264): kroki bojowe liczone w scripts/ai/enemy_footwork.gd (nogi z kinematyki odwrotnej na postawie TPP broni). speed: prędkość bez poślizgu [m/s], cycle_sec: dwa kroki, duty: część cyklu w podporze, lift: wysokość przeniesienia stopy [m].",
+      "keys": 16,
+      "back": {"speed": 2.4, "cycle_sec": 0.56, "duty": 0.5, "lift": 0.09},
+      "side": {"speed": 1.7, "cycle_sec": 0.5, "duty": 0.5, "lift": 0.06},
+      "forward": {"speed": 2.4, "cycle_sec": 0.56, "duty": 0.5, "lift": 0.08}
+    },
+    "poise": {
+      "light": 24.0,
+      "heavy": 46.0,
+      "bolt": 30.0,
+      "from_behind_mult": 1.4,
+      "regen_delay_sec": 1.1,
+      "regen_per_sec": 30.0,
+      "stagger": 40.0,
+      "kneel": 70.0,
+      "knockdown": 100.0,
+      "fatigue_mult": 1.25,
+      "pushback_chance": 0.5,
+      "knockback_chance": 0.45,
+      "knockback_strength": 7.5,
+      "collapse_clip_chance": 0.45,
+      "down_sec": [
+        0.9,
+        1.5
+      ],
+      "getup_vulnerable_sec": 0.45
+    },
+    "stun": {
+      "pain_chance": 0.35
+    },
+    "condition": {
+      "fatigue_on": 0.25,
+      "fatigue_off": 0.45,
+      "pain_hp": 0.45,
+      "fear_hp": 0.25,
+      "fear_allies_dead": 2,
+      "fear_radius": 22.0,
+      "fear_sec": [
+        6.0,
+        12.0
+      ],
+      "flee_distance": 12.0,
+      "disengage_chance": 0.2,
+      "note_limits": "24.12, TODO(blocker: B264): strach z niskiego HP najwyżej low_hp_fear_max razy na życie, ucieczka najwyżej flee_max_travel m, kończy się flee_distance m od gracza (było 20), rezygnacja z walki disengage_chance (było 0,5).",
+      "low_hp_fear_max": 1,
+      "flee_max_travel": 16.0,
+      "rage_radius": 22.0,
+      "rage_sec": [
+        8.0,
+        14.0
+      ],
+      "rage_cooldown_mult": 0.55,
+      "rage_heavy_bonus": 0.2,
+      "arrogance_level_step": 0.25,
+      "flee_look_back_per_sec": 0.35
+    },
+    "personality": {
+      "aggression": [
+        0.2,
+        1.0
+      ],
+      "courage": [
+        0.15,
+        1.0
+      ],
+      "arrogance": [
+        0.0,
+        1.0
+      ],
+      "nervousness": [
+        0.0,
+        1.0
+      ],
+      "patience": [
+        0.1,
+        1.0
+      ]
+    },
+    "idle": {
+      "fidget_sec": [
+        4.0,
+        9.0
+      ],
+      "weights": {
+        "idle_weight_shift": 4.0,
+        "idle_fix_gear": 2.0,
+        "idle_scratch": 1.5,
+        "idle_dust_off": 1.2,
+        "idle_stretch": 1.0,
+        "idle_yawn": 1.0,
+        "idle_listen": 1.0,
+        "idle_nervous": 0.6
+      },
+      "doze_chance": 0.1,
+      "doze_sec": [
+        7.0,
+        16.0
+      ],
+      "greet_radius": 6.0,
+      "greet_chance": 0.35,
+      "greet_cooldown_sec": [
+        25.0,
+        50.0
+      ],
+      "overlay_chance": 0.5
+    },
+    "environment": {
+      "probe_dist": 0.75,
+      "knee_height": 0.35,
+      "chest_height": 1.45,
+      "vault_max": 0.95,
+      "climb_max": 1.4,
+      "jump_down_min": 1.1,
+      "squeeze_clearance": 0.55,
+      "climb_forward_speed": 2.2
+    },
+    "death": {
+      "twitch_chance": 0.2,
+      "ragdoll": true,
+      "ragdoll_impulse": 2.2,
+      "ragdoll_impulse_heavy": 4.5,
+      "ragdoll_lift": 0.6
+    },
+    "animation": {
+      "blend": {
+        "default": 0.2,
+        "by_priority": {
+          "0": 0.25,
+          "1": 0.22,
+          "2": 0.06,
+          "3": 0.1,
+          "4": 0.07,
+          "5": 0.12,
+          "6": 0.1,
+          "7": 0.1
+        },
+        "pairs": {
+          "walk_patrol>notice": 0.3,
+          "notice>spot_enemy": 0.15,
+          "spot_enemy>combat_enter": 0.18,
+          "combat_enter>*": 0.25,
+          "stop_listen>*": 0.3,
+          "look_around>*": 0.3,
+          "idle_doze>idle_doze_wake": 0.12,
+          "*>stance_switch": 0.2,
+          "knockdown_back>getup_back": 0.06,
+          "knockdown_front>getup_front": 0.06,
+          "knockback>getup_back": 0.06,
+          "stun_loop>stun_recover": 0.15,
+          "*>death": 0.08,
+          "*>death_twitch": 0.3,
+          "*>attack_interrupted": 0.05,
+          "power_windup>attack_special": 0.08,
+          "charge_windup>*": 0.1,
+          "*>hit_light": 0.06,
+          "*>hit_heavy": 0.06
+        },
+        "pose_mismatch": 0.35
+      },
+      "gait_speed": {
+        "walk": 3.2,
+        "run": 5.2,
+        "walk_patrol": 1.45,
+        "walk_cautious": 1.2,
+        "strafe_left": 1.6,
+        "strafe_right": 1.6,
+        "walk_back": 1.35,
+        "tired_walk": 1.6,
+        "pain_walk": 1.5,
+        "fear_backpedal": 1.5,
+        "squeeze": 0.9
+      },
+      "gait_scale_limits": [
+        0.55,
+        1.6
+      ],
+      "hit_window_sec": [
+        0.07,
+        0.09
+      ],
+      "root_dir": {
+        "pushback": -1.0,
+        "knockback": 0.0,
+        "fear_backpedal": -1.0,
+        "walk_back": -1.0,
+        "attack_charge": 1.0,
+        "attack_jump": 1.0,
+        "vault_low": 1.0,
+        "climb_up": 1.0,
+        "squeeze": 1.0
+      },
+      "look_at": {
+        "max_yaw_deg": 70.0,
+        "max_pitch_deg": 35.0,
+        "neck_share": 0.4,
+        "speed": 5.0
+      },
+      "overlay_fade_in": 0.2,
+      "overlay_fade_out": 0.25
+    }
+  }
+}

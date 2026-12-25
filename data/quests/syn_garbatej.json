@@ -1,0 +1,205 @@
+{
+ "_uwagi": [
+  "Kwestie dosłownie z claude/zadanie-syn-garbatej.md (wersy jak w źródle); [i]…[/i] = kursywa autora.",
+  "Narracja autora służy tylko rozmieszczeniu na mapie — w grze nie ma tekstów narratora ani skryptowanych zdarzeń.",
+  "Zadanie kończy się na znalezieniu ciała Jansona i zostaje w toku.",
+  "TODO(blocker: B273): dalszy ciąg (chata, ranny wężoludź, jego rozmowa) czeka na tekst autora — miejsce: next_stages.",
+  "TODO(blocker: B274): brak kwestii powrotu do Garbatej (i rozmowy z Aleksandrem) po znalezieniu ciała.",
+  "TODO(blocker: B275): brak treści ogłoszenia ani plotki o zaginionym.",
+  "TODO(blocker: B276): brak w assets/audio nagrania CC0 dźwięku jedzenia mięsa (nie syntezuję).",
+  "TODO(blocker: B277): promienie, czasy i parametry kamery poniżej to propozycje do strojenia.",
+  "partners: istniejące węzły mieszkańców na mapie (wskazane przez użytkownika); kopie tych twarzy w klasztorze nie rozmawiają."
+ ],
+ "id": "syn_garbatej",
+ "title": "Zaginiony syn Garbatej",
+ "speakers": {
+  "ekbert": "Ekbert",
+  "garbata": "Garbata",
+  "aleksandr": "Aleksandr"
+ },
+ "dialogs": {
+  "garbata": [
+   {
+    "who": "garbata",
+    "lines": [
+     "Dziecko, pomóż mi! Ja biedna kobiecina, nie ma już mojego męża,",
+     "a teraz bóstwa odbierają mi młodszego syna!"
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Kiedy zaginął, czym się zajmował?"
+    ]
+   },
+   {
+    "who": "garbata",
+    "lines": [
+     "Mój syn starszy Aleksandr, rodzinna głowa",
+     "Jansona licho chowa, mija już druga doba.",
+     "Olek bardzo przygnębiony, razem ze mną",
+     "pieli zagony. Janek wiecznie na cięciwie zapatrzony.",
+     "Polował, przynosił - raz mięso, raz złamane strzały",
+     "Nie raz mu sama musiałam opatrywać rany",
+     "Las ten dziki, ach nieokiełznany",
+     "Wilk ostro tnie kłami, leszczyna pod kolanami"
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Może udał się na polowania?"
+    ]
+   },
+   {
+    "who": "garbata",
+    "lines": [
+     "To niepodobne, wracał zawsze na śniadania",
+     "Już kolejna doba, gdy go nie ma, a we mnie trwoga rozbrzmiewa",
+     "Czy on dycha wciąż? Czy zniknie jak mój mąż?"
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Co otrzymam po rozwikłaniu sprawy?"
+    ]
+   },
+   {
+    "who": "garbata",
+    "lines": [
+     "W tej kwestii się dogadamy. Ja wdową nędzną jestem,",
+     "Po mężu mam skrzynie ciężkie na kilogramy, narzędzia i inne trofea",
+     "Zatem co w oku zabłyśnie, niech ci będzie sprzyjać."
+    ]
+   }
+  ],
+  "aleksandr": [
+   {
+    "who": "ekbert",
+    "lines": [
+     "Witaj"
+    ]
+   },
+   {
+    "who": "aleksandr",
+    "lines": [
+     "Witaj, [i]Avalae![/i]"
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Szukam twojego brata"
+    ]
+   },
+   {
+    "who": "aleksandr",
+    "lines": [
+     "Zaginął pewnie w lesie, gdzie w krzewach matał",
+     "Szkoda chłopaka, dla mnie to koniec świata",
+     "Lasy są niebezpieczne - bandyci, potwory rzeczne"
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Czym twój ojciec się parał?"
+    ]
+   },
+   {
+    "who": "aleksandr",
+    "lines": [
+     "Był drwalem. Miał chatę za tamtym polem."
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Może tam znajdę Jansona w porę!"
+    ]
+   },
+   {
+    "who": "aleksandr",
+    "lines": [
+     "Wokół wilków mnóstwo, zważaj na te bestie."
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Nie dam się pogryźć przez jakieś czarne, pieskie.."
+    ]
+   },
+   {
+    "who": "aleksandr",
+    "lines": [
+     "Czarna sierść i podstępne stworzenie stadne",
+     "Jeden przeciw kilku, to niełatwe"
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Jeśli jeden padnie, w kłębek ułożony,",
+     "nie omieszkam przynieść ci go pod nogi"
+    ]
+   },
+   {
+    "who": "aleksandr",
+    "lines": [
+     "Odwaga twa zwiastuje bicie w dzwony",
+     "Trzymaj się. [i]Valae![/i] Szerokiej drogi."
+    ]
+   },
+   {
+    "who": "ekbert",
+    "lines": [
+     "Do zobaczenia."
+    ]
+   }
+  ]
+ },
+ "objectives": {
+  "aleksandr": "Porozmawiaj z Aleksandrem przy polach",
+  "chata": "Idź do drwalskiej chaty za polem",
+  "wilki": "Rozpraw się z wilkami",
+  "cialo": "Obejrzyj ciało",
+  "w_toku": "Odnaleziono ciało Jansona"
+ },
+ "prompts": {
+  "talk": "F - Rozmawiaj",
+  "body": "F - obejrzyj ciało"
+ },
+ "radii": {
+  "talk": 2.4,
+  "body_seen": 10.0,
+  "wolves_attack": 6.0,
+  "wolves_clear": 18.0,
+  "wolves_spawn": 100.0,
+  "body": 2.2
+ },
+ "camera": {
+  "ots_fov": 36.0,
+  "cu_fov": 30.0,
+  "near_margin": 0.32,
+  "near_transition": 0.55,
+  "far_margin": 0.42,
+  "far_transition": 3.0,
+  "blur_amount": 0.06,
+  "refocus_sec": 0.4,
+  "fade_sec": 0.3,
+  "mid_fov": 34.0,
+  "text_cps": 45.0,
+  "fill_energy": 0.6
+ },
+ "next_stages": [],
+ "partners": {
+  "garbata": "Wioska/Ludnosc/NPC_Jagna_Studnia",
+  "aleksandr": "Wioska/Ludnosc/NPC_Jarek_Podworze"
+ },
+ "landmarks": {
+  "garbata": "Wioska/Domy/Studnia"
+ },
+ "trail_scale": 0.68
+}

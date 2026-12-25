@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://csj8x0sjbync2"
+
+[deps]
+
+files=["res://data/skala-hp.HP.translation", "res://data/skala-hp.Krok.translation", "res://data/skala-hp.HP.translation", "res://data/skala-hp.Krok.translation", "res://data/skala-hp.Stosunek.translation"]
+
+source_file="res://data/skala-hp.csv"
+dest_files=["res://data/skala-hp.HP.translation", "res://data/skala-hp.Krok.translation", "res://data/skala-hp.HP.translation", "res://data/skala-hp.Krok.translation", "res://data/skala-hp.Stosunek.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

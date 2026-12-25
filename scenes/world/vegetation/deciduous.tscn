@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/vegetation/deciduous.res" id="1_ghux5"]
+
+[node name="Deciduous" type="MeshInstance3D" unique_id=909210687]
+mesh = ExtResource("1_ghux5")

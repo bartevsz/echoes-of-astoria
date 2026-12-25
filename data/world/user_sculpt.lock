@@ -1,0 +1,2 @@
+Teren w data/terrain/world został wyrzeźbiony ręcznie w Godocie (23.12.2026).
+Nie importuj wysokości z world.blend / world_height.r32 — skasuje rzeźbę. Zmiany tylko lokalnie, na bieżącym terenie.

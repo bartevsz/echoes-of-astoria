@@ -1,0 +1,220 @@
+{
+  "version": "2026-12-22",
+  "models": {
+    "village_house": {
+      "scene": "res://assets/models/structures/village_house.glb",
+      "collider": [6.2, 5.2, 8.2],
+      "collider_y": 2.4,
+      "max_tilt_deg": 8.0
+    },
+    "windmill": {
+      "scene": "res://assets/models/structures/windmill.glb",
+      "collider": [6.8, 10.5, 6.8],
+      "collider_y": 5.0,
+      "max_tilt_deg": 6.0
+    },
+    "watchtower": {
+      "scene": "res://assets/models/structures/watchtower.glb",
+      "collider": [5.4, 12.0, 5.4],
+      "collider_y": 5.8,
+      "max_tilt_deg": 6.0
+    },
+    "gate_wall": {
+      "scene": "res://assets/models/structures/gate_wall.glb",
+      "collider": [14.0, 6.4, 3.4],
+      "collider_y": 3.0,
+      "max_tilt_deg": 7.0
+    },
+    "castle_keep": {
+      "scene": "res://assets/models/structures/castle_keep.glb",
+      "collider": [20.0, 15.0, 20.0],
+      "collider_y": 7.2,
+      "max_tilt_deg": 5.0
+    },
+    "mountain_fortress": {
+      "scene": "res://assets/models/structures/mountain_fortress.glb",
+      "collider": [15.0, 16.0, 13.0],
+      "collider_y": 7.5,
+      "max_tilt_deg": 8.0
+    },
+    "ruined_tower": {
+      "scene": "res://assets/models/structures/ruined_tower.glb",
+      "collider": [7.5, 10.0, 7.5],
+      "collider_y": 4.8,
+      "max_tilt_deg": 12.0
+    },
+    "ancient_temple": {
+      "scene": "res://assets/models/structures/ancient_temple.glb",
+      "collider": [13.5, 4.5, 13.5],
+      "collider_y": 2.0,
+      "max_tilt_deg": 10.0
+    },
+    "cave_portal": {
+      "scene": "res://assets/models/structures/cave_portal.glb",
+      "collider": [7.8, 6.0, 5.2],
+      "collider_y": 2.8,
+      "max_tilt_deg": 15.0
+    },
+    "mine_portal": {
+      "scene": "res://assets/models/structures/mine_portal.glb",
+      "collider": [6.8, 5.2, 4.6],
+      "collider_y": 2.4,
+      "max_tilt_deg": 14.0
+    },
+    "wooden_dock": {
+      "scene": "res://assets/models/structures/wooden_dock.glb",
+      "collider": [3.4, 1.2, 9.0],
+      "collider_y": 0.4,
+      "max_tilt_deg": 4.0
+    }
+  },
+  "lights": {
+    "torch": {
+      "scene": "res://assets/models/structures/standing_torch.glb",
+      "light_offset": [0.0, 2.65, 0.0],
+      "color": [1.0, 0.56, 0.20],
+      "energy": 3.4,
+      "range": 18.0,
+      "flicker": 0.35
+    },
+    "lantern": {
+      "scene": "res://assets/models/structures/village_lantern.glb",
+      "light_offset": [0.0, 2.35, -0.72],
+      "color": [1.0, 0.74, 0.34],
+      "energy": 2.9,
+      "range": 16.5,
+      "flicker": 0.16
+    }
+  },
+  "by_type": {
+    "village": {
+      "structures": [
+        {"model": "village_house", "offset": [-7.5, -4.0], "rot_deg": 20.0, "scale": 1.0},
+        {"model": "village_house", "offset": [8.0, -2.5], "rot_deg": -35.0, "scale": 0.95},
+        {"model": "village_house", "offset": [-1.5, 9.0], "rot_deg": 165.0, "scale": 1.05}
+      ],
+      "lights": [
+        {"kind": "lantern", "offset": [0.0, 0.0], "rot_deg": 0.0},
+        {"kind": "lantern", "offset": [4.5, 5.0], "rot_deg": 120.0},
+        {"kind": "torch", "offset": [-5.0, 3.5], "rot_deg": 0.0}
+      ]
+    },
+    "city": {
+      "structures": [
+        {"model": "gate_wall", "offset": [0.0, -14.0], "rot_deg": 0.0, "scale": 1.0},
+        {"model": "watchtower", "offset": [-10.0, -12.0], "rot_deg": 0.0, "scale": 1.0},
+        {"model": "village_house", "offset": [-8.0, 1.0], "rot_deg": 85.0, "scale": 1.05},
+        {"model": "village_house", "offset": [8.5, 0.5], "rot_deg": -80.0, "scale": 1.05},
+        {"model": "village_house", "offset": [0.0, 11.0], "rot_deg": 180.0, "scale": 1.15},
+        {"model": "wooden_dock", "offset": [0.0, -22.0], "rot_deg": 0.0, "scale": 1.0}
+      ],
+      "lights": [
+        {"kind": "torch", "offset": [-3.0, -11.5], "rot_deg": 0.0},
+        {"kind": "torch", "offset": [3.0, -11.5], "rot_deg": 0.0},
+        {"kind": "lantern", "offset": [0.0, 0.0], "rot_deg": 45.0},
+        {"kind": "lantern", "offset": [-5.5, 7.0], "rot_deg": -45.0},
+        {"kind": "lantern", "offset": [5.5, 7.0], "rot_deg": 135.0}
+      ]
+    },
+    "castle": {
+      "structures": [
+        {"model": "castle_keep", "offset": [0.0, 0.0], "rot_deg": 0.0, "scale": 1.0},
+        {"model": "watchtower", "offset": [15.0, -9.0], "rot_deg": 15.0, "scale": 0.95}
+      ],
+      "lights": [
+        {"kind": "torch", "offset": [-3.8, -11.2], "rot_deg": 0.0},
+        {"kind": "torch", "offset": [3.8, -11.2], "rot_deg": 0.0},
+        {"kind": "lantern", "offset": [11.5, -10.0], "rot_deg": 90.0}
+      ]
+    },
+    "fortress": {
+      "structures": [
+        {"model": "mountain_fortress", "offset": [0.0, 0.0], "rot_deg": 0.0, "scale": 1.0},
+        {"model": "gate_wall", "offset": [0.0, -12.0], "rot_deg": 0.0, "scale": 0.9}
+      ],
+      "lights": [
+        {"kind": "torch", "offset": [-3.5, -9.8], "rot_deg": 0.0},
+        {"kind": "torch", "offset": [3.5, -9.8], "rot_deg": 0.0}
+      ]
+    },
+    "ruins": {
+      "structures": [
+        {"model": "ruined_tower", "offset": [0.0, 0.0], "rot_deg": 25.0, "scale": 1.15}
+      ],
+      "lights": [
+        {"kind": "torch", "offset": [4.5, -4.0], "rot_deg": 0.0}
+      ]
+    },
+    "temple": {
+      "structures": [
+        {"model": "ancient_temple", "offset": [0.0, 0.0], "rot_deg": 0.0, "scale": 1.0}
+      ],
+      "lights": [
+        {"kind": "torch", "offset": [-4.5, -4.5], "rot_deg": 0.0},
+        {"kind": "torch", "offset": [4.5, -4.5], "rot_deg": 0.0}
+      ]
+    },
+    "cave": {
+      "structures": [
+        {"model": "cave_portal", "offset": [0.0, 0.0], "rot_deg": 0.0, "scale": 1.0}
+      ],
+      "lights": [
+        {"kind": "torch", "offset": [3.2, -3.0], "rot_deg": 0.0}
+      ]
+    },
+    "mine": {
+      "structures": [
+        {"model": "mine_portal", "offset": [0.0, 0.0], "rot_deg": 0.0, "scale": 1.0}
+      ],
+      "lights": [
+        {"kind": "lantern", "offset": [-2.8, -2.6], "rot_deg": 15.0}
+      ]
+    }
+  },
+  "poi_overrides": {
+    "dolne_mlyny": {
+      "structures": [
+        {"model": "windmill", "offset": [0.0, 0.0], "rot_deg": 15.0, "scale": 1.0},
+        {"model": "village_house", "offset": [9.5, 4.0], "rot_deg": -40.0, "scale": 0.95}
+      ],
+      "lights": [
+        {"kind": "lantern", "offset": [4.5, -3.5], "rot_deg": 0.0},
+        {"kind": "torch", "offset": [-4.5, -3.0], "rot_deg": 0.0}
+      ]
+    },
+    "burne_mlyny": {
+      "structures": [
+        {"model": "windmill", "offset": [0.0, 0.0], "rot_deg": -20.0, "scale": 1.05},
+        {"model": "village_house", "offset": [-9.5, 4.5], "rot_deg": 35.0, "scale": 0.95}
+      ],
+      "lights": [
+        {"kind": "lantern", "offset": [-4.2, -3.2], "rot_deg": 45.0},
+        {"kind": "torch", "offset": [4.5, -3.0], "rot_deg": 0.0}
+      ]
+    },
+    "przystan_rzeczna": {
+      "structures": [
+        {"model": "village_house", "offset": [-7.0, -3.5], "rot_deg": 25.0, "scale": 1.0},
+        {"model": "village_house", "offset": [7.5, -2.0], "rot_deg": -30.0, "scale": 1.0},
+        {"model": "wooden_dock", "offset": [0.0, -10.5], "rot_deg": 0.0, "scale": 1.0}
+      ],
+      "lights": [
+        {"kind": "lantern", "offset": [-2.5, -5.0], "rot_deg": 0.0},
+        {"kind": "lantern", "offset": [3.5, -4.5], "rot_deg": 180.0},
+        {"kind": "torch", "offset": [0.0, 3.5], "rot_deg": 0.0}
+      ]
+    },
+    "osada_rybacka": {
+      "structures": [
+        {"model": "village_house", "offset": [-6.5, 3.0], "rot_deg": 15.0, "scale": 0.95},
+        {"model": "village_house", "offset": [6.5, 4.0], "rot_deg": -25.0, "scale": 0.95},
+        {"model": "wooden_dock", "offset": [0.0, -8.5], "rot_deg": 0.0, "scale": 1.0}
+      ],
+      "lights": [
+        {"kind": "lantern", "offset": [0.0, -2.5], "rot_deg": 0.0},
+        {"kind": "lantern", "offset": [-5.0, -2.0], "rot_deg": 60.0},
+        {"kind": "torch", "offset": [5.0, -1.5], "rot_deg": 0.0}
+      ]
+    }
+  }
+}

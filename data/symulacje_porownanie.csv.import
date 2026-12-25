@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://hwhfedn0dtga"
+
+[deps]
+
+files=["res://data/symulacje_porownanie.Kategoria.translation", "res://data/symulacje_porownanie.A0.translation", "res://data/symulacje_porownanie.AS.translation", "res://data/symulacje_porownanie.STR.translation", "res://data/symulacje_porownanie.U.translation", "res://data/symulacje_porownanie.Klasa.translation", "res://data/symulacje_porownanie.A.translation", "res://data/symulacje_porownanie.K.translation", "res://data/symulacje_porownanie.DMG.translation", "res://data/symulacje_porownanie.DMG.translation", "res://data/symulacje_porownanie.DMG.translation", "res://data/symulacje_porownanie.Suma.translation", "res://data/symulacje_porownanie.Ciosy.translation", "res://data/symulacje_porownanie.TTK.translation", "res://data/symulacje_porownanie.DPS.translation"]
+
+source_file="res://data/symulacje_porownanie.csv"
+dest_files=["res://data/symulacje_porownanie.Kategoria.translation", "res://data/symulacje_porownanie.A0.translation", "res://data/symulacje_porownanie.AS.translation", "res://data/symulacje_porownanie.STR.translation", "res://data/symulacje_porownanie.U.translation", "res://data/symulacje_porownanie.Klasa.translation", "res://data/symulacje_porownanie.A.translation", "res://data/symulacje_porownanie.K.translation", "res://data/symulacje_porownanie.DMG.translation", "res://data/symulacje_porownanie.DMG.translation", "res://data/symulacje_porownanie.DMG.translation", "res://data/symulacje_porownanie.Suma.translation", "res://data/symulacje_porownanie.Ciosy.translation", "res://data/symulacje_porownanie.TTK.translation", "res://data/symulacje_porownanie.DPS.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

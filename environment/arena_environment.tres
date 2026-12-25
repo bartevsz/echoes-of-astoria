@@ -1,0 +1,40 @@
+[gd_resource type="Environment" load_steps=2 format=3]
+
+[ext_resource type="Sky" path="res://environment/sky_world.tres" id="1_sky"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_sky")
+ambient_light_source = 3
+ambient_light_energy = 1.0
+ambient_light_sky_contribution = 1.0
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.95
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 3.0
+ssao_intensity = 0.7
+ssao_power = 1.2
+ssao_light_affect = 0.05
+ssil_enabled = true
+ssil_radius = 8.0
+ssil_intensity = 0.6
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_energy = 0.6
+sdfgi_cascades = 4
+sdfgi_min_cell_size = 0.4
+ssr_enabled = true
+glow_enabled = true
+glow_intensity = 0.3
+glow_bloom = 0.02
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.42, 0.45, 0.5, 1)
+fog_density = 0.004
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 0.8

@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy_combatant.gd" id="1_ai"]
+[ext_resource type="PackedScene" path="res://scenes/player/fpp_body.tscn" id="2_body"]
+[ext_resource type="Script" path="res://scripts/combat/melee_weapon_controller.gd" id="3_weapon"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ai"]
+radius = 0.36
+height = 1.76
+
+[node name="EnemyCombatant" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_ai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_ai")
+
+[node name="FPPBody" parent="." instance=ExtResource("2_body")]
+third_person = true
+hide_head_before_camera = false
+
+[node name="MeleeWeaponController" type="Node3D" parent="."]
+script = ExtResource("3_weapon")
+initial_weapon_id = &""

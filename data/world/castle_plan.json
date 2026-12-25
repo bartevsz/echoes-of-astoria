@@ -1,0 +1,2389 @@
+{
+ "opis": "Plan zamku (assets/blender/castle_plan.py). Współrzędne Blendera w metrach: x wschód, y północ, z góra; Godot = (x, z, -y).",
+ "pietro": 4.0,
+ "obrys_muru": [
+  [
+   32.19,
+   -8.04
+  ],
+  [
+   32.7,
+   -12.39
+  ],
+  [
+   31.93,
+   -16.84
+  ],
+  [
+   30.64,
+   -20.73
+  ],
+  [
+   25.48,
+   -20.59
+  ],
+  [
+   19.79,
+   -20.62
+  ],
+  [
+   14.01,
+   -22.56
+  ],
+  [
+   8.04,
+   -24.77
+  ],
+  [
+   1.44,
+   -25.58
+  ],
+  [
+   -4.91,
+   -25.5
+  ],
+  [
+   -10.59,
+   -24.84
+  ],
+  [
+   -16.41,
+   -23.13
+  ],
+  [
+   -22.39,
+   -20.73
+  ],
+  [
+   -27.91,
+   -18.09
+  ],
+  [
+   -29.61,
+   -12.25
+  ],
+  [
+   -31.23,
+   -5.96
+  ],
+  [
+   -34.04,
+   2.33
+  ],
+  [
+   -32.31,
+   6.93
+  ],
+  [
+   -30.29,
+   10.08
+  ],
+  [
+   -28.55,
+   13.88
+  ],
+  [
+   -27.11,
+   17.58
+  ],
+  [
+   -22.12,
+   17.82
+  ],
+  [
+   -16.53,
+   17.97
+  ],
+  [
+   -11.01,
+   20.29
+  ],
+  [
+   -5.47,
+   22.63
+  ],
+  [
+   0.06,
+   22.88
+  ],
+  [
+   7.38,
+   20.17
+  ],
+  [
+   13.75,
+   17.33
+  ],
+  [
+   19.82,
+   14.91
+  ],
+  [
+   25.61,
+   14.48
+  ],
+  [
+   30.7,
+   13.82
+  ],
+  [
+   31.71,
+   8.4
+  ],
+  [
+   32.07,
+   2.7
+  ],
+  [
+   32.12,
+   -0.7
+  ]
+ ],
+ "grubosc_muru": 2.6,
+ "korona_muru": 8.0,
+ "galeria": {
+  "west_x1": -7.1,
+  "north_y0": -9.1,
+  "z": 4.0,
+  "thick": 0.35,
+  "posts_n": [
+   -3.6,
+   0.0,
+   3.2
+  ],
+  "posts_w": [
+   -14.5,
+   -10.5
+  ]
+ },
+ "ganek": {
+  "x0": 6.0,
+  "x1": 9.6,
+  "y0": -16.2,
+  "y1": -6.4,
+  "z": 4.0
+ },
+ "pokoje": [
+  {
+   "id": "wielka_sala",
+   "nazwa": "Wielka sala",
+   "uklad": "uczty i sądy; tron na podwyższeniu przy zachodniej ścianie, kominek na południu, galeria od zachodu i północy",
+   "z": 0,
+   "wysokosc": 7.5,
+   "swiatlo": "ciepłe, uroczyste",
+   "prostokat": [
+    -9.5,
+    -18.3,
+    4.8,
+    -6.7
+   ]
+  },
+  {
+   "id": "kuchnia",
+   "nazwa": "Kuchnia",
+   "uklad": "palenisko, stół, beczki zasłaniające tajne przejście w zachodniej ścianie (y = -15,5)",
+   "z": 0,
+   "wysokosc": 3.5,
+   "swiatlo": "ogień z paleniska",
+   "prostokat": [
+    -15.8,
+    -18.3,
+    -10.3,
+    -13.0
+   ]
+  },
+  {
+   "id": "klatka",
+   "nazwa": "Klatka schodowa",
+   "uklad": "łączy loch, parter, galerię, komnaty i strych; w szybie wisi żyrandol",
+   "z": 0,
+   "wysokosc": 3.5,
+   "swiatlo": "kinkiety",
+   "prostokat": [
+    -15.8,
+    -12.2,
+    -10.3,
+    -6.7
+   ]
+  },
+  {
+   "id": "galeria",
+   "nazwa": "Galeria wielkiej sali",
+   "uklad": "pas zachodni i północny nad salą, wyjście na taras ganku",
+   "z": 4,
+   "wysokosc": 3.5,
+   "swiatlo": "odblask sali",
+   "prostokat": [
+    -9.5,
+    -18.3,
+    4.8,
+    -6.7
+   ]
+  },
+  {
+   "id": "biblioteka",
+   "nazwa": "Biblioteka",
+   "uklad": "regały, pulpit; jeden regał (zachód, y = -15,5) jest tajnymi drzwiami",
+   "z": 4,
+   "wysokosc": 3.5,
+   "swiatlo": "świece",
+   "prostokat": [
+    -15.8,
+    -18.3,
+    -10.3,
+    -13.0
+   ]
+  },
+  {
+   "id": "korytarz",
+   "nazwa": "Korytarz komnat",
+   "uklad": "chodnik, gobeliny, balkon na dziedziniec",
+   "z": 8,
+   "wysokosc": 3.5,
+   "swiatlo": "kinkiety, okna",
+   "prostokat": [
+    -9.5,
+    -9.5,
+    4.8,
+    -6.7
+   ]
+  },
+  {
+   "id": "rada",
+   "nazwa": "Komnata rady",
+   "uklad": "stół z mapą, krzesła, tarcze; przejście do kaplicy",
+   "z": 8,
+   "wysokosc": 3.5,
+   "swiatlo": "świecznik",
+   "prostokat": [
+    -9.5,
+    -18.3,
+    -3.5,
+    -10.1
+   ]
+  },
+  {
+   "id": "komnata_pana",
+   "nazwa": "Komnata pana zamku",
+   "uklad": "łoże, kominek, szafa zasłaniająca tajne schody (zachód, y = -17,4), balkon",
+   "z": 8,
+   "wysokosc": 3.5,
+   "swiatlo": "ciepłe, przytulne",
+   "prostokat": [
+    -1.3,
+    -18.3,
+    4.8,
+    -10.1
+   ]
+  },
+  {
+   "id": "kaplica",
+   "nazwa": "Kaplica",
+   "uklad": "ołtarz pod witrażami na południu, klęczniki, wyjście na taras",
+   "z": 8,
+   "wysokosc": 3.5,
+   "swiatlo": "świece i witraże",
+   "prostokat": [
+    -15.8,
+    -18.3,
+    -10.3,
+    -13.0
+   ]
+  },
+  {
+   "id": "strych",
+   "nazwa": "Strych",
+   "uklad": "skład pod dachem",
+   "z": 12,
+   "wysokosc": 6.0,
+   "swiatlo": "jedna latarnia, półmrok",
+   "prostokat": [
+    -9.5,
+    -18.3,
+    -4.0,
+    -6.7
+   ]
+  },
+  {
+   "id": "ukryta_komnata",
+   "nazwa": "Zaginiona komnata",
+   "uklad": "SEKRET: dostępna tylko tajnymi schodami z komnaty pana; rzeczy kogoś, kto się tu ukrywał",
+   "z": 12,
+   "wysokosc": 6.0,
+   "swiatlo": "świece, kurz",
+   "prostokat": [
+    -3.6,
+    -18.3,
+    4.8,
+    -6.7
+   ]
+  },
+  {
+   "id": "straznica_lochu",
+   "nazwa": "Izba strażników lochu",
+   "uklad": "stół, broń, dyby, wejście do bloku cel",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "jedna pochodnia",
+   "prostokat": [
+    -9.5,
+    -18.3,
+    -6.0,
+    -6.7
+   ]
+  },
+  {
+   "id": "korytarz_cel",
+   "nazwa": "Korytarz cel",
+   "uklad": "między kratami sześciu cel",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "słabe pochodnie, reszta w mroku",
+   "prostokat": [
+    -5.6,
+    -13.7,
+    4.8,
+    -11.3
+   ]
+  },
+  {
+   "id": "cela_1",
+   "nazwa": "Cela 1",
+   "uklad": "prycza, wiadro",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "mrok",
+   "prostokat": [
+    -5.6,
+    -18.3,
+    -2.3,
+    -13.9
+   ]
+  },
+  {
+   "id": "cela_2",
+   "nazwa": "Cela 2",
+   "uklad": "szkielet, kajdany",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "mrok",
+   "prostokat": [
+    -2.0,
+    -18.3,
+    1.3,
+    -13.9
+   ]
+  },
+  {
+   "id": "cela_3",
+   "nazwa": "Cela 3",
+   "uklad": "wisząca klatka",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "mrok",
+   "prostokat": [
+    1.6,
+    -18.3,
+    4.8,
+    -13.9
+   ]
+  },
+  {
+   "id": "cela_4",
+   "nazwa": "Cela 4",
+   "uklad": "słoma, wiadro",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "mrok",
+   "prostokat": [
+    -5.6,
+    -11.1,
+    -2.3,
+    -6.7
+   ]
+  },
+  {
+   "id": "cela_5",
+   "nazwa": "Cela 5",
+   "uklad": "prycza, znaki na ścianie",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "mrok",
+   "prostokat": [
+    -2.0,
+    -11.1,
+    1.3,
+    -6.7
+   ]
+  },
+  {
+   "id": "cela_6",
+   "nazwa": "Cela 6",
+   "uklad": "SEKRET: wschodnia ściana (y = -8,9) odsuwa się do tunelu",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "mrok",
+   "prostokat": [
+    1.6,
+    -11.1,
+    4.8,
+    -6.7
+   ]
+  },
+  {
+   "id": "klucznik",
+   "nazwa": "Izba klucznika",
+   "uklad": "stół z kluczami, prycza, kufer; zachodnia ściana kryje przejście do skarbca",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "świeca",
+   "prostokat": [
+    -15.8,
+    -18.3,
+    -10.3,
+    -13.0
+   ]
+  },
+  {
+   "id": "skarbiec",
+   "nazwa": "Skarbiec",
+   "uklad": "SEKRET: złoto, zbroje, skrzynie; schody w górę do przybudówki",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "zimny półmrok, błysk złota",
+   "prostokat": [
+    -24.0,
+    -16.5,
+    -17.0,
+    -9.5
+   ]
+  },
+  {
+   "id": "relikwiarz",
+   "nazwa": "Zapomniany magazyn",
+   "uklad": "SEKRET: poziom między skarbcem a studium, drugie przejście do kuchni",
+   "z": 0,
+   "wysokosc": 3.5,
+   "swiatlo": "jedna świeca",
+   "prostokat": [
+    -24.0,
+    -16.5,
+    -17.0,
+    -9.5
+   ]
+  },
+  {
+   "id": "tajne_studium",
+   "nazwa": "Tajne studium",
+   "uklad": "SEKRET: za regałem biblioteki; biurko, zakazane księgi, schody w dół",
+   "z": 4,
+   "wysokosc": 3.5,
+   "swiatlo": "świece",
+   "prostokat": [
+    -24.0,
+    -16.5,
+    -17.0,
+    -9.5
+   ]
+  },
+  {
+   "id": "cysterna",
+   "nazwa": "Stara cysterna",
+   "uklad": "SEKRET: pod studnią dziedzińca; woda, filary, światło ze studni; łączy loch z wieżą północno-wschodnią",
+   "z": -4,
+   "wysokosc": 3.5,
+   "swiatlo": "snop światła z góry",
+   "oktagon": [
+    9.5,
+    2.5
+   ],
+   "apotema": 4.4
+  },
+  {
+   "id": "donzon_0",
+   "nazwa": "Zbrojownia",
+   "uklad": "stojaki z bronią, zbroje",
+   "z": 0,
+   "wysokosc": 3.5,
+   "swiatlo": "pochodnie",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_4",
+   "nazwa": "Izba straży",
+   "uklad": "stół, ławy, prycze",
+   "z": 4,
+   "wysokosc": 3.5,
+   "swiatlo": "pochodnia, okno",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_8",
+   "nazwa": "Kancelaria kasztelana",
+   "uklad": "biurko, regały, wyjście na mur",
+   "z": 8,
+   "wysokosc": 3.5,
+   "swiatlo": "świece, okno",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_12",
+   "nazwa": "Sala map",
+   "uklad": "stół z mapą",
+   "z": 12,
+   "wysokosc": 3.5,
+   "swiatlo": "świecznik",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_16",
+   "nazwa": "Archiwum",
+   "uklad": "regały, skrzynie z dokumentami",
+   "z": 16,
+   "wysokosc": 3.5,
+   "swiatlo": "świece",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_20",
+   "nazwa": "Pracownia alchemika",
+   "uklad": "stół alchemiczny, półki, sfera armilarna",
+   "z": 20,
+   "wysokosc": 3.5,
+   "swiatlo": "zielonkawe i ciepłe",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_24",
+   "nazwa": "Izba wartownika",
+   "uklad": "strzały, prycza, wyjście na drewnianą hurdycję od południa",
+   "z": 24,
+   "wysokosc": 3.5,
+   "swiatlo": "latarnia",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "donzon_szczyt",
+   "nazwa": "Szczyt donżonu",
+   "uklad": "taras z blankami, chorągiew; wyjście ze schodów w wieżyczce północno-zachodniej",
+   "z": 28,
+   "wysokosc": 0,
+   "swiatlo": "niebo",
+   "prostokat": [
+    -25.6,
+    -8.1,
+    -18.4,
+    -0.9
+   ]
+  },
+  {
+   "id": "wieza_SE_0",
+   "nazwa": "Wieża południowo-wschodnia, skład",
+   "uklad": "beczki, worki",
+   "z": 0,
+   "wysokosc": 3.7,
+   "swiatlo": "latarnia",
+   "wieza": "SE",
+   "srodek": [
+    24.3,
+    -13.95
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    343.0,
+    203.0
+   ]
+  },
+  {
+   "id": "wieza_SE_4",
+   "nazwa": "Izba łuczników",
+   "uklad": "strzały, tarcza",
+   "z": 4,
+   "wysokosc": 3.7,
+   "swiatlo": "pochodnia",
+   "wieza": "SE",
+   "srodek": [
+    24.3,
+    -13.95
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    143.0,
+    260.0
+   ]
+  },
+  {
+   "id": "wieza_SE_8",
+   "nazwa": "Wartownia muru",
+   "uklad": "ława, broń, wyjście na mur",
+   "z": 8,
+   "wysokosc": 3.7,
+   "swiatlo": "pochodnia",
+   "wieza": "SE",
+   "srodek": [
+    24.3,
+    -13.95
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    303.0,
+    60.0
+   ]
+  },
+  {
+   "id": "wieza_SE_12",
+   "nazwa": "Sypialnia straży",
+   "uklad": "prycze",
+   "z": 12,
+   "wysokosc": 3.7,
+   "swiatlo": "świeca",
+   "wieza": "SE",
+   "srodek": [
+    24.3,
+    -13.95
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    103.0,
+    220.0
+   ]
+  },
+  {
+   "id": "wieza_SE_16",
+   "nazwa": "Izba balisty",
+   "uklad": "zapas bełtów",
+   "z": 16,
+   "wysokosc": 3.7,
+   "swiatlo": "latarnia",
+   "wieza": "SE",
+   "srodek": [
+    24.3,
+    -13.95
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    263.0,
+    20.0
+   ]
+  },
+  {
+   "id": "wieza_NE_-4",
+   "nazwa": "Piwnica wieży",
+   "uklad": "SEKRET: koniec tunelu z cysterny",
+   "z": -4,
+   "wysokosc": 3.7,
+   "swiatlo": "mrok",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    317.0,
+    177.0
+   ]
+  },
+  {
+   "id": "wieza_NE_0",
+   "nazwa": "Wieża północno-wschodnia, wejście",
+   "uklad": "skrzynie, tarcze; schody w dół do piwnicy",
+   "z": 0,
+   "wysokosc": 3.7,
+   "swiatlo": "pochodnia",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    260.0,
+    17.0
+   ]
+  },
+  {
+   "id": "wieza_NE_4",
+   "nazwa": "Skład żywności",
+   "uklad": "worki, beczki",
+   "z": 4,
+   "wysokosc": 3.7,
+   "swiatlo": "latarnia",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    100.0,
+    217.0
+   ]
+  },
+  {
+   "id": "wieza_NE_8",
+   "nazwa": "Wartownia muru",
+   "uklad": "ława, broń, wyjście na mur",
+   "z": 8,
+   "wysokosc": 3.7,
+   "swiatlo": "pochodnia",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    300.0,
+    57.0
+   ]
+  },
+  {
+   "id": "wieza_NE_12",
+   "nazwa": "Izba gościnna",
+   "uklad": "łóżko, stół",
+   "z": 12,
+   "wysokosc": 3.7,
+   "swiatlo": "świece",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    140.0,
+    257.0
+   ]
+  },
+  {
+   "id": "wieza_NE_16",
+   "nazwa": "Izba dowódcy",
+   "uklad": "stół, mapa, zbroja",
+   "z": 16,
+   "wysokosc": 3.7,
+   "swiatlo": "świece",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    340.0,
+    97.0
+   ]
+  },
+  {
+   "id": "wieza_NE_20",
+   "nazwa": "Czatownia",
+   "uklad": "strzały, stołek",
+   "z": 20,
+   "wysokosc": 3.7,
+   "swiatlo": "latarnia",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    180.0,
+    297.0
+   ]
+  },
+  {
+   "id": "wieza_NW_0",
+   "nazwa": "Wieża uczonego, wejście",
+   "uklad": "drwa, skrzynie",
+   "z": 0,
+   "wysokosc": 3.7,
+   "swiatlo": "pochodnia",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    247.0,
+    107.0
+   ]
+  },
+  {
+   "id": "wieza_NW_4",
+   "nazwa": "Zielnik",
+   "uklad": "suszone zioła, półki",
+   "z": 4,
+   "wysokosc": 3.7,
+   "swiatlo": "świece",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    190.0,
+    307.0
+   ]
+  },
+  {
+   "id": "wieza_NW_8",
+   "nazwa": "Wartownia muru",
+   "uklad": "ława, wyjście na mur",
+   "z": 8,
+   "wysokosc": 3.7,
+   "swiatlo": "pochodnia",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    30.0,
+    147.0
+   ]
+  },
+  {
+   "id": "wieza_NW_12",
+   "nazwa": "Komnata uczonego",
+   "uklad": "łóżko, biurko",
+   "z": 12,
+   "wysokosc": 3.7,
+   "swiatlo": "świece",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    230.0,
+    347.0
+   ]
+  },
+  {
+   "id": "wieza_NW_16",
+   "nazwa": "Pracownia gwiazd",
+   "uklad": "sfera armilarna, mapy, balkon",
+   "z": 16,
+   "wysokosc": 3.7,
+   "swiatlo": "świece",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    70.0,
+    187.0
+   ]
+  },
+  {
+   "id": "wieza_NW_20",
+   "nazwa": "Skład instrumentów",
+   "uklad": "kufry, zwoje",
+   "z": 20,
+   "wysokosc": 3.7,
+   "swiatlo": "latarnia",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    270.0,
+    27.0
+   ]
+  },
+  {
+   "id": "wieza_SE_szczyt",
+   "nazwa": "Szczyt wieży południowo-wschodniej",
+   "uklad": "balista",
+   "z": 20,
+   "wysokosc": 0,
+   "swiatlo": "niebo",
+   "wieza": "SE",
+   "srodek": [
+    24.3,
+    -13.95
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    263.0,
+    180.0
+   ]
+  },
+  {
+   "id": "wieza_NE_szczyt",
+   "nazwa": "Szczyt wieży północno-wschodniej",
+   "uklad": "chorągiew, kosz ogniowy",
+   "z": 24,
+   "wysokosc": 0,
+   "swiatlo": "niebo, ogień",
+   "wieza": "NE",
+   "srodek": [
+    24.2,
+    7.8
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    20.0,
+    297.0
+   ]
+  },
+  {
+   "id": "wieza_NW_szczyt",
+   "nazwa": "Obserwatorium",
+   "uklad": "luneta pod otwartym hełmem",
+   "z": 24,
+   "wysokosc": 4,
+   "swiatlo": "niebo, świeca",
+   "wieza": "NW",
+   "srodek": [
+    -22.2,
+    10.3
+   ],
+   "apotema": 3.9,
+   "promien_wolny": 2.5,
+   "wolny_wycinek_przy_scianie": [
+    110.0,
+    27.0
+   ]
+  },
+  {
+   "id": "wartownia",
+   "nazwa": "Wartownia bramy",
+   "uklad": "stojak z bronią, ława",
+   "z": 0,
+   "wysokosc": 3.5,
+   "swiatlo": "pochodnia",
+   "prostokat": [
+    27.9,
+    -9.3,
+    33.6,
+    -7.3
+   ]
+  },
+  {
+   "id": "odzwierny",
+   "nazwa": "Izba odźwiernego",
+   "uklad": "prycza, stolik, klucze",
+   "z": 0,
+   "wysokosc": 3.5,
+   "swiatlo": "świeca",
+   "prostokat": [
+    27.9,
+    -1.5,
+    33.6,
+    0.5
+   ]
+  },
+  {
+   "id": "mechanizm",
+   "nazwa": "Izba mechanizmu bramy",
+   "uklad": "kołowrót brony (środek 31.6, -4.4), otwory obronne; schody na taras",
+   "z": 8,
+   "wysokosc": 3.5,
+   "swiatlo": "pochodnie",
+   "prostokat": [
+    27.9,
+    -9.3,
+    33.6,
+    0.5
+   ]
+  },
+  {
+   "id": "taras_bramy",
+   "nazwa": "Taras bramy",
+   "uklad": "blanki, dwie wieżyczki, balista",
+   "z": 12,
+   "wysokosc": 0,
+   "swiatlo": "niebo",
+   "prostokat": [
+    27.9,
+    -9.3,
+    33.6,
+    0.5
+   ]
+  },
+  {
+   "id": "koszary",
+   "nazwa": "Koszary",
+   "uklad": "prycze piętrowe, stół, piec",
+   "z": 0,
+   "wysokosc": 3.0,
+   "swiatlo": "palenisko",
+   "prostokat": [
+    -12.6,
+    11.4,
+    -4.4,
+    16.0
+   ]
+  },
+  {
+   "id": "kuznia",
+   "nazwa": "Kuźnia",
+   "uklad": "palenisko, kowadło, narzędzia; otwarta od południa",
+   "z": 0,
+   "wysokosc": 2.7,
+   "swiatlo": "żar",
+   "prostokat": [
+    -2.6,
+    15.2,
+    3.6,
+    19.6
+   ]
+  },
+  {
+   "id": "stajnia",
+   "nazwa": "Stajnia",
+   "uklad": "boksy, siano, żłoby przy murze południowym, obrócona wzdłuż muru; otwarta od północy",
+   "z": 0,
+   "wysokosc": 2.6,
+   "swiatlo": "latarnia",
+   "pas": [
+    [
+     8.2,
+     -21.6
+    ],
+    [
+     18.2,
+     -18.1
+    ]
+   ],
+   "glebokosc": 4.2
+  },
+  {
+   "id": "dziedziniec",
+   "nazwa": "Dziedziniec",
+   "uklad": "studnia (9.5, 2.5), plac ćwiczeń przy koszarach, wozy, posąg na osi bramy",
+   "z": 0,
+   "wysokosc": 0,
+   "swiatlo": "pochodnie przy wejściach, kosze ogniowe",
+   "prostokat": [
+    -16.0,
+    -5.0,
+    27.0,
+    14.0
+   ]
+  },
+  {
+   "id": "ogrod",
+   "nazwa": "Ogród zielny",
+   "uklad": "grządki, ławka, ule między donżonem a wieżą uczonego",
+   "z": 0,
+   "wysokosc": 0,
+   "swiatlo": "latarnia",
+   "prostokat": [
+    -28.0,
+    1.0,
+    -17.0,
+    5.0
+   ]
+  },
+  {
+   "id": "zaulek",
+   "nazwa": "Zaułek kuchenny",
+   "uklad": "drwa, beczki, śmieci za domem głównym",
+   "z": 0,
+   "wysokosc": 0,
+   "swiatlo": "jedna latarnia",
+   "prostokat": [
+    -12.0,
+    -22.0,
+    6.0,
+    -19.6
+   ]
+  },
+  {
+   "id": "taras_kaplicy",
+   "nazwa": "Taras kaplicy",
+   "uklad": "dach przybudówki: rośliny w wazonach, ławka, wyjście na mur",
+   "z": 8,
+   "wysokosc": 0,
+   "swiatlo": "niebo",
+   "prostokat": [
+    -24.0,
+    -17.0,
+    -17.0,
+    -9.6
+   ]
+  },
+  {
+   "id": "taras_ganku",
+   "nazwa": "Taras ganku",
+   "uklad": "nad arkadami wejścia do wielkiej sali",
+   "z": 4,
+   "wysokosc": 0,
+   "swiatlo": "niebo",
+   "prostokat": [
+    6.0,
+    -16.2,
+    9.6,
+    -6.4
+   ]
+  }
+ ],
+ "drzwi": [
+  {
+   "id": "sala_wejscie",
+   "x": 5.4,
+   "y": -12.5,
+   "z": 0,
+   "szer": 2.6,
+   "wys": 3.7,
+   "skrzydlo": "dwuskrzydlowe",
+   "sekret": false
+  },
+  {
+   "id": "sala_klatka",
+   "x": -9.9,
+   "y": -7.5,
+   "z": 0,
+   "szer": 1.3,
+   "wys": 2.4,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "sala_kuchnia",
+   "x": -9.9,
+   "y": -15.5,
+   "z": 0,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "kuchnia_zaulek",
+   "x": -11.8,
+   "y": -18.9,
+   "z": 0,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "klatka_dziedziniec",
+   "x": -13.0,
+   "y": -6.1,
+   "z": 0,
+   "szer": 1.4,
+   "wys": 2.5,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "klatka_donzon_0",
+   "x": -17.1,
+   "y": -7.4,
+   "z": 0,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "klatka_galeria",
+   "x": -9.9,
+   "y": -7.5,
+   "z": 4,
+   "szer": 1.3,
+   "wys": 2.4,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "galeria_biblioteka",
+   "x": -9.9,
+   "y": -15.5,
+   "z": 4,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "galeria_ganek",
+   "x": 5.4,
+   "y": -7.7,
+   "z": 4,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "klatka_donzon_4",
+   "x": -17.1,
+   "y": -7.4,
+   "z": 4,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "klatka_korytarz",
+   "x": -9.9,
+   "y": -7.5,
+   "z": 8,
+   "szer": 1.3,
+   "wys": 2.4,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "klatka_donzon_8",
+   "x": -17.1,
+   "y": -7.4,
+   "z": 8,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "korytarz_balkon",
+   "x": -2.0,
+   "y": -6.1,
+   "z": 8,
+   "szer": 1.4,
+   "wys": 2.5,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "korytarz_rada",
+   "x": -6.5,
+   "y": -9.8,
+   "z": 8,
+   "szer": 1.3,
+   "wys": 2.4,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "korytarz_pan",
+   "x": 1.8,
+   "y": -9.8,
+   "z": 8,
+   "szer": 1.3,
+   "wys": 2.4,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "rada_kaplica",
+   "x": -9.9,
+   "y": -15.5,
+   "z": 8,
+   "szer": 1.4,
+   "wys": 2.5,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "pan_balkon",
+   "x": 5.4,
+   "y": -14.2,
+   "z": 8,
+   "szer": 1.3,
+   "wys": 2.4,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "kaplica_taras",
+   "x": -16.4,
+   "y": -15.5,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "strych",
+   "x": -9.9,
+   "y": -7.9,
+   "z": 12,
+   "szer": 1.2,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "sekret_biblioteka",
+   "x": -16.4,
+   "y": -15.5,
+   "z": 4,
+   "szer": 1.5,
+   "wys": 2.4,
+   "skrzydlo": "regal",
+   "sekret": true
+  },
+  {
+   "id": "sekret_kuchnia",
+   "x": -16.4,
+   "y": -15.5,
+   "z": 0,
+   "szer": 1.3,
+   "wys": 2.2,
+   "skrzydlo": "sciana",
+   "sekret": true
+  },
+  {
+   "id": "sekret_skarbiec",
+   "x": -16.4,
+   "y": -15.5,
+   "z": -4,
+   "szer": 1.3,
+   "wys": 2.2,
+   "skrzydlo": "sciana",
+   "sekret": true
+  },
+  {
+   "id": "sekret_szafa",
+   "x": -1.55,
+   "y": -17.4,
+   "z": 8,
+   "szer": 1.2,
+   "wys": 2.2,
+   "skrzydlo": "regal",
+   "sekret": true
+  },
+  {
+   "id": "sekret_cela",
+   "x": 5.4,
+   "y": -8.9,
+   "z": -4,
+   "szer": 1.3,
+   "wys": 2.0,
+   "skrzydlo": "sciana",
+   "sekret": true
+  },
+  {
+   "id": "loch_straz",
+   "x": -9.9,
+   "y": -7.5,
+   "z": -4,
+   "szer": 1.3,
+   "wys": 2.3,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "loch_klucznik",
+   "x": -9.9,
+   "y": -15.5,
+   "z": -4,
+   "szer": 1.2,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "loch_korytarz",
+   "x": -5.8,
+   "y": -12.5,
+   "z": -4,
+   "szer": 1.6,
+   "wys": 2.4,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "cela_1",
+   "x": -3.95,
+   "y": -13.8,
+   "z": -4,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "cela_2",
+   "x": -0.35,
+   "y": -13.8,
+   "z": -4,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "cela_3",
+   "x": 3.2,
+   "y": -13.8,
+   "z": -4,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "cela_4",
+   "x": -3.95,
+   "y": -11.2,
+   "z": -4,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "cela_5",
+   "x": -0.35,
+   "y": -11.2,
+   "z": -4,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "cela_6",
+   "x": 3.2,
+   "y": -11.2,
+   "z": -4,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "krata",
+   "sekret": false
+  },
+  {
+   "id": "donzon_mur",
+   "x": -26.3,
+   "y": -7.2,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "donzon_hurdycja",
+   "x": -20.6,
+   "y": -8.8,
+   "z": 24,
+   "szer": 1.1,
+   "wys": 2.1,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "brama_wjazd",
+   "x": 33.9,
+   "y": -4.4,
+   "z": 0,
+   "szer": 4.0,
+   "wys": 5.0,
+   "skrzydlo": "brona",
+   "sekret": false
+  },
+  {
+   "id": "brama_dziedziniec",
+   "x": 27.5,
+   "y": -4.4,
+   "z": 0,
+   "szer": 4.0,
+   "wys": 5.0,
+   "skrzydlo": "",
+   "sekret": false
+  },
+  {
+   "id": "brama_wartownia",
+   "x": 29.4,
+   "y": -6.85,
+   "z": 0,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "brama_odzwierny",
+   "x": 29.4,
+   "y": -1.95,
+   "z": 0,
+   "szer": 1.0,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "brama_mur_n",
+   "x": 31.0,
+   "y": 0.95,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "brama_mur_s",
+   "x": 31.2,
+   "y": -9.75,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "okucie",
+   "sekret": false
+  },
+  {
+   "id": "koszary",
+   "x": -8.0,
+   "y": 11.2,
+   "z": 0,
+   "szer": 1.3,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false
+  },
+  {
+   "id": "wieza_SE_0",
+   "x": 21.189,
+   "y": -10.839,
+   "z": 0,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "okucie",
+   "sekret": false,
+   "kierunek": 135
+  },
+  {
+   "id": "wieza_SE_8",
+   "x": 28.7,
+   "y": -13.95,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false,
+   "kierunek": 0
+  },
+  {
+   "id": "wieza_NE_0",
+   "x": 24.2,
+   "y": 3.4,
+   "z": 0,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "okucie",
+   "sekret": false,
+   "kierunek": 270
+  },
+  {
+   "id": "wieza_NE_8",
+   "x": 28.6,
+   "y": 7.8,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false,
+   "kierunek": 0
+  },
+  {
+   "id": "wieza_NE_-4",
+   "x": 19.8,
+   "y": 7.8,
+   "z": -4,
+   "szer": 1.2,
+   "wys": 2.1,
+   "skrzydlo": "sciana",
+   "sekret": true,
+   "kierunek": 180
+  },
+  {
+   "id": "wieza_NW_0",
+   "x": -19.089,
+   "y": 7.189,
+   "z": 0,
+   "szer": 1.2,
+   "wys": 2.3,
+   "skrzydlo": "okucie",
+   "sekret": false,
+   "kierunek": 315
+  },
+  {
+   "id": "wieza_NW_8",
+   "x": -22.2,
+   "y": 14.7,
+   "z": 8,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false,
+   "kierunek": 90
+  },
+  {
+   "id": "wieza_NW_16",
+   "x": -25.311,
+   "y": 13.411,
+   "z": 16,
+   "szer": 1.1,
+   "wys": 2.2,
+   "skrzydlo": "drzwi",
+   "sekret": false,
+   "kierunek": 135
+  }
+ ],
+ "okna": [
+  {
+   "x": -7.4,
+   "y": -6.1,
+   "z": 5.1,
+   "szer": 1.2,
+   "wys": 2.3,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -3.4,
+   "y": -6.1,
+   "z": 5.1,
+   "szer": 1.2,
+   "wys": 2.3,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 0.6,
+   "y": -6.1,
+   "z": 5.1,
+   "szer": 1.2,
+   "wys": 2.3,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 3.6,
+   "y": -6.1,
+   "z": 5.1,
+   "szer": 1.2,
+   "wys": 2.3,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -6.0,
+   "y": -6.1,
+   "z": 1.2,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -2.0,
+   "y": -6.1,
+   "z": 1.2,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 2.0,
+   "y": -6.1,
+   "z": 1.2,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -7.2,
+   "y": -18.9,
+   "z": 4.2,
+   "szer": 1.3,
+   "wys": 3.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -4.6,
+   "y": -18.9,
+   "z": 4.2,
+   "szer": 1.3,
+   "wys": 3.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 0.8,
+   "y": -18.9,
+   "z": 4.2,
+   "szer": 1.3,
+   "wys": 3.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 3.4,
+   "y": -18.9,
+   "z": 4.2,
+   "szer": 1.3,
+   "wys": 3.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 5.4,
+   "y": -10.0,
+   "z": 5.0,
+   "szer": 1.2,
+   "wys": 2.4,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 5.4,
+   "y": -15.0,
+   "z": 5.0,
+   "szer": 1.2,
+   "wys": 2.4,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -13.8,
+   "y": -18.9,
+   "z": 1.6,
+   "szer": 0.8,
+   "wys": 1.2,
+   "rodzaj": "krata"
+  },
+  {
+   "x": -13.0,
+   "y": -18.9,
+   "z": 5.0,
+   "szer": 1.2,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -14.4,
+   "y": -18.9,
+   "z": 9.0,
+   "szer": 1.2,
+   "wys": 3.0,
+   "rodzaj": "witraz"
+  },
+  {
+   "x": -11.7,
+   "y": -18.9,
+   "z": 9.0,
+   "szer": 1.2,
+   "wys": 3.0,
+   "rodzaj": "witraz"
+  },
+  {
+   "x": -13.0,
+   "y": -6.1,
+   "z": 5.0,
+   "szer": 1.1,
+   "wys": 2.2,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -13.0,
+   "y": -6.1,
+   "z": 9.0,
+   "szer": 1.1,
+   "wys": 2.2,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -7.4,
+   "y": -6.1,
+   "z": 9.0,
+   "szer": 1.1,
+   "wys": 2.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -4.8,
+   "y": -6.1,
+   "z": 9.0,
+   "szer": 1.1,
+   "wys": 2.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 3.0,
+   "y": -6.1,
+   "z": 9.0,
+   "szer": 1.1,
+   "wys": 2.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -8.0,
+   "y": -18.9,
+   "z": 9.0,
+   "szer": 1.2,
+   "wys": 2.2,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -5.2,
+   "y": -18.9,
+   "z": 9.0,
+   "szer": 1.2,
+   "wys": 2.2,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 0.4,
+   "y": -18.9,
+   "z": 9.0,
+   "szer": 1.2,
+   "wys": 2.2,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 3.0,
+   "y": -18.9,
+   "z": 9.0,
+   "szer": 1.2,
+   "wys": 2.2,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 5.4,
+   "y": -11.6,
+   "z": 9.0,
+   "szer": 1.1,
+   "wys": 2.1,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 5.4,
+   "y": -12.5,
+   "z": 14.4,
+   "szer": 1.6,
+   "wys": 2.6,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -26.3,
+   "y": -4.6,
+   "z": 1.2,
+   "szer": 0.35,
+   "wys": 1.5,
+   "rodzaj": "szczelina"
+  },
+  {
+   "x": -26.3,
+   "y": -4.6,
+   "z": 5.2,
+   "szer": 0.35,
+   "wys": 1.5,
+   "rodzaj": "szczelina"
+  },
+  {
+   "x": -20.6,
+   "y": 0.0,
+   "z": 1.1,
+   "szer": 0.35,
+   "wys": 1.5,
+   "rodzaj": "szczelina"
+  },
+  {
+   "x": -20.6,
+   "y": 0.0,
+   "z": 5.1,
+   "szer": 0.35,
+   "wys": 1.5,
+   "rodzaj": "szczelina"
+  },
+  {
+   "x": -20.6,
+   "y": -8.8,
+   "z": 13.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -20.6,
+   "y": -8.8,
+   "z": 17.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -20.6,
+   "y": -8.8,
+   "z": 21.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -17.7,
+   "y": -4.6,
+   "z": 5.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -17.7,
+   "y": -4.6,
+   "z": 9.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -17.7,
+   "y": -4.6,
+   "z": 13.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -17.7,
+   "y": -4.6,
+   "z": 17.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -17.7,
+   "y": -4.6,
+   "z": 21.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -17.7,
+   "y": -4.6,
+   "z": 25.0,
+   "szer": 1.0,
+   "wys": 2.0,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 33.95,
+   "y": -7.8,
+   "z": 9.1,
+   "szer": 0.35,
+   "wys": 1.5,
+   "rodzaj": "szczelina"
+  },
+  {
+   "x": 33.95,
+   "y": -1.0,
+   "z": 9.1,
+   "szer": 0.35,
+   "wys": 1.5,
+   "rodzaj": "szczelina"
+  },
+  {
+   "x": 27.45,
+   "y": -7.7,
+   "z": 9.0,
+   "szer": 0.9,
+   "wys": 1.6,
+   "rodzaj": "luk"
+  },
+  {
+   "x": 27.45,
+   "y": -2.2,
+   "z": 9.0,
+   "szer": 0.9,
+   "wys": 1.6,
+   "rodzaj": "luk"
+  },
+  {
+   "x": -10.8,
+   "y": 11.2,
+   "z": 1.1,
+   "szer": 0.9,
+   "wys": 1.1,
+   "rodzaj": "krata"
+  },
+  {
+   "x": -5.4,
+   "y": 11.2,
+   "z": 1.1,
+   "szer": 0.9,
+   "wys": 1.1,
+   "rodzaj": "krata"
+  },
+  {
+   "wieza": "SE",
+   "pietro": 4,
+   "kierunek": 0
+  },
+  {
+   "wieza": "SE",
+   "pietro": 4,
+   "kierunek": 180
+  },
+  {
+   "wieza": "SE",
+   "pietro": 4,
+   "kierunek": 270
+  },
+  {
+   "wieza": "SE",
+   "pietro": 12,
+   "kierunek": 90
+  },
+  {
+   "wieza": "SE",
+   "pietro": 12,
+   "kierunek": 180
+  },
+  {
+   "wieza": "SE",
+   "pietro": 12,
+   "kierunek": 270
+  },
+  {
+   "wieza": "SE",
+   "pietro": 16,
+   "kierunek": 0
+  },
+  {
+   "wieza": "SE",
+   "pietro": 16,
+   "kierunek": 90
+  },
+  {
+   "wieza": "SE",
+   "pietro": 16,
+   "kierunek": 270
+  },
+  {
+   "wieza": "NE",
+   "pietro": 4,
+   "kierunek": 0
+  },
+  {
+   "wieza": "NE",
+   "pietro": 4,
+   "kierunek": 90
+  },
+  {
+   "wieza": "NE",
+   "pietro": 4,
+   "kierunek": 180
+  },
+  {
+   "wieza": "NE",
+   "pietro": 12,
+   "kierunek": 45
+  },
+  {
+   "wieza": "NE",
+   "pietro": 12,
+   "kierunek": 90
+  },
+  {
+   "wieza": "NE",
+   "pietro": 12,
+   "kierunek": 225
+  },
+  {
+   "wieza": "NE",
+   "pietro": 16,
+   "kierunek": 0
+  },
+  {
+   "wieza": "NE",
+   "pietro": 16,
+   "kierunek": 45
+  },
+  {
+   "wieza": "NE",
+   "pietro": 16,
+   "kierunek": 270
+  },
+  {
+   "wieza": "NE",
+   "pietro": 20,
+   "kierunek": 90
+  },
+  {
+   "wieza": "NE",
+   "pietro": 20,
+   "kierunek": 180
+  },
+  {
+   "wieza": "NE",
+   "pietro": 20,
+   "kierunek": 270
+  },
+  {
+   "wieza": "NW",
+   "pietro": 4,
+   "kierunek": 90
+  },
+  {
+   "wieza": "NW",
+   "pietro": 4,
+   "kierunek": 180
+  },
+  {
+   "wieza": "NW",
+   "pietro": 4,
+   "kierunek": 270
+  },
+  {
+   "wieza": "NW",
+   "pietro": 12,
+   "kierunek": 135
+  },
+  {
+   "wieza": "NW",
+   "pietro": 12,
+   "kierunek": 180
+  },
+  {
+   "wieza": "NW",
+   "pietro": 12,
+   "kierunek": 315
+  },
+  {
+   "wieza": "NW",
+   "pietro": 16,
+   "kierunek": 45
+  },
+  {
+   "wieza": "NW",
+   "pietro": 16,
+   "kierunek": 90
+  },
+  {
+   "wieza": "NW",
+   "pietro": 16,
+   "kierunek": 180
+  },
+  {
+   "wieza": "NW",
+   "pietro": 20,
+   "kierunek": 45
+  },
+  {
+   "wieza": "NW",
+   "pietro": 20,
+   "kierunek": 180
+  },
+  {
+   "wieza": "NW",
+   "pietro": 20,
+   "kierunek": 270
+  },
+  {
+   "wieza": "NW",
+   "pietro": 20,
+   "kierunek": 315
+  }
+ ],
+ "trzymaj_wolne": [
+  {
+   "co": "klatka schodowa (całe pomieszczenie; tylko ściany i szyb)",
+   "rect": [
+    -15.8,
+    -12.2,
+    -10.3,
+    -6.7
+   ],
+   "z": [
+    -4,
+    14
+   ]
+  },
+  {
+   "co": "schody donżonu, pas północny",
+   "rect": [
+    -25.6,
+    -2.4,
+    -18.4,
+    -0.9
+   ],
+   "z": [
+    0,
+    30
+   ]
+  },
+  {
+   "co": "schody donżonu, pas zachodni",
+   "rect": [
+    -25.6,
+    -6.4,
+    -24.1,
+    -0.9
+   ],
+   "z": [
+    0,
+    30
+   ]
+  },
+  {
+   "co": "schody przybudówki, pas północny",
+   "rect": [
+    -24.0,
+    -11.0,
+    -17.4,
+    -9.5
+   ],
+   "z": [
+    -4,
+    7
+   ]
+  },
+  {
+   "co": "schody przybudówki, pas zachodni",
+   "rect": [
+    -24.0,
+    -14.6,
+    -22.5,
+    -9.5
+   ],
+   "z": [
+    -4,
+    7
+   ]
+  },
+  {
+   "co": "tajne schody",
+   "rect": [
+    -3.0,
+    -18.3,
+    -1.8,
+    -10.0
+   ],
+   "z": [
+    8,
+    14
+   ]
+  },
+  {
+   "co": "schody bramy",
+   "rect": [
+    27.9,
+    -9.3,
+    29.2,
+    -1.2
+   ],
+   "z": [
+    8,
+    14
+   ]
+  },
+  {
+   "co": "schody na mur z dziedzińca",
+   "poly": [
+    [
+     19.6,
+     11.0
+    ],
+    [
+     20.2,
+     13.8
+    ],
+    [
+     5.0,
+     19.0
+    ],
+    [
+     4.2,
+     16.6
+    ]
+   ],
+   "z": [
+    0,
+    9
+   ]
+  },
+  {
+   "co": "korytarz cel",
+   "rect": [
+    -5.6,
+    -13.7,
+    4.8,
+    -11.3
+   ],
+   "z": [
+    -4,
+    -1
+   ]
+  },
+  {
+   "co": "przejazd bramy",
+   "rect": [
+    26.0,
+    -6.4,
+    36.0,
+    -2.4
+   ],
+   "z": [
+    0,
+    5
+   ]
+  }
+ ]
+}

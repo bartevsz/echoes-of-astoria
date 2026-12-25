@@ -1,0 +1,39 @@
+{
+  "version": "2026-12-23",
+  "note": "Reżyser przeciwników na scenes/world/world_map.tscn (rozmieszczenie z markerów, bez odradzania). TODO(blocker: B140) wszystkie liczby to wartości startowe: mapa ma 200 x 200 m, więc promienie areny (110 / 150 m) są tu mniejsze; presja wyłączona (grupy stoją na posterunkach).",
+  "director": {
+    "activate_radius": 75.0,
+    "despawn_radius": 95.0,
+    "max_active": 64,
+    "spawns_per_tick": 2,
+    "pressure_min_engaged": 0
+  },
+  "return_radius": 55.0,
+  "reinforcements": {
+    "note": "claude/enemies.md §3: nowe patrole z rezerwy strefy (liczba patroli na grupę Patrol). Czasy w sekundach gry; TODO(blocker: B220) wszystkie liczby to wartości startowe. keep_out: klasztor, gospodarstwo, start gracza, wieś. Tylko grupy Patrol z ludźmi (LOK_Jezioro to topielce, bez posiłków).",
+    "first_sec": [240, 360],
+    "interval_sec": [300, 480],
+    "max_live_patrols": 2,
+    "min_player_dist": 45.0,
+    "size": [2, 3],
+    "stronger_chance": 0.35,
+    "level_bonus": [1, 2],
+    "max_level": 10,
+    "keep_out": [
+      {"x": 65.0, "z": -74.0, "r": 35.0},
+      {"x": -22.0, "z": -62.0, "r": 35.0},
+      {"x": -8.0, "z": -30.0, "r": 30.0},
+      {"x": -37.0, "z": -50.0, "r": 30.0}
+    ],
+    "zones": [
+      {"group": "LOK_Pola_Patrol", "reserve": 2},
+      {"group": "LOK_Las_Patrol", "reserve": 3},
+      {"group": "LOK_Gory_Zachod", "reserve": 2}
+    ]
+  },
+  "patrol_spread": 2.5,
+  "navigation": {
+    "half_extent": 100.0,
+    "deep_water_y": -3.9
+  }
+}

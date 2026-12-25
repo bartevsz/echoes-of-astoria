@@ -1,0 +1,146 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_mannequin.tscn" id="2_mannequin"]
+[ext_resource type="PackedScene" path="res://assets/models/dagger.glb" id="3_dagger"]
+[ext_resource type="PackedScene" path="res://assets/models/sword_1h.glb" id="4_sword1h"]
+[ext_resource type="PackedScene" path="res://assets/models/sword_2h.glb" id="5_sword2h"]
+[ext_resource type="PackedScene" path="res://assets/models/axe.glb" id="6_axe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/basic_hud.tscn" id="7_hud"]
+[ext_resource type="Environment" path="res://environment/arena_environment.tres" id="9_env"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(36, 0.5, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(36, 0.5, 36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(16, 4, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(16, 4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(1.2, 3.2, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(1.2, 3.2, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pedestal"]
+size = Vector3(0.6, 0.9, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pedestal"]
+albedo_color = Color(0.28, 0.24, 0.2, 1)
+roughness = 0.85
+
+[node name="TestStage1A" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("9_env")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+size = Vector3(30, 8, 30)
+box_projection = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 0)
+shadow_enabled = true
+light_angular_distance = 2.0
+shadow_blur = 2.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_stone")
+
+[node name="NorthWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NorthWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NorthWall"]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("StandardMaterial3D_stone")
+
+[node name="TestWallClose" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestWallClose"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestWallClose"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial3D_stone")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4)
+
+[node name="MannequinLight" parent="." instance=ExtResource("2_mannequin")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2.5, 0.05, 0)
+enemy_id = 101
+weight_category = "light"
+enemy_level = 1
+
+[node name="MannequinMedium" parent="." instance=ExtResource("2_mannequin")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.05, 0)
+enemy_id = 102
+weight_category = "medium"
+enemy_level = 3
+
+[node name="MannequinHeavy" parent="." instance=ExtResource("2_mannequin")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.5, 0.05, 0)
+enemy_id = 103
+weight_category = "heavy"
+enemy_level = 10
+
+[node name="WeaponStandDagger" type="MeshInstance3D" parent="." groups=["weapon_pickups"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.45, 3)
+mesh = SubResource("BoxMesh_pedestal")
+surface_material_override/0 = SubResource("StandardMaterial3D_pedestal")
+metadata/weapon_id = "dagger"
+
+[node name="DisplayModel" parent="WeaponStandDagger" instance=ExtResource("3_dagger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="WeaponStandSword1H" type="MeshInstance3D" parent="." groups=["weapon_pickups"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.45, 1.5)
+mesh = SubResource("BoxMesh_pedestal")
+surface_material_override/0 = SubResource("StandardMaterial3D_pedestal")
+metadata/weapon_id = "sword_1h"
+
+[node name="DisplayModel" parent="WeaponStandSword1H" instance=ExtResource("4_sword1h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="WeaponStandSword2H" type="MeshInstance3D" parent="." groups=["weapon_pickups"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.45, 0)
+mesh = SubResource("BoxMesh_pedestal")
+surface_material_override/0 = SubResource("StandardMaterial3D_pedestal")
+metadata/weapon_id = "sword_2h"
+
+[node name="DisplayModel" parent="WeaponStandSword2H" instance=ExtResource("5_sword2h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="WeaponStandAxe" type="MeshInstance3D" parent="." groups=["weapon_pickups"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.45, -1.5)
+mesh = SubResource("BoxMesh_pedestal")
+surface_material_override/0 = SubResource("StandardMaterial3D_pedestal")
+metadata/weapon_id = "axe"
+
+[node name="DisplayModel" parent="WeaponStandAxe" instance=ExtResource("6_axe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="BasicHUD" parent="." instance=ExtResource("7_hud")]
+player_path = NodePath("../Player")

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/enemy_outfit.gdshader" id="s"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/fabric/outfit_array_albedo.png" id="a"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/fabric/outfit_array_normal.png" id="n"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/fabric/outfit_array_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_EnemyOutfit"
+shader = ExtResource("s")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/roughness_tex = ExtResource("r")
+shader_parameter/layers = PackedVector4Array(5.0000, 5.0000, 0.00, 1.10, 3.3333, 3.3333, 0.65, 1.30, 2.4038, 3.1646, 0.00, 1.90, 2.6738, 2.6738, 0.00, 1.90, 2.2026, 2.4570, 0.00, 1.90, 2.8902, 2.5381, 0.00, 1.90, 3.7313, 3.9062, 0.00, 1.90, 2.9586, 2.9412, 0.00, 1.90, 2.8011, 2.9851, 0.00, 1.90, 3.3784, 3.4014, 0.00, 1.90, 2.4450, 3.1250, 0.00, 1.90, 5.5556, 5.5556, 0.00, 1.70, 5.5556, 5.5556, 0.00, 1.70, 3.1250, 3.1250, 0.00, 1.70, 5.0000, 5.0000, 0.00, 1.70, 4.1667, 4.1667, 0.00, 1.70, 2.6316, 2.6316, 0.00, 1.70, 6.2500, 6.2500, 0.00, 1.70, 2.3810, 2.3810, 0.00, 1.25, 1.0000, 1.0000, 0.00, 1.00, 2.3810, 2.3810, 0.00, 1.25, 1.0000, 1.0000, 0.00, 1.00, 2.3810, 2.3810, 0.00, 1.25, 1.0000, 1.0000, 0.00, 1.00, 2.3810, 2.3810, 0.00, 1.25, 6.2500, 1.0000, 0.00, 1.70, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1)

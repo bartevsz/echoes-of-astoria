@@ -1,0 +1,12 @@
+{
+ "note": "Reżyser załogi zamku (węzeł Zamek/Zaloga na world_map). TODO(blocker: B271): wszystkie liczby to wartości startowe; promienie są mniejsze niż na mapie, żeby zamek nie kosztował otwartego świata.",
+ "director": {
+  "activate_radius": 42.0,
+  "despawn_radius": 58.0,
+  "max_active": 20,
+  "spawns_per_tick": 1,
+  "pressure_min_engaged": 0
+ },
+ "return_radius": 60.0,
+ "patrol_spread": 0.9
+}

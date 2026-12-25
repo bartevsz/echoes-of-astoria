@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/crop_foliage.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://assets/textures/masks/pola_maska_mieszania.png" id="2_gap"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/gap_texture = ExtResource("2_gap")
+shader_parameter/canopy_height = 0.95
+shader_parameter/ao_base = 0.3
+shader_parameter/ao_curve = 1.2
+shader_parameter/density = 1.0
+shader_parameter/contact_darkening = 0.3
+shader_parameter/contact_height = 0.14
+shader_parameter/gap_tile_m = 5.0
+shader_parameter/shadow_extinction = 1.4
+shader_parameter/shadow_floor = 0.08
+shader_parameter/wrap = 0.35
+shader_parameter/translucency_color = Color(1, 0.74, 0.34, 1)
+shader_parameter/translucency_strength = 2.4
+shader_parameter/translucency_power = 4.0
+shader_parameter/ground_bounce_color = Color(0.8, 0.55, 0.36, 1)
+shader_parameter/ground_bounce = 0.22
+shader_parameter/sky_tint_color = Color(0.66, 0.78, 1.0, 1)
+shader_parameter/sky_bounce = 0.09
+shader_parameter/sheen_color = Color(1.0, 0.92, 0.7, 1)
+shader_parameter/sheen_strength = 0.05
+shader_parameter/sheen_power = 28.0
+shader_parameter/wind_strength = 0.07
+shader_parameter/albedo_occlusion = 0.65
+shader_parameter/tip_depth = 0.55
+shader_parameter/sun_gain = 1.8

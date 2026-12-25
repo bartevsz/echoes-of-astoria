@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/hamlet_timber_alb_ht.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/hamlet_timber_nrm_rgh.png" id="n"]
+
+[resource]
+resource_name = "M_Pew_Oak"
+albedo_color = Color(0.7, 0.62, 0.55, 1)
+albedo_texture = ExtResource("a")
+roughness = 0.82
+roughness_texture = ExtResource("n")
+roughness_texture_channel = 3
+metallic_specular = 0.45
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("n")
+texture_filter = 5

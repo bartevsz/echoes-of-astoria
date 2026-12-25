@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d58t2ip3jp0n"]
+
+[ext_resource type="Texture2D" uid="uid://c6dg1b5pbr0sj" path="res://assets/textures/buildings/foundation_albedo.png" id="a"]
+[ext_resource type="Texture2D" uid="uid://dgyoggyyfliq6" path="res://assets/textures/buildings/foundation_normal.png" id="n"]
+[ext_resource type="Texture2D" uid="uid://phil3188fp3o" path="res://assets/textures/buildings/foundation_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Foundation"
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+normal_enabled = true
+normal_texture = ExtResource("n")
+uv1_scale = Vector3(1.0057, 0.9232, 1)
+texture_filter = 5

@@ -1,0 +1,222 @@
+{
+  "note": "23.12: hit-stop (spowolnienie czasu przy trafieniu). Czasy w sekundach CZASU RZECZYWISTEGO, time_scale to Engine.time_scale w trakcie zatrzymania. TODO(blocker: B38) wszystkie liczby do strojenia przez użytkownika ('mięsisty gameplay'). 24.12: sekcje tempo, input, block, impact, camera - strojenie walki (szybka i agresywna), TODO(blocker: B46).",
+  "adrenaline": {
+    "note": "W7 (25.12, B258 zatwierdzone): adrenalina gracza. TODO(blocker: B272): chain_pause_sec, exhaust_move_mult, exhaust_stamina_at.",
+    "max": 100.0,
+    "gain_light": 12.0,
+    "gain_heavy": 20.0,
+    "chain_decay": 0.85,
+    "chain_pause_sec": 2.5,
+    "loss_received": 25.0,
+    "decay_after_sec": 4.0,
+    "decay_per_sec": 10.0,
+    "regen_bonus_full": 0.3,
+    "exhaust_sec": 3.0,
+    "exhaust_move_mult": 0.6,
+    "exhaust_stamina_at": 0.5
+  },
+  "hitstop": {
+    "time_scale": 0.05,
+    "light_sec": 0.07,
+    "heavy_sec": 0.13,
+    "crit_sec": 0.15,
+    "max_sec": 0.22,
+    "ease_sec": 0.04,
+    "ease_steps": 4,
+    "incoming_scale": 1.0,
+    "weapon_scale": {
+      "dagger": 0.6,
+      "sword_1h": 1.0,
+      "sword_2h": 1.35,
+      "axe": 1.5
+    }
+  },
+  "tempo": {
+    "note": "speed = mnoznik tempa klipu ciosu; skip = ulamek klipu pomijany na starcie (wejscie w zamach); recover_keep = jaka czesc klipu PO ostatnim oknie trafienia jest jeszcze grana (reszta przycieta, cios mozna anulowac); lunge = krok w przod przy zamachu [m/s]; windup_sec / heavy_windup_sec = czas od startu klipu do okna trafienia (wolne wejscie w zamach, szybkie ciecie), behaviour_*_windup_sec = minimum dla atakow specjalnych; recover_speed = tempo wybiegu po oknie (TODO(blocker: B46))",
+    "dagger": {
+      "speed": 1.25,
+      "skip": 0.1,
+      "recover_keep": 0.3,
+      "lunge": 1.4,
+      "heavy_speed": 1.15,
+      "heavy_skip": 0.0,
+      "heavy_recover_keep": 0.35,
+      "windup_sec": 0.21,
+      "heavy_windup_sec": 0.22,
+      "behaviour_windup_sec": 0.23,
+      "behaviour_heavy_windup_sec": 0.45,
+      "recover_speed": 0.75
+    },
+    "sword_1h": {
+      "speed": 1.4,
+      "skip": 0.1,
+      "recover_keep": 0.35,
+      "lunge": 2.2,
+      "heavy_speed": 1.25,
+      "heavy_skip": 0.06,
+      "heavy_recover_keep": 0.35,
+      "windup_sec": 0.25,
+      "heavy_windup_sec": 0.24,
+      "behaviour_windup_sec": 0.23,
+      "behaviour_heavy_windup_sec": 0.45,
+      "recover_speed": 0.75
+    },
+    "sword_2h": {
+      "speed": 1.45,
+      "skip": 0.12,
+      "recover_keep": 0.35,
+      "lunge": 2.4,
+      "heavy_speed": 1.25,
+      "heavy_skip": 0.06,
+      "heavy_recover_keep": 0.35,
+      "windup_sec": 0.28,
+      "heavy_windup_sec": 0.28,
+      "behaviour_windup_sec": 0.23,
+      "behaviour_heavy_windup_sec": 0.45,
+      "recover_speed": 0.75
+    },
+    "axe": {
+      "speed": 1.4,
+      "skip": 0.12,
+      "recover_keep": 0.35,
+      "lunge": 2.6,
+      "heavy_speed": 1.25,
+      "heavy_skip": 0.06,
+      "heavy_recover_keep": 0.35,
+      "windup_sec": 0.3,
+      "heavy_windup_sec": 0.32,
+      "behaviour_windup_sec": 0.23,
+      "behaviour_heavy_windup_sec": 0.45,
+      "recover_speed": 0.75
+    },
+    "default": {
+      "speed": 1.2,
+      "skip": 0.06,
+      "recover_keep": 0.4,
+      "lunge": 1.5,
+      "heavy_speed": 1.1,
+      "heavy_skip": 0.0,
+      "heavy_recover_keep": 0.4
+    },
+    "attack_blend_sec": 0.05
+  },
+  "input": {
+    "buffer_sec": 0.18,
+    "dodge_buffer_sec": 0.18,
+    "dodge_cancel_attack_progress": 0.5,
+    "block_buffer_sec": 0.25,
+    "note_sticky": "sticky_arc_deg: seria trzyma pierwszy cel, dopoki jest w zasiegu i w tym luku przed postacia (W4).",
+    "sticky_arc_deg": 80.0
+  },
+  "enemy_warning": {
+    "note": "D1: najkrotszy czas od startu zamachu wroga do okna trafienia przy ciezkim ataku (ladowanie liczy sie w ten czas), zeby ostrzezenie dzwiekowe zdazylo (data/telegraph_audio.json lead_sec.heavy). Gracza nie dotyczy. TODO(blocker: B265).",
+    "heavy_windup_sec": 0.72
+  },
+  "dodge": {
+    "note": "W1: charges = uniki z rzedu; recharge_sec = po tylu sekundach od ostatniego uniku wraca jeden ladunek (kolejny po nastepnych); cost_step = o ile kosztu podstawowego drozeje kazdy nastepny unik. Te same reguly dla gracza i AI. TODO(blocker: B261). duration_sec, push_end, land_start: profil odbicie-lot-ladowanie zgrany z klipami Dodge_* (TODO(blocker: B266)); zmiana = poslizg stop.",
+    "charges": 2,
+    "recharge_sec": 2.5,
+    "cost_step": 0.5,
+    "duration_sec": 0.5,
+    "push_end": 0.24,
+    "land_start": 0.72
+  },
+  "block_raise": {
+    "note": "W2: czas uniesienia bloku [s] wg broni; blok chroni dopiero po nim. TODO(blocker: B262)",
+    "dagger": {"sec": 0.18},
+    "sword_1h": {"sec": 0.2},
+    "sword_2h": {"sec": 0.23},
+    "axe": {"sec": 0.25},
+    "default": {"sec": 0.2}
+  },
+  "block": {
+    "damage_mult": 0.2,
+    "speed_mult": 0.55,
+    "arc_deg": 110.0,
+    "stamina_light": 9.0,
+    "stamina_heavy": 22.0,
+    "heavy_breaks_guard": true,
+    "guard_break_sec": 0.8,
+    "guard_break_knockback": 5.5,
+    "note_cycle": "W2: uniesienie (block_raise) -> garda co najmniej min_hold_sec -> opuszczanie lower_sec -> przerwa cooldown_sec. TODO(blocker: B262).",
+    "perfect_window_sec": 0.15,
+    "note_perfect": "Perfect block (decyzja uzytkownika 24.12): cios w tym czasie od chwili, gdy blok zaczal chronic = 0 obrazen, koszt staminy jak zwykly blok (25.12), ciezki cios nie lamie gardy. Bez kontry, krytyka, ogluszenia, nietykalnosci i spowolnienia czasu.",
+    "min_hold_sec": 0.25,
+    "lower_sec": 0.2,
+    "cooldown_sec": 0.5,
+    "note_drain": "Trzymanie bloku nic nie kosztuje, stamina schodzi tylko za zablokowany cios (25.12); reraise_stamina: po wyczerpaniu blok dopiero powyzej; exhausted_sec: opuszczona garda; ai_drop_stamina: AI opuszcza garde ponizej. Wartosci startowe, TODO(blocker: B46).",
+    "reraise_stamina": 15.0,
+    "exhausted_sec": 0.6,
+    "ai_drop_stamina": 18.0,
+    "ai_block_hold_sec": [
+      0.5,
+      1.2
+    ],
+    "ai_block_cooldown_sec": [
+      2.0,
+      4.5
+    ]
+  },
+  "impact": {
+    "note": "weight: mnoznik pedu (poise, odrzut) cios po ciosie; kick: kamera; shake: drgania; fov: FOV punch",
+    "dagger": {
+      "weight": 0.65,
+      "kick": 0.35,
+      "fov": 0.4,
+      "knock": 0.7
+    },
+    "sword_1h": {
+      "weight": 1.0,
+      "kick": 0.6,
+      "fov": 0.7,
+      "knock": 1.0
+    },
+    "sword_2h": {
+      "weight": 1.3,
+      "kick": 0.85,
+      "fov": 1.0,
+      "knock": 1.3
+    },
+    "axe": {
+      "weight": 1.5,
+      "kick": 1.0,
+      "fov": 1.2,
+      "knock": 1.5
+    },
+    "default": {
+      "weight": 1.0,
+      "kick": 0.6,
+      "fov": 0.7,
+      "knock": 1.0
+    }
+  },
+  "camera": {
+    "light_kick": 0.35,
+    "heavy_kick": 1.0,
+    "crit_kick": 1.25,
+    "fov_punch_deg": 2.6,
+    "fov_light_scale": 0.3,
+    "shake_amp": 0.012,
+    "shake_sec": 0.14
+  },
+  "transitions": {
+    "note": "Czasy [s] plynnych przejsc (TransitionSmoother) per bron. attack: postawa/blok -> cios; chain: cios -> cios; charge: -> ladowanie; recover: koniec/przerwanie akcji -> postawa; move: idle/walk/run; dodge; action: pozostale; block_in (max 0.12) / block_out: wejscie i puszczenie bloku; block_exit: blok -> cios/bron; react: zmiana reakcji bloku; switch: zmiana broni (dolek rak); ease 0 = ostre (lekka bron), 1 = miekkie (ciezka). Przed oknem trafienia czas jest skracany automatycznie. Trafienia, ogluszenie, powalenie i smierc nie sa wygladzane (poza dokladnie z klipu). TODO(blocker: B46) do strojenia.",
+    "default": {"attack": 0.14, "chain": 0.12, "charge": 0.16, "recover": 0.18, "move": 0.14, "dodge": 0.09, "action": 0.14, "block_in": 0.1, "block_out": 0.16, "block_exit": 0.14, "react": 0.06, "switch": 0.3, "ease": 0.6},
+    "dagger": {"attack": 0.09, "chain": 0.07, "charge": 0.12, "recover": 0.12, "move": 0.1, "dodge": 0.13, "action": 0.1, "block_in": 0.09, "block_out": 0.12, "block_exit": 0.09, "react": 0.04, "switch": 0.24, "ease": 0.2},
+    "sword_1h": {"attack": 0.13, "chain": 0.11, "charge": 0.15, "recover": 0.17, "move": 0.14, "dodge": 0.09, "action": 0.13, "block_in": 0.1, "block_out": 0.15, "block_exit": 0.13, "react": 0.06, "switch": 0.28, "ease": 0.5},
+    "sword_2h": {"attack": 0.18, "chain": 0.16, "charge": 0.22, "recover": 0.24, "move": 0.18, "dodge": 0.11, "action": 0.17, "block_in": 0.115, "block_out": 0.2, "block_exit": 0.18, "react": 0.08, "switch": 0.36, "ease": 0.85},
+    "axe": {"attack": 0.2, "chain": 0.18, "charge": 0.24, "recover": 0.28, "move": 0.2, "dodge": 0.12, "action": 0.19, "block_in": 0.12, "block_out": 0.22, "block_exit": 0.2, "react": 0.09, "switch": 0.4, "ease": 1.0},
+    "crossbow": {"attack": 0.14, "chain": 0.12, "charge": 0.16, "recover": 0.18, "move": 0.16, "dodge": 0.1, "action": 0.12, "block_in": 0.1, "block_out": 0.16, "block_exit": 0.14, "react": 0.06, "switch": 0.34, "ease": 0.7}
+  },
+  "potion": {
+    "note": "Mikstura leczaca pod E (prosba uzytkownika 23.12): na razie nieskonczona. heal_fraction = czesc maks. HP leczona rownomiernie przez heal_duration_sec (decyzja uzytkownika 23.12); cooldown_sec chroni przed spamem. Wartosci startowe koordynatora (B200).",
+    "infinite": true,
+    "heal_fraction": 0.4,
+    "heal_duration_sec": 4.0,
+    "cooldown_sec": 1.0
+  },
+  "hud": {
+    "note": "claude/hud.md: combo gracza wygasa po tym czasie [s] bez trafienia (albo przy innym wrogu). Wartosc startowa do strojenia.",
+    "combo_timeout_sec": 3.0
+  }
+}

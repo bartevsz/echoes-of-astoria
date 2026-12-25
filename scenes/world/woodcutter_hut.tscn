@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/woodcutter_hut.gd" id="1_ukd6p"]
+[ext_resource type="PackedScene" path="res://assets/models/woodcutter_hut/woodcutter_hut.glb" id="2_hxwhv"]
+[ext_resource type="PackedScene" path="res://assets/models/castle/props/warden_table.glb" id="3_ig762"]
+[ext_resource type="PackedScene" path="res://assets/models/castle/props/bench_low.glb" id="4_ey8lo"]
+[ext_resource type="PackedScene" path="res://assets/models/village/woodpile.glb" id="5_hpeto"]
+[ext_resource type="PackedScene" path="res://assets/models/castle/props/chest_iron.glb" id="6_4mp6i"]
+[ext_resource type="PackedScene" path="res://assets/models/castle/props/candles_cluster.glb" id="7_tw7sj"]
+[ext_resource type="PackedScene" path="res://assets/models/castle/props/lantern_hanging.glb" id="8_a33de"]
+
+[node name="ChataDrwala" type="Node3D" unique_id=1810366640]
+script = ExtResource("1_ukd6p")
+
+[node name="Model" type="Node3D" parent="." unique_id=1822344586 instance=ExtResource("2_hxwhv")]
+
+[node name="Wnetrze" type="Node3D" parent="." unique_id=1867210679]
+
+[node name="Stol" type="Node3D" parent="Wnetrze" unique_id=1856457482 instance=ExtResource("3_ig762")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.62, 0.08692918, 0.15)
+
+[node name="Zydel" type="Node3D" parent="Wnetrze" unique_id=1664138983 instance=ExtResource("4_ey8lo")]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 1.95, 0.08692918, -0.1)
+
+[node name="Zar" type="Node3D" parent="Wnetrze" unique_id=1271450493 instance=ExtResource("5_hpeto")]
+transform = Transform3D(0.36, 0, 0, 0, 0.22, 0, 0, 0, 0.3, 1.17, 0.07692918, -1.22)
+
+[node name="Drwa" type="Node3D" parent="Wnetrze" unique_id=514660167 instance=ExtResource("5_hpeto")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.45, 0.08692918, -1.75)
+
+[node name="Kufer" type="Node3D" parent="Wnetrze" unique_id=831015786 instance=ExtResource("6_4mp6i")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.7, 2.4869292, -0.45)
+
+[node name="Lampka" type="Node3D" parent="Wnetrze" unique_id=78483056 instance=ExtResource("7_tw7sj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.68, 3.1369293, -0.45)
+
+[node name="Latarnia" type="Node3D" parent="Wnetrze" unique_id=219888222 instance=ExtResource("8_a33de")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.5245647, 2.3, 2.5057)

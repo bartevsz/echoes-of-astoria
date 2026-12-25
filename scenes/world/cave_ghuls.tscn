@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ghoul_cave.gd" id="1_ah7os"]
+[ext_resource type="Script" path="res://scripts/world/enemy_spawns.gd" id="2_vrqi5"]
+[ext_resource type="Script" path="res://scripts/world/enemy_group.gd" id="3_5hgyq"]
+[ext_resource type="Script" path="res://scripts/world/enemy_marker.gd" id="4_rsnqw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6bukp"]
+radius = 25.0
+
+[node name="JaskiniaGhuli" type="Node3D" unique_id=1651304559]
+
+[node name="Jaskinia" type="Node3D" parent="." unique_id=898428707]
+script = ExtResource("1_ah7os")
+
+[node name="Wrogowie" type="Node3D" parent="." unique_id=819218103]
+script = ExtResource("2_vrqi5")
+
+[node name="LOK_Jaskinia_Ghuli" type="Node3D" parent="Wrogowie" unique_id=391538679]
+script = ExtResource("3_5hgyq")
+template = "Jaskinia"
+level = 8
+level_min = 7
+level_max = 9
+
+[node name="ENEMY_Ghul_11" type="Marker3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=2127015791]
+transform = Transform3D(0.9655346, 0, -0.26027456, 0, 1, 0, 0.26027456, 0, 0.9655346, -8, -7.9, 38)
+script = ExtResource("4_rsnqw")
+enemy_class = "Ghul"
+level = 7
+
+[node name="ENEMY_Ghul_12" type="Marker3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=427722292]
+transform = Transform3D(0.9119215, 0, -0.41036466, 0, 1, 0, 0.41036466, 0, 0.9119215, -13.5, -7.9, 41)
+script = ExtResource("4_rsnqw")
+enemy_class = "Ghul"
+level = 7
+
+[node name="ENEMY_Ghul_13" type="Marker3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=1030708247]
+transform = Transform3D(0.92181325, 0, -0.38763428, 0, 1, 0, 0.38763428, 0, 0.92181325, -10, -7.9, 34.5)
+script = ExtResource("4_rsnqw")
+enemy_class = "Ghul"
+level = 7
+
+[node name="ENEMY_Ghul_14" type="Marker3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=1284993645]
+transform = Transform3D(0.4509416, 0, -0.89255345, 0, 1, 0, 0.89255345, 0, 0.4509416, -30.5, -7, 29.5)
+script = ExtResource("4_rsnqw")
+enemy_class = "Ghul"
+level = 8
+
+[node name="ENEMY_Ghul_15" type="Marker3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=2044822563]
+transform = Transform3D(0.501375, 0, -0.8652301, 0, 1, 0, 0.8652301, 0, 0.501375, -32, -7, 32.5)
+script = ExtResource("4_rsnqw")
+enemy_class = "Ghul"
+level = 8
+
+[node name="ENEMY_Ghul_16" type="Marker3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=1626807267]
+transform = Transform3D(0.4169418, 0, -0.90893316, 0, 1, 0, 0.90893316, 0, 0.4169418, -34.5, -7, 30)
+script = ExtResource("4_rsnqw")
+enemy_class = "Ghul"
+level = 9
+
+[node name="Wyzwalacz" type="Area3D" parent="Wrogowie/LOK_Jaskinia_Ghuli" unique_id=1609498639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -7.5, 34)
+
+[node name="Ksztalt" type="CollisionShape3D" parent="Wrogowie/LOK_Jaskinia_Ghuli/Wyzwalacz" unique_id=1557287262]
+shape = SubResource("SphereShape3D_6bukp")

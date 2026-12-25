@@ -1,0 +1,257 @@
+{
+	"locations": [
+		{
+			"code": "M-02",
+			"ground_m": 6.25,
+			"px": [
+				582.8,
+				241.8
+			],
+			"ref_px": [
+				560.0,
+				280.0
+			],
+			"size": "town",
+			"type": "town",
+			"where": "Nad Wielką Rzeką Srebrzystą, przy Dolnych Młynach"
+		},
+		{
+			"code": "M-03",
+			"ground_m": 1.8,
+			"px": [
+				625.4,
+				242.1
+			],
+			"ref_px": [
+				640.0,
+				265.0
+			],
+			"size": "city",
+			"type": "town",
+			"where": "Przy Błękitnym Rozwidleniu"
+		},
+		{
+			"code": "M-05",
+			"ground_m": 10.96,
+			"px": [
+				685.0,
+				360.0
+			],
+			"ref_px": [
+				640.0,
+				380.0
+			],
+			"size": "city",
+			"type": "town",
+			"where": "Przy Ruinach Starej Wieży, na drodze do Przystani Rzecznej"
+		},
+		{
+			"code": "M-06",
+			"ground_m": 9.15,
+			"px": [
+				853.8,
+				379.6
+			],
+			"ref_px": [
+				880.0,
+				390.0
+			],
+			"size": "town",
+			"type": "town",
+			"where": "Nad Rzeką Bystrą, przy Zamku Cierni"
+		},
+		{
+			"code": "M-07",
+			"ground_m": 2.22,
+			"px": [
+				603.5,
+				466.3
+			],
+			"ref_px": [
+				635.0,
+				485.0
+			],
+			"size": "town",
+			"type": "town",
+			"where": "Przy Podziemnym Jeziorze Głębokim"
+		},
+		{
+			"code": "M-11",
+			"ground_m": 20.59,
+			"px": [
+				785.0,
+				232.0
+			],
+			"ref_px": [
+				755.0,
+				265.0
+			],
+			"size": "town",
+			"type": "town",
+			"where": "U podnóża Gór Mglistych, przy Osadzie Leśnej"
+		},
+		{
+			"code": "M-12",
+			"ground_m": 13.94,
+			"px": [
+				840.0,
+				315.0
+			],
+			"ref_px": [
+				800.0,
+				350.0
+			],
+			"size": "town",
+			"type": "town",
+			"where": "U podnóża Gór Smoczych, przy Wiosce Wichrowych Szczytów"
+		},
+		{
+			"code": "Z-03",
+			"ground_m": 16.44,
+			"px": [
+				625.0,
+				335.0
+			],
+			"ref_px": [
+				640.0,
+				380.0
+			],
+			"size": "castle",
+			"type": "castle",
+			"where": "Na wzgórzu, nad Zamczyskiem Cieni"
+		},
+		{
+			"code": "J-04",
+			"facing_deg": -58.3,
+			"ground_m": 13.7,
+			"px": [
+				860.2,
+				302.0
+			],
+			"ref_px": [
+				885.0,
+				290.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Przy Kryształowych Grotach"
+		},
+		{
+			"code": "J-10",
+			"facing_deg": -88.8,
+			"ground_m": 11.26,
+			"px": [
+				775.0,
+				290.0
+			],
+			"ref_px": [
+				755.0,
+				265.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Przy Osadzie Leśnej"
+		},
+		{
+			"code": "J-13",
+			"facing_deg": 150.4,
+			"ground_m": 5.17,
+			"px": [
+				655.0,
+				220.0
+			],
+			"ref_px": [
+				640.0,
+				265.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Nad Błękitnym Rozwidleniem"
+		},
+		{
+			"code": "J-16",
+			"facing_deg": 132.8,
+			"ground_m": 10.71,
+			"px": [
+				750.0,
+				448.0
+			],
+			"ref_px": [
+				720.0,
+				470.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Przy Zatopionych Grotach"
+		},
+		{
+			"code": "J-17",
+			"facing_deg": 176.8,
+			"ground_m": 11.04,
+			"px": [
+				707.0,
+				375.0
+			],
+			"ref_px": [
+				730.0,
+				340.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Przy Przystani Rzecznej"
+		},
+		{
+			"code": "J-19",
+			"facing_deg": -45.2,
+			"ground_m": 11.45,
+			"px": [
+				595.0,
+				405.0
+			],
+			"ref_px": [
+				640.0,
+				380.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Przy Ruinach Starej Wieży"
+		},
+		{
+			"code": "J-21",
+			"facing_deg": 94.8,
+			"ground_m": 6.53,
+			"px": [
+				645.0,
+				445.0
+			],
+			"ref_px": [
+				635.0,
+				485.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Nad Podziemnym Jeziorem Głębokim"
+		},
+		{
+			"code": "J-28",
+			"facing_deg": 170.1,
+			"ground_m": 10.61,
+			"px": [
+				875.0,
+				440.0
+			],
+			"ref_px": [
+				910.0,
+				445.0
+			],
+			"size": "cave",
+			"type": "cave",
+			"where": "Przy Sztolni Pradawnych"
+		}
+	],
+	"map_size_px": [
+		1309.0,
+		736.0
+	],
+	"note": "Nowe lokacje oznaczone wyłącznie kodami (bez nazw). Generuje assets/blender/terrain_locations_pass.py."
+}

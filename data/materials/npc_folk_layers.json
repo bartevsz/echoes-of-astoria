@@ -1,0 +1,879 @@
+{
+ "source": "procedural (assets/textures/proc)",
+ "skin": {
+  "torsten": "#a8765c",
+  "hyn": "#a2725a",
+  "vit": "#b5866c",
+  "astrid": "#b88a72",
+  "hajib": "#b08872",
+  "sigrid": "#c09a86",
+  "knut": "#9c664a",
+  "matr": "#a87256",
+  "radek_smolarz": "#8a6250",
+  "biela": "#a87860",
+  "sven": "#a66c50",
+  "leif": "#b07c5e",
+  "vojt": "#ac8470",
+  "einar": "#bc9076",
+  "haldor": "#a87a5e",
+  "prokop": "#b89682",
+  "ulf": "#b47a62",
+  "alstr": "#b28670"
+ },
+ "layers": [
+  {
+   "name": "M_EnemyCloth",
+   "metres": [
+    0.2,
+    0.2
+   ],
+   "boost": 1.1,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.7895,
+    0.7895,
+    0.7895
+   ]
+  },
+  {
+   "name": "M_EnemyMetal",
+   "metres": [
+    0.3,
+    0.3
+   ],
+   "boost": 1.3,
+   "metallic": 0.65,
+   "mean_linear": [
+    0.0422,
+    0.036,
+    0.0312
+   ]
+  },
+  {
+   "name": "M_Leather_Worn",
+   "metres": [
+    0.416,
+    0.316
+   ],
+   "boost": 1.9,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.1257,
+    0.0526,
+    0.0291
+   ]
+  },
+  {
+   "name": "M_Leather_Patched",
+   "metres": [
+    0.454,
+    0.407
+   ],
+   "boost": 1.9,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.1335,
+    0.0678,
+    0.0384
+   ]
+  },
+  {
+   "name": "M_Leather_DarkOiled",
+   "metres": [
+    0.346,
+    0.394
+   ],
+   "boost": 1.9,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.0421,
+    0.0353,
+    0.0303
+   ]
+  },
+  {
+   "name": "M_Leather_Suede",
+   "metres": [
+    0.268,
+    0.256
+   ],
+   "boost": 1.9,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.299,
+    0.1715,
+    0.0874
+   ]
+  },
+  {
+   "name": "M_Leather_Woven",
+   "metres": [
+    0.296,
+    0.294
+   ],
+   "boost": 1.9,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.0948,
+    0.047,
+    0.03
+   ]
+  },
+  {
+   "name": "M_Fabric_WoolCloak",
+   "metres": [
+    0.18,
+    0.18
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.0614,
+    0.0401,
+    0.0261
+   ]
+  },
+  {
+   "name": "M_Fabric_DarkCowl",
+   "metres": [
+    0.18,
+    0.18
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.0244,
+    0.0244,
+    0.0266
+   ]
+  },
+  {
+   "name": "M_Fabric_QuiltedPadded",
+   "metres": [
+    0.32,
+    0.32
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.2816,
+    0.2158,
+    0.1385
+   ]
+  },
+  {
+   "name": "M_Fabric_TunicLinen",
+   "metres": [
+    0.2,
+    0.2
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3997,
+    0.314,
+    0.2089
+   ]
+  },
+  {
+   "name": "M_Fabric_Burlap",
+   "metres": [
+    0.16,
+    0.16
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.1119,
+    0.0666,
+    0.037
+   ]
+  },
+  {
+   "name": "M_Fabric_Chainmail",
+   "metres": [
+    0.16,
+    0.16
+   ],
+   "boost": 1.9,
+   "metallic": 0.65,
+   "mean_linear": [
+    0.2021,
+    0.1982,
+    0.1959
+   ]
+  },
+  {
+   "name": "M_Fabric_Velvet",
+   "metres": [
+    0.22,
+    0.22
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3044,
+    0.3044,
+    0.3044
+   ]
+  },
+  {
+   "name": "M_Fabric_Fur",
+   "metres": [
+    0.16,
+    0.16
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.311,
+    0.311,
+    0.311
+   ]
+  },
+  {
+   "name": "M_Fabric_Straw",
+   "metres": [
+    0.14,
+    0.14
+   ],
+   "boost": 1.6,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.5262,
+    0.5262,
+    0.5262
+   ]
+  },
+  {
+   "name": "M_Steel",
+   "metres": [
+    0.45,
+    0.45
+   ],
+   "boost": 1.35,
+   "metallic": 0.78,
+   "mean_linear": [
+    0.3952,
+    0.3952,
+    0.3952
+   ]
+  },
+  {
+   "name": "M_HerbField",
+   "metres": [
+    0.18,
+    0.18
+   ],
+   "boost": 1.3,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.6079,
+    0.6079,
+    0.6079
+   ]
+  },
+  {
+   "name": "M_Herb_dimidiatio",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.1787,
+    0.1025,
+    0.0244
+   ]
+  },
+  {
+   "name": "M_Herb_ascendens",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3892,
+    0.2219,
+    0.0311
+   ]
+  },
+  {
+   "name": "M_Herb_aquilinus",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.457,
+    0.3484,
+    0.1719
+   ]
+  },
+  {
+   "name": "M_Herb_radialis",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4451,
+    0.2536,
+    0.0352
+   ]
+  },
+  {
+   "name": "M_Herb_martialis",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3351,
+    0.2811,
+    0.2079
+   ]
+  },
+  {
+   "name": "M_Herb_curvata",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4483,
+    0.3608,
+    0.2047
+   ]
+  },
+  {
+   "name": "M_Skin_torsten",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3893,
+    0.1746,
+    0.1034
+   ]
+  },
+  {
+   "name": "M_Face_torsten",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3545,
+    0.1601,
+    0.0961
+   ]
+  },
+  {
+   "name": "M_Skin_hyn",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3593,
+    0.1623,
+    0.0988
+   ]
+  },
+  {
+   "name": "M_Face_hyn",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3227,
+    0.146,
+    0.0894
+   ]
+  },
+  {
+   "name": "M_Skin_vit",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4595,
+    0.2297,
+    0.1448
+   ]
+  },
+  {
+   "name": "M_Face_vit",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4373,
+    0.2181,
+    0.1374
+   ]
+  },
+  {
+   "name": "M_Skin_astrid",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4771,
+    0.2449,
+    0.1624
+   ]
+  },
+  {
+   "name": "M_Face_astrid",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4512,
+    0.2313,
+    0.1534
+   ]
+  },
+  {
+   "name": "M_Skin_hajib",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4319,
+    0.2372,
+    0.1624
+   ]
+  },
+  {
+   "name": "M_Face_hajib",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4146,
+    0.227,
+    0.1555
+   ]
+  },
+  {
+   "name": "M_Skin_sigrid",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.5243,
+    0.3113,
+    0.23
+   ]
+  },
+  {
+   "name": "M_Face_sigrid",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4976,
+    0.2962,
+    0.2188
+   ]
+  },
+  {
+   "name": "M_Skin_knut",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3303,
+    0.1282,
+    0.0662
+   ]
+  },
+  {
+   "name": "M_Face_knut",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.2957,
+    0.1142,
+    0.0587
+   ]
+  },
+  {
+   "name": "M_Skin_matr",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3894,
+    0.1622,
+    0.0899
+   ]
+  },
+  {
+   "name": "M_Face_matr",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3539,
+    0.1472,
+    0.0818
+   ]
+  },
+  {
+   "name": "M_Skin_radek_smolarz",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.2524,
+    0.1179,
+    0.0776
+   ]
+  },
+  {
+   "name": "M_Face_radek_smolarz",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.2192,
+    0.1041,
+    0.0691
+   ]
+  },
+  {
+   "name": "M_Skin_biela",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3894,
+    0.1811,
+    0.113
+   ]
+  },
+  {
+   "name": "M_Face_biela",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3616,
+    0.1698,
+    0.1061
+   ]
+  },
+  {
+   "name": "M_Skin_sven",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3795,
+    0.1446,
+    0.0775
+   ]
+  },
+  {
+   "name": "M_Face_sven",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3565,
+    0.1388,
+    0.0762
+   ]
+  },
+  {
+   "name": "M_Skin_leif",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4314,
+    0.1944,
+    0.1082
+   ]
+  },
+  {
+   "name": "M_Face_leif",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4055,
+    0.1834,
+    0.1021
+   ]
+  },
+  {
+   "name": "M_Skin_vojt",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4106,
+    0.2223,
+    0.1563
+   ]
+  },
+  {
+   "name": "M_Face_vojt",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3964,
+    0.2155,
+    0.1522
+   ]
+  },
+  {
+   "name": "M_Skin_einar",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4999,
+    0.2687,
+    0.1748
+   ]
+  },
+  {
+   "name": "M_Face_einar",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4775,
+    0.2578,
+    0.1677
+   ]
+  },
+  {
+   "name": "M_Skin_haldor",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3894,
+    0.1875,
+    0.1081
+   ]
+  },
+  {
+   "name": "M_Face_haldor",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.3509,
+    0.1721,
+    0.1004
+   ]
+  },
+  {
+   "name": "M_Skin_prokop",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4762,
+    0.2938,
+    0.2154
+   ]
+  },
+  {
+   "name": "M_Face_prokop",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4412,
+    0.2717,
+    0.1995
+   ]
+  },
+  {
+   "name": "M_Skin_ulf",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4538,
+    0.1875,
+    0.1179
+   ]
+  },
+  {
+   "name": "M_Face_ulf",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4189,
+    0.1717,
+    0.1082
+   ]
+  },
+  {
+   "name": "M_Skin_alstr",
+   "metres": [
+    0.42,
+    0.42
+   ],
+   "boost": 1.25,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4428,
+    0.2296,
+    0.1563
+   ]
+  },
+  {
+   "name": "M_Face_alstr",
+   "metres": [
+    1.0,
+    1.0
+   ],
+   "boost": 1.0,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4175,
+    0.2165,
+    0.1476
+   ]
+  },
+  {
+   "name": "M_Fringe",
+   "metres": [
+    0.16,
+    1.0
+   ],
+   "boost": 1.7,
+   "metallic": 0.0,
+   "mean_linear": [
+    0.4933,
+    0.4933,
+    0.4933
+   ]
+  }
+ ]
+}

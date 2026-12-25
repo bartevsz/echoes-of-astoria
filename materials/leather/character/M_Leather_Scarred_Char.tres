@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/leather_character.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_scarred_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_scarred_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_scarred_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Leather_Scarred"
+shader = ExtResource("s")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/roughness_tex = ExtResource("r")
+shader_parameter/metres_per_tile = Vector2(0.409, 0.320)
+shader_parameter/tex_mean = Vector3(0.1707, 0.0765, 0.0420)
+shader_parameter/grime_amount = 0.00

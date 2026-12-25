@@ -1,0 +1,6940 @@
+{
+  "version": "2026-12-21",
+  "rig_scene": "res://assets/models/character_rig_clips.glb",
+  "extra_clips_scenes": ["res://assets/models/dagger_clips.glb"],
+  "base_package": "res://assets/models/AnimationLibrary_Godot_Standard.glb",
+  "skeleton_path": "Rig/GeneralSkeleton",
+  "animation_player_path": "AnimationPlayer",
+  "bones": {
+    "hand_right": "RightHand",
+    "hand_left": "LeftHand",
+    "head": "Head",
+    "hips": "Hips",
+    "spine": "Chest"
+  },
+  "fpp_hide_bone": "Neck",
+  "grips": {
+    "dagger": {"radius": 0.015, "grip_y": 0.010, "tilt_deg": 40.0, "roll_deg": -75.0, "roll_tpp_deg": -30.0, "strike_shift": [0.0, -0.14, 0.05]},
+    "sword_1h": {"radius": 0.015, "grip_y": 0.028, "tilt_deg": 40.0, "roll_deg": -45.0, "roll_tpp_deg": -22.0, "strike_shift": [0.0, -0.14, 0.05]},
+    "sword_2h": {"radius": 0.016, "grip_y": 0.034, "tilt_deg": 40.0, "roll_deg": -57.0, "left_tilt_deg": 40.0, "left_roll_deg": 100.0, "slide_down": 0.05, "slide_up": 0.03, "left_swing_tpp_deg": 130.0,
+      "roll_tpp_deg": -30.0, "left_roll_tpp_deg": -45.0, "guard_shift": [0.08, 0.0, 0.06], "strike_shift": [0.03, -0.16, 0.10]},
+    "axe": {"radius": 0.022, "grip_y": 0.0, "tilt_deg": 40.0, "roll_deg": 20.0, "left_tilt_deg": 40.0, "left_roll_deg": -60.0, "slide_down": 0.05, "slide_up": 0.08, "block_slide": 0.47, "left_swing_deg": 90.0, "left_swing_tpp_deg": 90.0,
+      "roll_tpp_deg": 15.0, "guard_shift": [0.08, 0.0, 0.06], "strike_shift": [0.03, -0.14, 0.10]},
+    "crossbow": {"radius": 0.022, "left_radius": 0.026, "grip_y": 0.0, "grip_z": 0.026, "tilt_deg": 45.0, "roll_deg": 45.0, "left_tilt_deg": 45.0, "left_roll_deg": -30.0, "left_roll_tpp_deg": 40.0, "roll_tpp_deg": 70.0}
+  },
+  "hand_mount_rotation_deg": {
+    "right": [
+      90.0,
+      90.0,
+      0.0
+    ],
+    "left": [
+      90.0,
+      -90.0,
+      0.0
+    ]
+  },
+  "hand_mount_offset": {
+    "right": [
+      0.03,
+      0.085,
+      0.02
+    ],
+    "left": [
+      -0.03,
+      0.085,
+      0.02
+    ]
+  },
+  "evade_iframes": {
+    "dodge_fraction": 0.333333
+  },
+  "locomotion_clips": {
+    "idle": "Idle_Loop",
+    "idle_fallback": "Idle",
+    "walk": "Walk_Loop",
+    "walk_fallback": "Walk",
+    "run": "Jog_Fwd_Loop",
+    "run_fallback": "Jog_Fwd",
+    "jump": "Jump_Start",
+    "fall": "Jump_Loop",
+    "fall_fallback": "Jump",
+    "land": "Jump_Land",
+    "dodge_forward": "Dodge_Fwd_PushL",
+    "dodge_backward": "Dodge_Back_PushR",
+    "dodge_left": "Dodge_Left_PushR",
+    "dodge_right": "Dodge_Right_PushL",
+    "draw": "Weapon_Draw",
+    "holster": "Weapon_Holster",
+    "hit_chest": "Hit_Chest",
+    "hit_head": "Hit_Head",
+    "death": "Death01"
+  },
+  "weapons": {
+    "dagger": {
+      "model": "res://assets/models/dagger.glb",
+      "dual_wield": false,
+      "two_handed": false,
+      "grips": [
+        "GripRight"
+      ],
+      "idle_clip": "Dagger_Idle",
+      "light_clips": [
+        "Dagger_Light_R"
+      ],
+      "heavy_charge_clip": "",
+      "heavy_release_clip": "Dagger_Heavy_Flurry4",
+      "tpp_idle_clip": "Dagger_Idle_TPP",
+      "reactions": {
+        "hit_heavy": [
+          "Dagger_Hit_Heavy_01",
+          "Dagger_Hit_Heavy_02"
+        ],
+        "hit_light": [
+          "Dagger_Hit_Light_01",
+          "Dagger_Hit_Light_02"
+        ]
+      }
+    },
+    "sword_1h": {
+      "model": "res://assets/models/sword_1h.glb",
+      "dual_wield": false,
+      "two_handed": false,
+      "grips": [
+        "GripRight"
+      ],
+      "idle_clip": "Sword_Idle_FPP",
+      "light_clips": [
+        "Sword1H_Light_01"
+      ],
+      "heavy_charge_clip": "Sword_Heavy_Charge",
+      "heavy_release_clip": "Sword_Heavy_Thrust",
+      "tpp_idle_clip": "Sword1H_Idle_TPP",
+      "reactions": {
+        "hit_heavy": [
+          "Sword1H_Hit_Heavy_01",
+          "Sword1H_Hit_Heavy_02"
+        ],
+        "hit_light": [
+          "Sword1H_Hit_Light_01",
+          "Sword1H_Hit_Light_02"
+        ]
+      }
+    },
+    "sword_2h": {
+      "model": "res://assets/models/sword_2h.glb",
+      "dual_wield": false,
+      "two_handed": true,
+      "grips": [
+        "GripRight",
+        "GripLeft"
+      ],
+      "idle_clip": "TwoHand_Idle",
+      "light_clips": [
+        "TwoHand_Light_01"
+      ],
+      "heavy_charge_clip": "TwoHand_Heavy_Charge",
+      "heavy_release_clip": "TwoHand_Heavy_Thrust",
+      "tpp_idle_clip": "TwoHand_Idle_TPP",
+      "reactions": {
+        "hit_heavy": [
+          "TwoHand_Hit_Heavy_01",
+          "TwoHand_Hit_Heavy_02"
+        ],
+        "hit_light": [
+          "TwoHand_Hit_Light_01",
+          "TwoHand_Hit_Light_02"
+        ]
+      }
+    },
+    "axe": {
+      "model": "res://assets/models/axe.glb",
+      "dual_wield": false,
+      "two_handed": true,
+      "grips": [
+        "GripRight",
+        "GripLeft"
+      ],
+      "forward_blade_axis": "-Z",
+      "idle_clip": "Axe_Idle",
+      "light_clips": [
+        "Axe_Light_01"
+      ],
+      "heavy_charge_clip": "Axe_Heavy_Charge",
+      "heavy_release_clip": "Axe_Heavy_Overhead",
+      "tpp_idle_clip": "Axe_Idle_TPP",
+      "reactions": {
+        "hit_heavy": [
+          "Axe_Hit_Heavy_01",
+          "Axe_Hit_Heavy_02"
+        ],
+        "hit_light": [
+          "Axe_Hit_Light_01",
+          "Axe_Hit_Light_02"
+        ]
+      }
+    },
+    "crossbow": {
+      "model": "res://assets/models/crossbow.glb",
+      "dual_wield": false,
+      "two_handed": true,
+      "grips": [
+        "GripRight",
+        "GripLeft"
+      ],
+      "ranged": true,
+      "idle_clip": "Crossbow_Idle",
+      "aim_clip": "Crossbow_Aim",
+      "fire_clip": "Crossbow_Fire",
+      "reload_clip": "Crossbow_Reload",
+      "tpp_idle_clip": "Crossbow_Idle_TPP",
+      "tpp_aim_clip": "Crossbow_Aim_TPP",
+      "tpp_fire_clip": "Crossbow_Fire_TPP",
+      "tpp_reload_clip": "Crossbow_Reload_TPP",
+      "reload_events": {
+        "bolt_in_hand": [
+          0.698,
+          0.849
+        ],
+        "bolt_loaded": 0.849,
+        "string_drawn": 0.594
+      },
+      "reactions": {
+        "hit_light": [
+          "Crossbow_Hit_Light_01",
+          "Crossbow_Hit_Light_02"
+        ],
+        "hit_heavy": [
+          "Crossbow_Hit_Heavy_01",
+          "Crossbow_Hit_Heavy_02"
+        ],
+        "death": [
+          "Crossbow_Death_Back",
+          "Crossbow_Death_Forward",
+          "Crossbow_Death_Side"
+        ]
+      }
+    }
+  },
+  "attack_variants": {
+    "Sword1H_Light_01": [
+      "Sword1H_Light_01",
+      "Sword1H_Light_02",
+      "Sword1H_Light_03",
+      "Sword1H_Light_04",
+      "Sword1H_Light_05"
+    ],
+    "TwoHand_Light_01": [
+      "TwoHand_Light_01",
+      "TwoHand_Light_02",
+      "TwoHand_Light_03",
+      "TwoHand_Light_04",
+      "TwoHand_Light_05"
+    ],
+    "Axe_Light_01": [
+      "Axe_Light_01",
+      "Axe_Light_02",
+      "Axe_Light_03",
+      "Axe_Light_04",
+      "Axe_Light_05"
+    ],
+    "Dagger_Light_R": [
+      "Dagger_Light_01",
+      "Dagger_Light_02",
+      "Dagger_Light_03",
+      "Dagger_Light_04",
+      "Dagger_Light_05"
+    ],
+    "Axe_Heavy_Overhead": [
+      "Axe_Heavy_Overhead",
+      "Axe_Heavy_Overhead_02",
+      "Axe_Heavy_Overhead_03",
+      "Axe_Heavy_Overhead_04"
+    ],
+    "Dagger_Heavy_Flurry4": [
+      "Dagger_Heavy_Flurry4",
+      "Dagger_Heavy_Flurry4_02",
+      "Dagger_Heavy_Flurry4_03"
+    ],
+    "Sword_Heavy_Thrust": [
+      "Sword_Heavy_Thrust",
+      "Sword_Heavy_Thrust_02",
+      "Sword_Heavy_Thrust_03",
+      "Sword_Heavy_Thrust_04"
+    ],
+    "TwoHand_Heavy_Thrust": [
+      "TwoHand_Heavy_Thrust",
+      "TwoHand_Heavy_Thrust_02",
+      "TwoHand_Heavy_Thrust_03",
+      "TwoHand_Heavy_Thrust_04"
+    ]
+  },
+  "attack_speed_jitter": 0.05,
+  "hit_windows": {
+    "Dagger_Light_R": [
+      [
+        0.3,
+        0.5
+      ]
+    ],
+    "Dagger_Heavy_Flurry4": [
+      [
+        0.096,
+        0.19
+      ],
+      [
+        0.31,
+        0.42
+      ],
+      [
+        0.54,
+        0.65
+      ],
+      [
+        0.77,
+        0.87
+      ]
+    ],
+    "Sword_Attack": [
+      [
+        0.57,
+        0.69
+      ]
+    ],
+    "Sword_Heavy_Thrust": [
+      [
+        0.25,
+        0.57
+      ]
+    ],
+    "TwoHand_Light_Slash": [
+      [
+        0.393,
+        0.571
+      ]
+    ],
+    "TwoHand_Heavy_Thrust": [
+      [
+        0.25,
+        0.56
+      ]
+    ],
+    "Axe_Heavy_Overhead": [
+      [
+        0.39,
+        0.52
+      ]
+    ],
+    "Parry_Counter": [
+      [
+        0.5,
+        0.78
+      ]
+    ],
+    "Axe_Light_01": [
+      [
+        0.477,
+        0.614
+      ]
+    ],
+    "Axe_Light_02": [
+      [
+        0.477,
+        0.614
+      ]
+    ],
+    "Axe_Light_03": [
+      [
+        0.477,
+        0.614
+      ]
+    ],
+    "Axe_Light_04": [
+      [
+        0.477,
+        0.614
+      ]
+    ],
+    "Axe_Light_05": [
+      [
+        0.477,
+        0.614
+      ]
+    ],
+    "Dagger_Light_01": [
+      [
+        0.3,
+        0.5
+      ]
+    ],
+    "Dagger_Light_02": [
+      [
+        0.3,
+        0.5
+      ]
+    ],
+    "Dagger_Light_03": [
+      [
+        0.3,
+        0.5
+      ]
+    ],
+    "Dagger_Light_04": [
+      [
+        0.3,
+        0.5
+      ]
+    ],
+    "Dagger_Light_05": [
+      [
+        0.3,
+        0.5
+      ]
+    ],
+    "Sword1H_Light_01": [
+      [
+        0.361,
+        0.528
+      ]
+    ],
+    "Sword1H_Light_02": [
+      [
+        0.361,
+        0.528
+      ]
+    ],
+    "Sword1H_Light_03": [
+      [
+        0.361,
+        0.528
+      ]
+    ],
+    "Sword1H_Light_04": [
+      [
+        0.361,
+        0.528
+      ]
+    ],
+    "Sword1H_Light_05": [
+      [
+        0.361,
+        0.528
+      ]
+    ],
+    "TwoHand_Light_01": [
+      [
+        0.393,
+        0.571
+      ]
+    ],
+    "TwoHand_Light_02": [
+      [
+        0.393,
+        0.571
+      ]
+    ],
+    "TwoHand_Light_03": [
+      [
+        0.393,
+        0.571
+      ]
+    ],
+    "TwoHand_Light_04": [
+      [
+        0.393,
+        0.571
+      ]
+    ],
+    "TwoHand_Light_05": [
+      [
+        0.393,
+        0.571
+      ]
+    ],
+    "Axe_Heavy_Overhead_02": [
+      [
+        0.39,
+        0.52
+      ]
+    ],
+    "Axe_Heavy_Overhead_03": [
+      [
+        0.39,
+        0.52
+      ]
+    ],
+    "Axe_Heavy_Overhead_04": [
+      [
+        0.39,
+        0.52
+      ]
+    ],
+    "Dagger_Heavy_Flurry4_02": [
+      [
+        0.096,
+        0.19
+      ],
+      [
+        0.31,
+        0.42
+      ],
+      [
+        0.54,
+        0.65
+      ],
+      [
+        0.77,
+        0.87
+      ]
+    ],
+    "Dagger_Heavy_Flurry4_03": [
+      [
+        0.096,
+        0.19
+      ],
+      [
+        0.31,
+        0.42
+      ],
+      [
+        0.54,
+        0.65
+      ],
+      [
+        0.77,
+        0.87
+      ]
+    ],
+    "Sword_Heavy_Thrust_02": [
+      [
+        0.25,
+        0.57
+      ]
+    ],
+    "Sword_Heavy_Thrust_03": [
+      [
+        0.25,
+        0.57
+      ]
+    ],
+    "Sword_Heavy_Thrust_04": [
+      [
+        0.25,
+        0.57
+      ]
+    ],
+    "TwoHand_Heavy_Thrust_02": [
+      [
+        0.25,
+        0.56
+      ]
+    ],
+    "TwoHand_Heavy_Thrust_03": [
+      [
+        0.25,
+        0.56
+      ]
+    ],
+    "TwoHand_Heavy_Thrust_04": [
+      [
+        0.25,
+        0.56
+      ]
+    ]
+  },
+  "attack_variant_history": 2,
+  "attack_blend_time": 0.1,
+  "reactions": {
+    "hit_light": [
+      "Sword1H_Hit_Light_01",
+      "Sword1H_Hit_Light_02"
+    ],
+    "hit_heavy": [
+      "Sword1H_Hit_Heavy_01",
+      "Sword1H_Hit_Heavy_02"
+    ],
+    "death": [
+      "Death_Back",
+      "Death_Forward",
+      "Death_Side"
+    ]
+  },
+  "behaviour_clips": {
+    "arrogant_gesture": [
+      "Hum_Arrogant_01",
+      "Hum_Arrogant_02"
+    ],
+    "attack_charge": [
+      "Sword1H_Attack_Charge"
+    ],
+    "attack_charge@axe": [
+      "Axe_Attack_Charge"
+    ],
+    "attack_charge@dagger": [
+      "Dagger_Attack_Charge"
+    ],
+    "attack_charge@sword_1h": [
+      "Sword1H_Attack_Charge"
+    ],
+    "attack_charge@sword_2h": [
+      "TwoHand_Attack_Charge"
+    ],
+    "attack_feint": [
+      "Sword1H_Attack_Feint"
+    ],
+    "attack_feint@axe": [
+      "Axe_Attack_Feint"
+    ],
+    "attack_feint@dagger": [
+      "Dagger_Attack_Feint"
+    ],
+    "attack_feint@sword_1h": [
+      "Sword1H_Attack_Feint"
+    ],
+    "attack_feint@sword_2h": [
+      "TwoHand_Attack_Feint"
+    ],
+    "attack_finisher": [
+      "Sword1H_Attack_Finisher"
+    ],
+    "attack_finisher@axe": [
+      "Axe_Attack_Finisher"
+    ],
+    "attack_finisher@dagger": [
+      "Dagger_Attack_Finisher"
+    ],
+    "attack_finisher@sword_1h": [
+      "Sword1H_Attack_Finisher"
+    ],
+    "attack_finisher@sword_2h": [
+      "TwoHand_Attack_Finisher"
+    ],
+    "attack_interrupted": [
+      "Sword1H_Attack_Interrupted"
+    ],
+    "attack_interrupted@axe": [
+      "Axe_Attack_Interrupted"
+    ],
+    "attack_interrupted@dagger": [
+      "Dagger_Attack_Interrupted"
+    ],
+    "attack_interrupted@sword_1h": [
+      "Sword1H_Attack_Interrupted"
+    ],
+    "attack_interrupted@sword_2h": [
+      "TwoHand_Attack_Interrupted"
+    ],
+    "attack_jump": [
+      "Sword1H_Attack_Jump"
+    ],
+    "attack_jump@axe": [
+      "Axe_Attack_Jump"
+    ],
+    "attack_jump@dagger": [
+      "Dagger_Attack_Jump"
+    ],
+    "attack_jump@sword_1h": [
+      "Sword1H_Attack_Jump"
+    ],
+    "attack_jump@sword_2h": [
+      "TwoHand_Attack_Jump"
+    ],
+    "attack_slam": [
+      "Sword1H_Attack_Slam"
+    ],
+    "attack_slam@axe": [
+      "Axe_Attack_Slam"
+    ],
+    "attack_slam@dagger": [
+      "Dagger_Attack_Slam"
+    ],
+    "attack_slam@sword_1h": [
+      "Sword1H_Attack_Slam"
+    ],
+    "attack_slam@sword_2h": [
+      "TwoHand_Attack_Slam"
+    ],
+    "attack_special": [
+      "Sword1H_Attack_Special"
+    ],
+    "attack_special@axe": [
+      "Axe_Attack_Special"
+    ],
+    "attack_special@dagger": [
+      "Dagger_Attack_Special"
+    ],
+    "attack_special@sword_1h": [
+      "Sword1H_Attack_Special"
+    ],
+    "attack_special@sword_2h": [
+      "TwoHand_Attack_Special"
+    ],
+    "attack_spin": [
+      "Sword1H_Attack_Spin"
+    ],
+    "attack_spin@axe": [
+      "Axe_Attack_Spin"
+    ],
+    "attack_spin@dagger": [
+      "Dagger_Attack_Spin"
+    ],
+    "attack_spin@sword_1h": [
+      "Sword1H_Attack_Spin"
+    ],
+    "attack_spin@sword_2h": [
+      "TwoHand_Attack_Spin"
+    ],
+    "attack_whiff_recover": [
+      "Sword1H_Attack_Whiff_Recover"
+    ],
+    "attack_whiff_recover@axe": [
+      "Axe_Attack_Whiff_Recover"
+    ],
+    "attack_whiff_recover@dagger": [
+      "Dagger_Attack_Whiff_Recover"
+    ],
+    "attack_whiff_recover@sword_1h": [
+      "Sword1H_Attack_Whiff_Recover"
+    ],
+    "attack_whiff_recover@sword_2h": [
+      "TwoHand_Attack_Whiff_Recover"
+    ],
+    "balance_recover": [
+      "Sword1H_Balance_Recover"
+    ],
+    "balance_recover@axe": [
+      "Axe_Balance_Recover"
+    ],
+    "balance_recover@crossbow": [
+      "Crossbow_Balance_Recover"
+    ],
+    "balance_recover@dagger": [
+      "Dagger_Balance_Recover"
+    ],
+    "balance_recover@sword_1h": [
+      "Sword1H_Balance_Recover"
+    ],
+    "balance_recover@sword_2h": [
+      "TwoHand_Balance_Recover"
+    ],
+    "call_allies": [
+      "Hum_Call_Allies"
+    ],
+    "charge_windup": [
+      "Sword1H_Charge_Windup"
+    ],
+    "charge_windup@axe": [
+      "Axe_Charge_Windup"
+    ],
+    "charge_windup@dagger": [
+      "Dagger_Charge_Windup"
+    ],
+    "charge_windup@sword_1h": [
+      "Sword1H_Charge_Windup"
+    ],
+    "charge_windup@sword_2h": [
+      "TwoHand_Charge_Windup"
+    ],
+    "climb_up": [
+      "Hum_Climb_Up"
+    ],
+    "combat_enter": [
+      "Sword1H_Combat_Enter_01",
+      "Sword1H_Combat_Enter_02"
+    ],
+    "combat_enter@axe": [
+      "Axe_Combat_Enter_01",
+      "Axe_Combat_Enter_02"
+    ],
+    "combat_enter@crossbow": [
+      "Crossbow_Combat_Enter_01",
+      "Crossbow_Combat_Enter_02"
+    ],
+    "combat_enter@dagger": [
+      "Dagger_Combat_Enter_01",
+      "Dagger_Combat_Enter_02"
+    ],
+    "combat_enter@sword_1h": [
+      "Sword1H_Combat_Enter_01",
+      "Sword1H_Combat_Enter_02"
+    ],
+    "combat_enter@sword_2h": [
+      "TwoHand_Combat_Enter_01",
+      "TwoHand_Combat_Enter_02"
+    ],
+    "combat_exit": [
+      "Sword1H_Combat_Exit"
+    ],
+    "combat_exit@axe": [
+      "Axe_Combat_Exit"
+    ],
+    "combat_exit@crossbow": [
+      "Crossbow_Combat_Exit"
+    ],
+    "combat_exit@dagger": [
+      "Dagger_Combat_Exit"
+    ],
+    "combat_exit@sword_1h": [
+      "Sword1H_Combat_Exit"
+    ],
+    "combat_exit@sword_2h": [
+      "TwoHand_Combat_Exit"
+    ],
+    "confident_twirl": [
+      "Sword1H_Confident_Twirl"
+    ],
+    "confident_twirl@axe": [
+      "Axe_Confident_Twirl"
+    ],
+    "confident_twirl@dagger": [
+      "Dagger_Confident_Twirl"
+    ],
+    "confident_twirl@sword_1h": [
+      "Sword1H_Confident_Twirl"
+    ],
+    "confident_twirl@sword_2h": [
+      "TwoHand_Confident_Twirl"
+    ],
+    "counter_attack": [
+      "Sword1H_Counter_Attack"
+    ],
+    "counter_attack@axe": [
+      "Axe_Counter_Attack"
+    ],
+    "counter_attack@dagger": [
+      "Dagger_Counter_Attack"
+    ],
+    "counter_attack@sword_1h": [
+      "Sword1H_Counter_Attack"
+    ],
+    "counter_attack@sword_2h": [
+      "TwoHand_Counter_Attack"
+    ],
+    "death": [
+      "Death_Back",
+      "Death_Forward",
+      "Death_Side"
+    ],
+    "death_knees_fall": [
+      "Hum_Death_Knees_Fall"
+    ],
+    "death_stagger_fall": [
+      "Hum_Death_Stagger_Fall_01",
+      "Hum_Death_Stagger_Fall_02"
+    ],
+    "death_twitch": [
+      "Hum_Death_Twitch_Back",
+      "Hum_Death_Twitch_Forward",
+      "Hum_Death_Twitch_Side"
+    ],
+    "draw": [
+      "Weapon_Draw",
+      "Sword1H_Draw_TPP"
+    ],
+    "draw@axe": [
+      "Axe_Draw_TPP"
+    ],
+    "draw@crossbow": [
+      "Crossbow_Draw_TPP"
+    ],
+    "draw@dagger": [
+      "Dagger_Draw_TPP"
+    ],
+    "draw@sword_1h": [
+      "Sword1H_Draw_TPP"
+    ],
+    "draw@sword_2h": [
+      "TwoHand_Draw_TPP"
+    ],
+    "drop": [
+      "Hum_Drop_Item"
+    ],
+    "fear_backpedal": [
+      "Hum_Fear_Backpedal"
+    ],
+    "fear_cower": [
+      "Hum_Fear_Cower"
+    ],
+    "fear_look": [
+      "Hum_Idle_Nervous"
+    ],
+    "getup_back": [
+      "Sword1H_Getup_Back"
+    ],
+    "getup_back@axe": [
+      "Axe_Getup_Back"
+    ],
+    "getup_back@crossbow": [
+      "Crossbow_Getup_Back"
+    ],
+    "getup_back@dagger": [
+      "Dagger_Getup_Back"
+    ],
+    "getup_back@sword_1h": [
+      "Sword1H_Getup_Back"
+    ],
+    "getup_back@sword_2h": [
+      "TwoHand_Getup_Back"
+    ],
+    "getup_front": [
+      "Sword1H_Getup_Front"
+    ],
+    "getup_front@axe": [
+      "Axe_Getup_Front"
+    ],
+    "getup_front@crossbow": [
+      "Crossbow_Getup_Front"
+    ],
+    "getup_front@dagger": [
+      "Dagger_Getup_Front"
+    ],
+    "getup_front@sword_1h": [
+      "Sword1H_Getup_Front"
+    ],
+    "getup_front@sword_2h": [
+      "TwoHand_Getup_Front"
+    ],
+    "greet": [
+      "Hum_Greet"
+    ],
+    "guard_cover": [
+      "Sword1H_Guard_Cover_01",
+      "Sword1H_Guard_Cover_02"
+    ],
+    "guard_cover@axe": [
+      "Axe_Guard_Cover_01",
+      "Axe_Guard_Cover_02"
+    ],
+    "guard_cover@crossbow": [
+      "Crossbow_Guard_Cover_01",
+      "Crossbow_Guard_Cover_02"
+    ],
+    "guard_cover@dagger": [
+      "Dagger_Guard_Cover_01",
+      "Dagger_Guard_Cover_02"
+    ],
+    "guard_cover@sword_1h": [
+      "Sword1H_Guard_Cover_01",
+      "Sword1H_Guard_Cover_02"
+    ],
+    "guard_cover@sword_2h": [
+      "TwoHand_Guard_Cover_01",
+      "TwoHand_Guard_Cover_02"
+    ],
+    "hit_back": [
+      "Sword1H_Hit_Back"
+    ],
+    "hit_back@axe": [
+      "Axe_Hit_Back"
+    ],
+    "hit_back@crossbow": [
+      "Crossbow_Hit_Back"
+    ],
+    "hit_back@dagger": [
+      "Dagger_Hit_Back"
+    ],
+    "hit_back@sword_1h": [
+      "Sword1H_Hit_Back"
+    ],
+    "hit_back@sword_2h": [
+      "TwoHand_Hit_Back"
+    ],
+    "hit_heavy": [
+      "Sword1H_Hit_Heavy_01",
+      "Sword1H_Hit_Heavy_02"
+    ],
+    "hit_heavy@axe": [
+      "Axe_Hit_Heavy_01",
+      "Axe_Hit_Heavy_02"
+    ],
+    "hit_heavy@crossbow": [
+      "Crossbow_Hit_Heavy_01",
+      "Crossbow_Hit_Heavy_02"
+    ],
+    "hit_heavy@dagger": [
+      "Dagger_Hit_Heavy_01",
+      "Dagger_Hit_Heavy_02"
+    ],
+    "hit_heavy@sword_1h": [
+      "Sword1H_Hit_Heavy_01",
+      "Sword1H_Hit_Heavy_02"
+    ],
+    "hit_heavy@sword_2h": [
+      "TwoHand_Hit_Heavy_01",
+      "TwoHand_Hit_Heavy_02"
+    ],
+    "hit_light": [
+      "Sword1H_Hit_Light_01",
+      "Sword1H_Hit_Light_02"
+    ],
+    "hit_light@axe": [
+      "Axe_Hit_Light_01",
+      "Axe_Hit_Light_02"
+    ],
+    "hit_light@crossbow": [
+      "Crossbow_Hit_Light_01",
+      "Crossbow_Hit_Light_02"
+    ],
+    "hit_light@dagger": [
+      "Dagger_Hit_Light_01",
+      "Dagger_Hit_Light_02"
+    ],
+    "hit_light@sword_1h": [
+      "Sword1H_Hit_Light_01",
+      "Sword1H_Hit_Light_02"
+    ],
+    "hit_light@sword_2h": [
+      "TwoHand_Hit_Light_01",
+      "TwoHand_Hit_Light_02"
+    ],
+    "hit_light_left": [
+      "Sword1H_Hit_Light_Left"
+    ],
+    "hit_light_left@axe": [
+      "Axe_Hit_Light_Left"
+    ],
+    "hit_light_left@crossbow": [
+      "Crossbow_Hit_Light_Left"
+    ],
+    "hit_light_left@dagger": [
+      "Dagger_Hit_Light_Left"
+    ],
+    "hit_light_left@sword_1h": [
+      "Sword1H_Hit_Light_Left"
+    ],
+    "hit_light_left@sword_2h": [
+      "TwoHand_Hit_Light_Left"
+    ],
+    "hit_light_right": [
+      "Sword1H_Hit_Light_Right"
+    ],
+    "hit_light_right@axe": [
+      "Axe_Hit_Light_Right"
+    ],
+    "hit_light_right@crossbow": [
+      "Crossbow_Hit_Light_Right"
+    ],
+    "hit_light_right@dagger": [
+      "Dagger_Hit_Light_Right"
+    ],
+    "hit_light_right@sword_1h": [
+      "Sword1H_Hit_Light_Right"
+    ],
+    "hit_light_right@sword_2h": [
+      "TwoHand_Hit_Light_Right"
+    ],
+    "holster": [
+      "Weapon_Holster",
+      "Sword1H_Holster_TPP"
+    ],
+    "holster@axe": [
+      "Axe_Holster_TPP"
+    ],
+    "holster@crossbow": [
+      "Crossbow_Holster_TPP"
+    ],
+    "holster@dagger": [
+      "Dagger_Holster_TPP"
+    ],
+    "holster@sword_1h": [
+      "Sword1H_Holster_TPP"
+    ],
+    "holster@sword_2h": [
+      "TwoHand_Holster_TPP"
+    ],
+    "idle_calm": [
+      "Hum_Idle_Calm_01",
+      "Hum_Idle_Calm_02"
+    ],
+    "idle_doze": [
+      "Hum_Idle_Doze"
+    ],
+    "idle_doze_wake": [
+      "Hum_Idle_Doze_Wake"
+    ],
+    "idle_dust_off": [
+      "Hum_Idle_Dust_Off"
+    ],
+    "idle_fix_gear": [
+      "Hum_Idle_Fix_Gear_01",
+      "Hum_Idle_Fix_Gear_02"
+    ],
+    "idle_heavy_breath": [
+      "Hum_Idle_Heavy_Breath"
+    ],
+    "idle_listen": [
+      "Hum_Stop_Listen_01",
+      "Hum_Idle_Listen_Hold"
+    ],
+    "idle_nervous": [
+      "Hum_Idle_Nervous"
+    ],
+    "idle_scratch": [
+      "Hum_Idle_Scratch"
+    ],
+    "idle_stretch": [
+      "Hum_Idle_Stretch"
+    ],
+    "idle_weight_shift": [
+      "Hum_Idle_Weight_Shift_01",
+      "Hum_Idle_Weight_Shift_02"
+    ],
+    "idle_yawn": [
+      "Hum_Idle_Yawn"
+    ],
+    "intimidate": [
+      "Sword1H_Intimidate_01",
+      "Sword1H_Intimidate_02"
+    ],
+    "intimidate@axe": [
+      "Axe_Intimidate_01",
+      "Axe_Intimidate_02"
+    ],
+    "intimidate@crossbow": [
+      "Crossbow_Intimidate_01",
+      "Crossbow_Intimidate_02"
+    ],
+    "intimidate@dagger": [
+      "Dagger_Intimidate_01",
+      "Dagger_Intimidate_02"
+    ],
+    "intimidate@sword_1h": [
+      "Sword1H_Intimidate_01",
+      "Sword1H_Intimidate_02"
+    ],
+    "intimidate@sword_2h": [
+      "TwoHand_Intimidate_01",
+      "TwoHand_Intimidate_02"
+    ],
+    "jump_down": [
+      "Hum_Jump_Down"
+    ],
+    "kick": [
+      "Hum_Kick"
+    ],
+    "kneel_hit": [
+      "Sword1H_Kneel_Hit"
+    ],
+    "kneel_hit@axe": [
+      "Axe_Kneel_Hit"
+    ],
+    "kneel_hit@crossbow": [
+      "Crossbow_Kneel_Hit"
+    ],
+    "kneel_hit@dagger": [
+      "Dagger_Kneel_Hit"
+    ],
+    "kneel_hit@sword_1h": [
+      "Sword1H_Kneel_Hit"
+    ],
+    "kneel_hit@sword_2h": [
+      "TwoHand_Kneel_Hit"
+    ],
+    "knockback": [
+      "Sword1H_Knockback"
+    ],
+    "knockback@axe": [
+      "Axe_Knockback"
+    ],
+    "knockback@crossbow": [
+      "Crossbow_Knockback"
+    ],
+    "knockback@dagger": [
+      "Dagger_Knockback"
+    ],
+    "knockback@sword_1h": [
+      "Sword1H_Knockback"
+    ],
+    "knockback@sword_2h": [
+      "TwoHand_Knockback"
+    ],
+    "knockdown_back": [
+      "Sword1H_Knockdown_Back"
+    ],
+    "knockdown_back@axe": [
+      "Axe_Knockdown_Back"
+    ],
+    "knockdown_back@crossbow": [
+      "Crossbow_Knockdown_Back"
+    ],
+    "knockdown_back@dagger": [
+      "Dagger_Knockdown_Back"
+    ],
+    "knockdown_back@sword_1h": [
+      "Sword1H_Knockdown_Back"
+    ],
+    "knockdown_back@sword_2h": [
+      "TwoHand_Knockdown_Back"
+    ],
+    "knockdown_front": [
+      "Sword1H_Knockdown_Front"
+    ],
+    "knockdown_front@axe": [
+      "Axe_Knockdown_Front"
+    ],
+    "knockdown_front@crossbow": [
+      "Crossbow_Knockdown_Front"
+    ],
+    "knockdown_front@dagger": [
+      "Dagger_Knockdown_Front"
+    ],
+    "knockdown_front@sword_1h": [
+      "Sword1H_Knockdown_Front"
+    ],
+    "knockdown_front@sword_2h": [
+      "TwoHand_Knockdown_Front"
+    ],
+    "look_around": [
+      "Hum_Look_Around_01",
+      "Hum_Look_Around_02",
+      "Hum_Look_Around_03"
+    ],
+    "lost_target": [
+      "Hum_Lost_Target_01",
+      "Hum_Lost_Target_02"
+    ],
+    "notice": [
+      "Hum_Notice_01",
+      "Hum_Notice_02"
+    ],
+    "open": [
+      "Interact"
+    ],
+    "pain": [
+      "Sword1H_Pain_01",
+      "Sword1H_Pain_02"
+    ],
+    "pain@axe": [
+      "Axe_Pain_01",
+      "Axe_Pain_02"
+    ],
+    "pain@crossbow": [
+      "Crossbow_Pain_01",
+      "Crossbow_Pain_02"
+    ],
+    "pain@dagger": [
+      "Dagger_Pain_01",
+      "Dagger_Pain_02"
+    ],
+    "pain@sword_1h": [
+      "Sword1H_Pain_01",
+      "Sword1H_Pain_02"
+    ],
+    "pain@sword_2h": [
+      "TwoHand_Pain_01",
+      "TwoHand_Pain_02"
+    ],
+    "pain_walk": [
+      "Hum_Pain_Walk"
+    ],
+    "pickup": [
+      "PickUp_Table",
+      "Hum_Pickup_Ground"
+    ],
+    "point": [
+      "Hum_Point"
+    ],
+    "power_windup": [
+      "Sword1H_Power_Windup"
+    ],
+    "power_windup@axe": [
+      "Axe_Power_Windup"
+    ],
+    "power_windup@dagger": [
+      "Dagger_Power_Windup"
+    ],
+    "power_windup@sword_1h": [
+      "Sword1H_Power_Windup"
+    ],
+    "power_windup@sword_2h": [
+      "TwoHand_Power_Windup"
+    ],
+    "push": [
+      "Push"
+    ],
+    "pushback": [
+      "Sword1H_Pushback"
+    ],
+    "pushback@axe": [
+      "Axe_Pushback"
+    ],
+    "pushback@crossbow": [
+      "Crossbow_Pushback"
+    ],
+    "pushback@dagger": [
+      "Dagger_Pushback"
+    ],
+    "pushback@sword_1h": [
+      "Sword1H_Pushback"
+    ],
+    "pushback@sword_2h": [
+      "TwoHand_Pushback"
+    ],
+    "rage_fist": [
+      "Hum_Rage_Fist"
+    ],
+    "rage_roar": [
+      "Hum_Rage_Roar"
+    ],
+    "resume_chase": [
+      "Hum_Resume_Chase_01"
+    ],
+    "return_patrol": [
+      "Hum_Patrol_Walk_01",
+      "Hum_Patrol_Walk_02"
+    ],
+    "search_look": [
+      "Hum_Search_01",
+      "Hum_Search_02",
+      "Hum_Search_03"
+    ],
+    "spot_enemy": [
+      "Hum_Spot_Enemy_01",
+      "Hum_Spot_Enemy_02"
+    ],
+    "squeeze": [
+      "Hum_Squeeze_Side"
+    ],
+    "stagger": [
+      "Sword1H_Stagger_01",
+      "Sword1H_Stagger_02"
+    ],
+    "stagger@axe": [
+      "Axe_Stagger_01",
+      "Axe_Stagger_02"
+    ],
+    "stagger@crossbow": [
+      "Crossbow_Stagger_01",
+      "Crossbow_Stagger_02"
+    ],
+    "stagger@dagger": [
+      "Dagger_Stagger_01",
+      "Dagger_Stagger_02"
+    ],
+    "stagger@sword_1h": [
+      "Sword1H_Stagger_01",
+      "Sword1H_Stagger_02"
+    ],
+    "stagger@sword_2h": [
+      "TwoHand_Stagger_01",
+      "TwoHand_Stagger_02"
+    ],
+    "stance_aggressive": [
+      "Sword1H_Stance_Aggressive_01",
+      "Sword1H_Stance_Aggressive_02"
+    ],
+    "stance_aggressive@axe": [
+      "Axe_Stance_Aggressive_01",
+      "Axe_Stance_Aggressive_02"
+    ],
+    "stance_aggressive@crossbow": [
+      "Crossbow_Stance_Aggressive_01",
+      "Crossbow_Stance_Aggressive_02"
+    ],
+    "stance_aggressive@dagger": [
+      "Dagger_Stance_Aggressive_01",
+      "Dagger_Stance_Aggressive_02"
+    ],
+    "stance_aggressive@sword_1h": [
+      "Sword1H_Stance_Aggressive_01",
+      "Sword1H_Stance_Aggressive_02"
+    ],
+    "stance_aggressive@sword_2h": [
+      "TwoHand_Stance_Aggressive_01",
+      "TwoHand_Stance_Aggressive_02"
+    ],
+    "stance_defensive": [
+      "Sword1H_Stance_Defensive_01",
+      "Sword1H_Stance_Defensive_02"
+    ],
+    "stance_defensive@axe": [
+      "Axe_Stance_Defensive_01",
+      "Axe_Stance_Defensive_02"
+    ],
+    "stance_defensive@crossbow": [
+      "Crossbow_Stance_Defensive_01",
+      "Crossbow_Stance_Defensive_02"
+    ],
+    "stance_defensive@dagger": [
+      "Dagger_Stance_Defensive_01",
+      "Dagger_Stance_Defensive_02"
+    ],
+    "stance_defensive@sword_1h": [
+      "Sword1H_Stance_Defensive_01",
+      "Sword1H_Stance_Defensive_02"
+    ],
+    "stance_defensive@sword_2h": [
+      "TwoHand_Stance_Defensive_01",
+      "TwoHand_Stance_Defensive_02"
+    ],
+    "stance_switch": [
+      "Sword1H_Stance_Switch"
+    ],
+    "stance_switch@axe": [
+      "Axe_Stance_Switch"
+    ],
+    "stance_switch@crossbow": [
+      "Crossbow_Stance_Switch"
+    ],
+    "stance_switch@dagger": [
+      "Dagger_Stance_Switch"
+    ],
+    "stance_switch@sword_1h": [
+      "Sword1H_Stance_Switch"
+    ],
+    "stance_switch@sword_2h": [
+      "TwoHand_Stance_Switch"
+    ],
+    "stop_listen": [
+      "Hum_Stop_Listen_01",
+      "Hum_Stop_Listen_02"
+    ],
+    "strafe_left": [
+      "Sword1H_Strafe_L"
+    ],
+    "strafe_left@axe": [
+      "Axe_Strafe_L"
+    ],
+    "strafe_left@crossbow": [
+      "Crossbow_Strafe_L"
+    ],
+    "strafe_left@dagger": [
+      "Dagger_Strafe_L"
+    ],
+    "strafe_left@sword_1h": [
+      "Sword1H_Strafe_L"
+    ],
+    "strafe_left@sword_2h": [
+      "TwoHand_Strafe_L"
+    ],
+    "strafe_right": [
+      "Sword1H_Strafe_R"
+    ],
+    "strafe_right@axe": [
+      "Axe_Strafe_R"
+    ],
+    "strafe_right@crossbow": [
+      "Crossbow_Strafe_R"
+    ],
+    "strafe_right@dagger": [
+      "Dagger_Strafe_R"
+    ],
+    "strafe_right@sword_1h": [
+      "Sword1H_Strafe_R"
+    ],
+    "strafe_right@sword_2h": [
+      "TwoHand_Strafe_R"
+    ],
+    "stun_loop": [
+      "Sword1H_Stunned"
+    ],
+    "stun_loop@axe": [
+      "Axe_Stunned"
+    ],
+    "stun_loop@crossbow": [
+      "Crossbow_Stunned"
+    ],
+    "stun_loop@dagger": [
+      "Dagger_Stunned"
+    ],
+    "stun_loop@sword_1h": [
+      "Sword1H_Stunned"
+    ],
+    "stun_loop@sword_2h": [
+      "TwoHand_Stunned"
+    ],
+    "stun_recover": [
+      "Sword1H_Stun_Recover"
+    ],
+    "stun_recover@axe": [
+      "Axe_Stun_Recover"
+    ],
+    "stun_recover@crossbow": [
+      "Crossbow_Stun_Recover"
+    ],
+    "stun_recover@dagger": [
+      "Dagger_Stun_Recover"
+    ],
+    "stun_recover@sword_1h": [
+      "Sword1H_Stun_Recover"
+    ],
+    "stun_recover@sword_2h": [
+      "TwoHand_Stun_Recover"
+    ],
+    "taunt": [
+      "Sword1H_Taunt_01",
+      "Sword1H_Taunt_02",
+      "Sword1H_Taunt_03"
+    ],
+    "taunt@axe": [
+      "Axe_Taunt_01",
+      "Axe_Taunt_02",
+      "Axe_Taunt_03"
+    ],
+    "taunt@crossbow": [
+      "Crossbow_Taunt_01",
+      "Crossbow_Taunt_02",
+      "Crossbow_Taunt_03"
+    ],
+    "taunt@dagger": [
+      "Dagger_Taunt_01",
+      "Dagger_Taunt_02",
+      "Dagger_Taunt_03"
+    ],
+    "taunt@sword_1h": [
+      "Sword1H_Taunt_01",
+      "Sword1H_Taunt_02",
+      "Sword1H_Taunt_03"
+    ],
+    "taunt@sword_2h": [
+      "TwoHand_Taunt_01",
+      "TwoHand_Taunt_02",
+      "TwoHand_Taunt_03"
+    ],
+    "tired_idle": [
+      "Hum_Tired_Idle"
+    ],
+    "tired_walk": [
+      "Hum_Tired_Walk"
+    ],
+    "track_ground": [
+      "Hum_Track_Ground_01",
+      "Hum_Track_Ground_02"
+    ],
+    "turn_left": [
+      "Hum_Turn_L90"
+    ],
+    "turn_right": [
+      "Hum_Turn_R90"
+    ],
+    "vault_low": [
+      "Hum_Vault_Low"
+    ],
+    "wait_ready": [
+      "Sword1H_Wait_Ready_01",
+      "Sword1H_Wait_Ready_02"
+    ],
+    "wait_ready@axe": [
+      "Axe_Wait_Ready_01",
+      "Axe_Wait_Ready_02"
+    ],
+    "wait_ready@crossbow": [
+      "Crossbow_Wait_Ready_01",
+      "Crossbow_Wait_Ready_02"
+    ],
+    "wait_ready@dagger": [
+      "Dagger_Wait_Ready_01",
+      "Dagger_Wait_Ready_02"
+    ],
+    "wait_ready@sword_1h": [
+      "Sword1H_Wait_Ready_01",
+      "Sword1H_Wait_Ready_02"
+    ],
+    "wait_ready@sword_2h": [
+      "TwoHand_Wait_Ready_01",
+      "TwoHand_Wait_Ready_02"
+    ],
+    "walk_back": [
+      "Sword1H_Walk_Back"
+    ],
+    "walk_back@axe": [
+      "Axe_Walk_Back"
+    ],
+    "walk_back@crossbow": [
+      "Crossbow_Walk_Back"
+    ],
+    "walk_back@dagger": [
+      "Dagger_Walk_Back"
+    ],
+    "walk_back@sword_1h": [
+      "Sword1H_Walk_Back"
+    ],
+    "walk_back@sword_2h": [
+      "TwoHand_Walk_Back"
+    ],
+    "walk_cautious": [
+      "Sword1H_Walk_Cautious_01",
+      "Sword1H_Walk_Cautious_02"
+    ],
+    "walk_cautious@axe": [
+      "Axe_Walk_Cautious_01",
+      "Axe_Walk_Cautious_02"
+    ],
+    "walk_cautious@crossbow": [
+      "Crossbow_Walk_Cautious_01",
+      "Crossbow_Walk_Cautious_02"
+    ],
+    "walk_cautious@dagger": [
+      "Dagger_Walk_Cautious_01",
+      "Dagger_Walk_Cautious_02"
+    ],
+    "walk_cautious@sword_1h": [
+      "Sword1H_Walk_Cautious_01",
+      "Sword1H_Walk_Cautious_02"
+    ],
+    "walk_cautious@sword_2h": [
+      "TwoHand_Walk_Cautious_01",
+      "TwoHand_Walk_Cautious_02"
+    ],
+    "walk_patrol": [
+      "Hum_Patrol_Walk_01",
+      "Hum_Patrol_Walk_02"
+    ]
+  },
+  "behaviour_meta": {
+    "Axe_Attack_Charge": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "commit": 0.6667,
+        "hit": 0.8333,
+        "recover": 1.5,
+        "step_l": 0.3333,
+        "step_r": 0.5833
+      },
+      "root_travel": 1.6,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "axe"
+    },
+    "Axe_Attack_Feint": {
+      "loop": false,
+      "length": 1.2917,
+      "events": {
+        "release": 0.4167,
+        "feint": 0.5833,
+        "recover": 0.9583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "axe"
+    },
+    "Axe_Attack_Finisher": {
+      "loop": false,
+      "length": 2.5833,
+      "events": {
+        "commit": 0.5417,
+        "hit": 0.875,
+        "recover": 2.2917,
+        "release": 1.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "axe"
+    },
+    "Axe_Attack_Interrupted": {
+      "loop": false,
+      "length": 1.2083,
+      "events": {
+        "impact": 0.0,
+        "step_r": 0.4167,
+        "recover": 0.9583
+      },
+      "root_travel": 0.15,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "attack_contact",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": -1,
+      "weapon": "axe"
+    },
+    "Axe_Attack_Jump": {
+      "loop": false,
+      "length": 2.0417,
+      "events": {
+        "commit": 0.4167,
+        "hit": 0.9583,
+        "recover": 1.625,
+        "impact": 0.9583,
+        "step_l": 0.9583
+      },
+      "root_travel": 1.2,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "axe"
+    },
+    "Axe_Attack_Slam": {
+      "loop": false,
+      "length": 2.1667,
+      "events": {
+        "commit": 0.6667,
+        "hit": 0.875,
+        "recover": 1.8333,
+        "impact": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "axe"
+    },
+    "Axe_Attack_Special": {
+      "loop": false,
+      "length": 2.1667,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.3333,
+        "recover": 1.8333,
+        "hit2": 0.9583,
+        "impact": 0.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "special_ready",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "axe"
+    },
+    "Axe_Attack_Spin": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "commit": 0.375,
+        "hit": 0.9167,
+        "recover": 1.4583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "axe"
+    },
+    "Axe_Attack_Whiff_Recover": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "commit": 0.375,
+        "hit": 0.5417,
+        "recover": 1.5,
+        "step_r": 1.0417
+      },
+      "root_travel": 0.21,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "axe"
+    },
+    "Axe_Balance_Recover": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "step_r": 0.7083,
+        "recover": 1.2917
+      },
+      "root_travel": 0.09,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 1,
+      "weapon": "axe"
+    },
+    "Axe_Charge_Windup": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "release": 1.5,
+        "commit": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "run",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Combat_Enter_01": {
+      "loop": false,
+      "length": 0.875,
+      "events": {
+        "recover": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Combat_Enter_02": {
+      "loop": false,
+      "length": 1.625,
+      "events": {
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Combat_Exit": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Confident_Twirl": {
+      "loop": false,
+      "length": 2.0417,
+      "events": {
+        "recover": 1.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Counter_Attack": {
+      "loop": false,
+      "length": 1.2083,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.3333,
+        "recover": 0.9583
+      },
+      "root_travel": 0.06,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "axe"
+    },
+    "Axe_Draw_TPP": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "grab": 0.5,
+        "release": 0.9167,
+        "recover": 1.2917
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "axe"
+    },
+    "Axe_Getup_Back": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "rise": 0.625,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_back",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "axe"
+    },
+    "Axe_Getup_Front": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "rise": 0.9167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_front",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "axe"
+    },
+    "Axe_Guard_Cover_01": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "axe"
+    },
+    "Axe_Guard_Cover_02": {
+      "loop": false,
+      "length": 1.2083,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Hit_Back": {
+      "loop": false,
+      "length": 0.5833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.2083,
+        "recover": 0.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Hit_Heavy_01": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "axe",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Axe_Hit_Heavy_02": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "axe",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Axe_Hit_Light_01": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "axe",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Axe_Hit_Light_02": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "axe",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Axe_Hit_Light_Left": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Hit_Light_Right": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Holster_TPP": {
+      "loop": false,
+      "length": 1.625,
+      "events": {
+        "release": 0.8333,
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm_unarmed",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "axe"
+    },
+    "Axe_Intimidate_01": {
+      "loop": false,
+      "length": 2.7083,
+      "events": {
+        "release": 0.875,
+        "recover": 2.375
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Intimidate_02": {
+      "loop": false,
+      "length": 2.5833,
+      "events": {
+        "release": 0.75,
+        "recover": 2.2917
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Kneel_Hit": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.4167,
+        "rise": 1.25,
+        "recover": 1.7917
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Knockback": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.5833,
+        "recover": 1.25
+      },
+      "root_travel": 1.5,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "root_dir": -1,
+      "weapon": "axe"
+    },
+    "Axe_Knockdown_Back": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.75,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "weapon": "axe"
+    },
+    "Axe_Knockdown_Front": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.7083,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_front",
+      "family": "floor",
+      "weapon": "axe"
+    },
+    "Axe_Pain_01": {
+      "loop": false,
+      "length": 1.9167,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "axe"
+    },
+    "Axe_Pain_02": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.7083
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "axe"
+    },
+    "Axe_Power_Windup": {
+      "loop": false,
+      "length": 1.625,
+      "events": {
+        "release": 1.625,
+        "commit": 1.2083
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "special_ready",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Pushback": {
+      "loop": false,
+      "length": 1.125,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.375,
+        "step_l": 0.625,
+        "recover": 0.9583
+      },
+      "root_travel": 0.7,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "axe"
+    },
+    "Axe_Stagger_01": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.3333,
+        "step_l": 0.5833,
+        "recover": 1.125
+      },
+      "root_travel": 0.28,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "axe"
+    },
+    "Axe_Stagger_02": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.375,
+        "step_r": 0.625,
+        "recover": 1.0
+      },
+      "root_travel": 0.16,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 0,
+      "root_vector": [
+        -0.16,
+        0.0,
+        0.02
+      ],
+      "weapon": "axe"
+    },
+    "Axe_Stance_Aggressive_01": {
+      "loop": true,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Stance_Aggressive_02": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Stance_Defensive_01": {
+      "loop": true,
+      "length": 2.5,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Stance_Defensive_02": {
+      "loop": true,
+      "length": 2.3333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Stance_Switch": {
+      "loop": false,
+      "length": 1.2917,
+      "events": {
+        "recover": 0.9583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Strafe_L": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "left",
+      "weapon": "axe"
+    },
+    "Axe_Strafe_R": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "right",
+      "weapon": "axe"
+    },
+    "Axe_Stun_Recover": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "recover": 1.125
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Stunned": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "stun",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Taunt_01": {
+      "loop": false,
+      "length": 2.375,
+      "events": {
+        "recover": 2.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "axe"
+    },
+    "Axe_Taunt_02": {
+      "loop": false,
+      "length": 2.0417,
+      "events": {
+        "impact": 0.5417,
+        "recover": 1.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Taunt_03": {
+      "loop": false,
+      "length": 2.2917,
+      "events": {
+        "recover": 2.0417
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "axe"
+    },
+    "Axe_Wait_Ready_01": {
+      "loop": true,
+      "length": 1.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Wait_Ready_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Walk_Back": {
+      "loop": true,
+      "length": 1.3333,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.398,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "back",
+      "weapon": "axe"
+    },
+    "Axe_Walk_Cautious_01": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.404,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Axe_Walk_Cautious_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.539,
+      "cycles": 2,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "axe"
+    },
+    "Crossbow_Balance_Recover": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "step_r": 0.625,
+        "recover": 1.125
+      },
+      "root_travel": 0.09,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 1,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Combat_Enter_01": {
+      "loop": false,
+      "length": 0.6667,
+      "events": {
+        "recover": 0.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Combat_Enter_02": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Combat_Exit": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "recover": 0.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Draw_TPP": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "grab": 0.375,
+        "release": 0.7083,
+        "recover": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Getup_Back": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "rise": 0.625,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_back",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Getup_Front": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "rise": 0.9167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_front",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Guard_Cover_01": {
+      "loop": false,
+      "length": 0.8333,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Guard_Cover_02": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Hit_Back": {
+      "loop": false,
+      "length": 0.5833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.2083,
+        "recover": 0.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Hit_Heavy_01": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "crossbow",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Crossbow_Hit_Heavy_02": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "crossbow",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Crossbow_Hit_Light_01": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "crossbow",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Crossbow_Hit_Light_02": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "crossbow",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Crossbow_Hit_Light_Left": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Hit_Light_Right": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Holster_TPP": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "release": 0.625,
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm_unarmed",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Intimidate_01": {
+      "loop": false,
+      "length": 2.0833,
+      "events": {
+        "release": 0.6667,
+        "recover": 1.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Intimidate_02": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "release": 0.5833,
+        "recover": 1.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Kneel_Hit": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.375,
+        "rise": 1.0833,
+        "recover": 1.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Knockback": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.5833,
+        "recover": 1.25
+      },
+      "root_travel": 1.5,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "root_dir": -1,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Knockdown_Back": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.75,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Knockdown_Front": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.7083,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_front",
+      "family": "floor",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Pain_01": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Pain_02": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Pushback": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.3333,
+        "step_l": 0.5417,
+        "recover": 0.8333
+      },
+      "root_travel": 0.7,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stagger_01": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.2917,
+        "step_l": 0.5,
+        "recover": 1.0
+      },
+      "root_travel": 0.28,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stagger_02": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.3333,
+        "step_r": 0.5417,
+        "recover": 0.875
+      },
+      "root_travel": 0.16,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 0,
+      "root_vector": [
+        -0.16,
+        0.0,
+        0.02
+      ],
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stance_Aggressive_01": {
+      "loop": true,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stance_Aggressive_02": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stance_Defensive_01": {
+      "loop": true,
+      "length": 2.5,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stance_Defensive_02": {
+      "loop": true,
+      "length": 2.3333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stance_Switch": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "recover": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Strafe_L": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "left",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Strafe_R": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "right",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stun_Recover": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "recover": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Stunned": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "stun",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Taunt_01": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "recover": 1.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Taunt_02": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "impact": 0.4167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Taunt_03": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "recover": 1.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "crossbow"
+    },
+    "Crossbow_Wait_Ready_01": {
+      "loop": true,
+      "length": 1.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Wait_Ready_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Walk_Back": {
+      "loop": true,
+      "length": 1.3333,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.398,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "back",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Walk_Cautious_01": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.404,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Crossbow_Walk_Cautious_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.539,
+      "cycles": 2,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "crossbow"
+    },
+    "Dagger_Attack_Charge": {
+      "loop": false,
+      "length": 1.125,
+      "events": {
+        "commit": 0.3333,
+        "hit": 0.5,
+        "recover": 0.9167,
+        "step_l": 0.2083,
+        "step_r": 0.375
+      },
+      "root_travel": 1.6,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Feint": {
+      "loop": false,
+      "length": 0.7917,
+      "events": {
+        "release": 0.25,
+        "feint": 0.375,
+        "recover": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Finisher": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "commit": 0.3333,
+        "hit": 0.5417,
+        "recover": 1.4167,
+        "release": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Interrupted": {
+      "loop": false,
+      "length": 0.75,
+      "events": {
+        "impact": 0.0,
+        "step_r": 0.25,
+        "recover": 0.5833
+      },
+      "root_travel": 0.15,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "attack_contact",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": -1,
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Jump": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "commit": 0.25,
+        "hit": 0.5833,
+        "recover": 1.0,
+        "impact": 0.5833,
+        "step_l": 0.5833
+      },
+      "root_travel": 1.2,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Slam": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "commit": 0.4167,
+        "hit": 0.5417,
+        "recover": 1.125,
+        "impact": 0.5417
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Special": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.2083,
+        "recover": 1.125,
+        "hit2": 0.5833,
+        "impact": 0.2083
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "special_ready",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Spin": {
+      "loop": false,
+      "length": 1.0417,
+      "events": {
+        "commit": 0.25,
+        "hit": 0.5833,
+        "recover": 0.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "dagger"
+    },
+    "Dagger_Attack_Whiff_Recover": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "commit": 0.1667,
+        "hit": 0.3333,
+        "recover": 0.9167,
+        "step_r": 0.625
+      },
+      "root_travel": 0.21,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "dagger"
+    },
+    "Dagger_Balance_Recover": {
+      "loop": false,
+      "length": 1.125,
+      "events": {
+        "step_r": 0.5417,
+        "recover": 1.0
+      },
+      "root_travel": 0.09,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 1,
+      "weapon": "dagger"
+    },
+    "Dagger_Charge_Windup": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "release": 0.9167,
+        "commit": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "run",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Combat_Enter_01": {
+      "loop": false,
+      "length": 0.5417,
+      "events": {
+        "recover": 0.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Combat_Enter_02": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "recover": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Combat_Exit": {
+      "loop": false,
+      "length": 0.875,
+      "events": {
+        "recover": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Confident_Twirl": {
+      "loop": false,
+      "length": 1.2083,
+      "events": {
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Counter_Attack": {
+      "loop": false,
+      "length": 0.75,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.2083,
+        "recover": 0.5833
+      },
+      "root_travel": 0.06,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "dagger"
+    },
+    "Dagger_Draw_TPP": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "grab": 0.2917,
+        "release": 0.5833,
+        "recover": 0.7917
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Getup_Back": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "rise": 0.625,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_back",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "dagger"
+    },
+    "Dagger_Getup_Front": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "rise": 0.9167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_front",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "dagger"
+    },
+    "Dagger_Guard_Cover_01": {
+      "loop": false,
+      "length": 0.6667,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.4583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Guard_Cover_02": {
+      "loop": false,
+      "length": 0.75,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.5417
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Hit_Back": {
+      "loop": false,
+      "length": 0.5833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.2083,
+        "recover": 0.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Hit_Heavy_01": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "dagger",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Dagger_Hit_Heavy_02": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "dagger",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Dagger_Hit_Light_01": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "dagger",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Dagger_Hit_Light_02": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "dagger",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Dagger_Hit_Light_Left": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Hit_Light_Right": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Holster_TPP": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "release": 0.5,
+        "recover": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm_unarmed",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Intimidate_01": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "release": 0.5417,
+        "recover": 1.4583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Intimidate_02": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "release": 0.4583,
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Kneel_Hit": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.3333,
+        "rise": 0.9583,
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Knockback": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.5833,
+        "recover": 1.25
+      },
+      "root_travel": 1.5,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "root_dir": -1,
+      "weapon": "dagger"
+    },
+    "Dagger_Knockdown_Back": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.75,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "weapon": "dagger"
+    },
+    "Dagger_Knockdown_Front": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.7083,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_front",
+      "family": "floor",
+      "weapon": "dagger"
+    },
+    "Dagger_Pain_01": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Pain_02": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Power_Windup": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "release": 1.0,
+        "commit": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "special_ready",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Pushback": {
+      "loop": false,
+      "length": 0.875,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.2917,
+        "step_l": 0.5,
+        "recover": 0.75
+      },
+      "root_travel": 0.7,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "dagger"
+    },
+    "Dagger_Stagger_01": {
+      "loop": false,
+      "length": 1.0417,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.25,
+        "step_l": 0.4583,
+        "recover": 0.875
+      },
+      "root_travel": 0.28,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "dagger"
+    },
+    "Dagger_Stagger_02": {
+      "loop": false,
+      "length": 0.9583,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.2917,
+        "step_r": 0.5,
+        "recover": 0.7917
+      },
+      "root_travel": 0.16,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 0,
+      "root_vector": [
+        -0.16,
+        0.0,
+        0.02
+      ],
+      "weapon": "dagger"
+    },
+    "Dagger_Stance_Aggressive_01": {
+      "loop": true,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Stance_Aggressive_02": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Stance_Defensive_01": {
+      "loop": true,
+      "length": 2.5,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Stance_Defensive_02": {
+      "loop": true,
+      "length": 2.3333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Stance_Switch": {
+      "loop": false,
+      "length": 0.7917,
+      "events": {
+        "recover": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Strafe_L": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "left",
+      "weapon": "dagger"
+    },
+    "Dagger_Strafe_R": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "right",
+      "weapon": "dagger"
+    },
+    "Dagger_Stun_Recover": {
+      "loop": false,
+      "length": 1.125,
+      "events": {
+        "recover": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Stunned": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "stun",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Taunt_01": {
+      "loop": false,
+      "length": 1.4583,
+      "events": {
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Taunt_02": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "impact": 0.3333,
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Taunt_03": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "dagger"
+    },
+    "Dagger_Wait_Ready_01": {
+      "loop": true,
+      "length": 1.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Wait_Ready_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Walk_Back": {
+      "loop": true,
+      "length": 1.3333,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.398,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "back",
+      "weapon": "dagger"
+    },
+    "Dagger_Walk_Cautious_01": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.404,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Dagger_Walk_Cautious_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.539,
+      "cycles": 2,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "dagger"
+    },
+    "Death_Back": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "still": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "guard",
+      "pose_out": "dead_back",
+      "family": "floor",
+      "twitch": "Hum_Death_Twitch_Back"
+    },
+    "Death_Forward": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "still": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "guard",
+      "pose_out": "dead_forward",
+      "family": "floor",
+      "twitch": "Hum_Death_Twitch_Forward"
+    },
+    "Death_Side": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "still": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "guard",
+      "pose_out": "dead_side",
+      "family": "floor",
+      "twitch": "Hum_Death_Twitch_Side"
+    },
+    "Hum_Arrogant_01": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "release": 0.6667,
+        "recover": 1.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Arrogant_02": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "recover": 1.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Call_Allies": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "release": 0.4167,
+        "recover": 1.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Climb_Up": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "commit": 0.0,
+        "rise": 0.8333,
+        "recover": 1.6667
+      },
+      "root_travel": 0.7,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "root_dir": 1,
+      "root_rise": 1.2,
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Death_Knees_Fall": {
+      "loop": false,
+      "length": 3.0833,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.5833,
+        "release": 1.25,
+        "still": 2.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "dead_side",
+      "family": "floor",
+      "twitch": "Hum_Death_Twitch_Side",
+      "weapon": "any"
+    },
+    "Hum_Death_Stagger_Fall_01": {
+      "loop": false,
+      "length": 2.5,
+      "events": {
+        "commit": 0.0,
+        "impact": 1.7917,
+        "still": 2.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "dead_back",
+      "family": "floor",
+      "twitch": "Hum_Death_Twitch_Back",
+      "weapon": "any"
+    },
+    "Hum_Death_Stagger_Fall_02": {
+      "loop": false,
+      "length": 2.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 1.625,
+        "still": 2.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "dead_front",
+      "family": "floor",
+      "twitch": "Hum_Death_Twitch_Forward",
+      "weapon": "any"
+    },
+    "Hum_Death_Twitch_Back": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "still": 0.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "dead_back",
+      "pose_out": "dead_back",
+      "family": "floor",
+      "follows": [
+        "Death_Back",
+        "Hum_Death_Stagger_Fall_01"
+      ],
+      "weapon": "any"
+    },
+    "Hum_Death_Twitch_Forward": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "still": 0.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "dead_forward",
+      "pose_out": "dead_forward",
+      "family": "floor",
+      "follows": [
+        "Death_Forward",
+        "Hum_Death_Stagger_Fall_02"
+      ],
+      "weapon": "any"
+    },
+    "Hum_Death_Twitch_Side": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "still": 0.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "dead_side",
+      "pose_out": "dead_side",
+      "family": "floor",
+      "follows": [
+        "Death_Side",
+        "Hum_Death_Knees_Fall"
+      ],
+      "weapon": "any"
+    },
+    "Hum_Drop_Item": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "release": 0.4583,
+        "recover": 0.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm_holding",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Fear_Backpedal": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "fear",
+      "pose_out": "fear",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Fear_Cower": {
+      "loop": false,
+      "length": 2.6667,
+      "events": {
+        "commit": 0.0,
+        "recover": 2.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Greet": {
+      "loop": false,
+      "length": 1.9167,
+      "events": {
+        "recover": 1.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Calm_01": {
+      "loop": true,
+      "length": 5.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Calm_02": {
+      "loop": true,
+      "length": 5.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm_belt",
+      "pose_out": "calm_belt",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Doze": {
+      "loop": true,
+      "length": 5.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "doze",
+      "pose_out": "doze",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Doze_Wake": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "doze",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Dust_Off": {
+      "loop": false,
+      "length": 2.25,
+      "events": {
+        "recover": 2.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Fix_Gear_01": {
+      "loop": false,
+      "length": 1.9167,
+      "events": {
+        "recover": 1.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Fix_Gear_02": {
+      "loop": false,
+      "length": 2.25,
+      "events": {
+        "recover": 2.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Heavy_Breath": {
+      "loop": true,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm_tired",
+      "pose_out": "calm_tired",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Listen_Hold": {
+      "loop": true,
+      "length": 4.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm_listen",
+      "pose_out": "calm_listen",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Nervous": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm_tense",
+      "pose_out": "calm_tense",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Scratch": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "recover": 1.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Stretch": {
+      "loop": false,
+      "length": 2.75,
+      "events": {
+        "recover": 2.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Idle_Weight_Shift_01": {
+      "loop": false,
+      "length": 2.6667,
+      "events": {
+        "recover": 2.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Weight_Shift_02": {
+      "loop": false,
+      "length": 2.0833,
+      "events": {
+        "step_r": 0.75,
+        "recover": 1.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Idle_Yawn": {
+      "loop": false,
+      "length": 2.5,
+      "events": {
+        "recover": 2.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Jump_Down": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "commit": 0.2083,
+        "impact": 0.7083,
+        "recover": 1.0833
+      },
+      "root_travel": 0.8,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "root_dir": 1,
+      "root_drop": true,
+      "weapon": "any"
+    },
+    "Hum_Kick": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "commit": 0.125,
+        "hit": 0.3333,
+        "recover": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "any",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Look_Around_01": {
+      "loop": false,
+      "length": 4.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Look_Around_02": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Look_Around_03": {
+      "loop": false,
+      "length": 2.9167,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Lost_Target_01": {
+      "loop": false,
+      "length": 2.4167,
+      "events": {
+        "recover": 2.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Lost_Target_02": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "impact": 0.375,
+        "recover": 1.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Notice_01": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0833,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Notice_02": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0833,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Pain_Walk": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.43,
+      "pose_in": "pain",
+      "pose_out": "pain",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Patrol_Walk_01": {
+      "loop": true,
+      "length": 1.0,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 1.133,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Patrol_Walk_02": {
+      "loop": true,
+      "length": 2.1667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.5417
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.893,
+      "cycles": 2,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Pickup_Ground": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "grab": 0.625,
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm_holding",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Point": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "release": 0.5,
+        "recover": 1.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Rage_Fist": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "recover": 1.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Rage_Roar": {
+      "loop": false,
+      "length": 2.1667,
+      "events": {
+        "release": 0.5833,
+        "recover": 1.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Resume_Chase_01": {
+      "loop": false,
+      "length": 0.75,
+      "events": {
+        "commit": 0.1667,
+        "recover": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "run",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Search_01": {
+      "loop": false,
+      "length": 2.25,
+      "events": {
+        "recover": 1.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Search_02": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "recover": 1.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Search_03": {
+      "loop": false,
+      "length": 2.5,
+      "events": {
+        "recover": 2.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Spot_Enemy_01": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "commit": 0.0833,
+        "recover": 0.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Spot_Enemy_02": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.125,
+        "recover": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Squeeze_Side": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "squeeze",
+      "pose_out": "squeeze",
+      "family": "calm",
+      "speed": 0.235,
+      "left_hand_free": true,
+      "note": "ruch w lewo względem postaci: tułów obrócony o 70° w lewo, AI ustawia kapsułę przodem do szczeliny",
+      "weapon": "any"
+    },
+    "Hum_Stop_Listen_01": {
+      "loop": false,
+      "length": 2.9167,
+      "events": {
+        "recover": 2.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": true,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Stop_Listen_02": {
+      "loop": false,
+      "length": 2.75,
+      "events": {
+        "recover": 2.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Tired_Idle": {
+      "loop": true,
+      "length": 1.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "tired",
+      "pose_out": "tired",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Tired_Walk": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.5,
+      "cycles": 2,
+      "pose_in": "tired",
+      "pose_out": "tired",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Track_Ground_01": {
+      "loop": false,
+      "length": 2.6667,
+      "events": {
+        "recover": 2.4167,
+        "rise": 2.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Hum_Track_Ground_02": {
+      "loop": false,
+      "length": 2.25,
+      "events": {
+        "recover": 2.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Turn_L90": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "step_l": 0.25,
+        "step_r": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "root_turn_deg": -90.0,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Turn_R90": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "step_l": 0.5833,
+        "step_r": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "root_turn_deg": 90.0,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "weapon": "any"
+    },
+    "Hum_Vault_Low": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.7917,
+        "recover": 1.0833
+      },
+      "root_travel": 1.6,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "calm",
+      "family": "calm",
+      "root_dir": 1,
+      "left_hand_free": true,
+      "weapon": "any"
+    },
+    "Interact": {
+      "loop": false,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "any",
+      "pose_out": "any",
+      "family": "ual",
+      "left_hand_free": true,
+      "note": "klip UAL; zdarzenia nieustalone - TODO(blocker: B32)"
+    },
+    "PickUp_Table": {
+      "loop": false,
+      "length": 0.8333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "any",
+      "pose_out": "any",
+      "family": "ual",
+      "left_hand_free": true,
+      "note": "klip UAL; zdarzenia nieustalone - TODO(blocker: B32)"
+    },
+    "Push": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "any",
+      "pose_out": "any",
+      "family": "ual",
+      "left_hand_free": true,
+      "note": "klip UAL; zdarzenia nieustalone - TODO(blocker: B32)"
+    },
+    "Sword1H_Attack_Charge": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.4583,
+        "hit": 0.625,
+        "recover": 1.1667,
+        "step_l": 0.25,
+        "step_r": 0.4583
+      },
+      "root_travel": 1.6,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Feint": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "release": 0.3333,
+        "feint": 0.4583,
+        "recover": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Finisher": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "commit": 0.4167,
+        "hit": 0.6667,
+        "recover": 1.75,
+        "release": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Interrupted": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "impact": 0.0,
+        "step_r": 0.3333,
+        "recover": 0.75
+      },
+      "root_travel": 0.15,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "attack_contact",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": -1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Jump": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "commit": 0.3333,
+        "hit": 0.75,
+        "recover": 1.25,
+        "impact": 0.75,
+        "step_l": 0.75
+      },
+      "root_travel": 1.2,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Slam": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "commit": 0.5,
+        "hit": 0.6667,
+        "recover": 1.4167,
+        "impact": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Special": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.25,
+        "recover": 1.4167,
+        "hit2": 0.75,
+        "impact": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "special_ready",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Spin": {
+      "loop": false,
+      "length": 1.2917,
+      "events": {
+        "commit": 0.2917,
+        "hit": 0.7083,
+        "recover": 1.125
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Attack_Whiff_Recover": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "commit": 0.25,
+        "hit": 0.4167,
+        "recover": 1.1667,
+        "step_r": 0.7917
+      },
+      "root_travel": 0.21,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Balance_Recover": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "step_r": 0.625,
+        "recover": 1.125
+      },
+      "root_travel": 0.09,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Charge_Windup": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "release": 1.1667,
+        "commit": 0.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "run",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Combat_Enter_01": {
+      "loop": false,
+      "length": 0.6667,
+      "events": {
+        "recover": 0.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Combat_Enter_02": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Combat_Exit": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "recover": 0.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Confident_Twirl": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Counter_Attack": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.25,
+        "recover": 0.75
+      },
+      "root_travel": 0.06,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Draw_TPP": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "grab": 0.375,
+        "release": 0.7083,
+        "recover": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Getup_Back": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "rise": 0.625,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_back",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Getup_Front": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "rise": 0.9167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_front",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Guard_Cover_01": {
+      "loop": false,
+      "length": 0.8333,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Guard_Cover_02": {
+      "loop": false,
+      "length": 0.9167,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Hit_Back": {
+      "loop": false,
+      "length": 0.5833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.2083,
+        "recover": 0.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Hit_Heavy_01": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_1h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Sword1H_Hit_Heavy_02": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_1h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Sword1H_Hit_Light_01": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_1h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Sword1H_Hit_Light_02": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_1h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "Sword1H_Hit_Light_Left": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Hit_Light_Right": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Holster_TPP": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "release": 0.625,
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm_unarmed",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Intimidate_01": {
+      "loop": false,
+      "length": 2.0833,
+      "events": {
+        "release": 0.6667,
+        "recover": 1.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Intimidate_02": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "release": 0.5833,
+        "recover": 1.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Kneel_Hit": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.375,
+        "rise": 1.0833,
+        "recover": 1.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Knockback": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.5833,
+        "recover": 1.25
+      },
+      "root_travel": 1.5,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "root_dir": -1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Knockdown_Back": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.75,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Knockdown_Front": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.7083,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_front",
+      "family": "floor",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Pain_01": {
+      "loop": false,
+      "length": 1.6667,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Pain_02": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Power_Windup": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "release": 1.25,
+        "commit": 0.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "special_ready",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Pushback": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.3333,
+        "step_l": 0.5417,
+        "recover": 0.8333
+      },
+      "root_travel": 0.7,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stagger_01": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.2917,
+        "step_l": 0.5,
+        "recover": 1.0
+      },
+      "root_travel": 0.28,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stagger_02": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.3333,
+        "step_r": 0.5417,
+        "recover": 0.875
+      },
+      "root_travel": 0.16,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 0,
+      "root_vector": [
+        -0.16,
+        0.0,
+        0.02
+      ],
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stance_Aggressive_01": {
+      "loop": true,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stance_Aggressive_02": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stance_Defensive_01": {
+      "loop": true,
+      "length": 2.5,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stance_Defensive_02": {
+      "loop": true,
+      "length": 2.3333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stance_Switch": {
+      "loop": false,
+      "length": 1.0,
+      "events": {
+        "recover": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Strafe_L": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "left",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Strafe_R": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "right",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stun_Recover": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "recover": 1.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Stunned": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "stun",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Taunt_01": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "recover": 1.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Taunt_02": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "impact": 0.4167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Taunt_03": {
+      "loop": false,
+      "length": 1.75,
+      "events": {
+        "recover": 1.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Wait_Ready_01": {
+      "loop": true,
+      "length": 1.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Wait_Ready_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Walk_Back": {
+      "loop": true,
+      "length": 1.3333,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.398,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "back",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Walk_Cautious_01": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.404,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "Sword1H_Walk_Cautious_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.539,
+      "cycles": 2,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_1h"
+    },
+    "TwoHand_Attack_Charge": {
+      "loop": false,
+      "length": 1.625,
+      "events": {
+        "commit": 0.5417,
+        "hit": 0.7083,
+        "recover": 1.3333,
+        "step_l": 0.2917,
+        "step_r": 0.5417
+      },
+      "root_travel": 1.6,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Feint": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "release": 0.375,
+        "feint": 0.5417,
+        "recover": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Finisher": {
+      "loop": false,
+      "length": 2.2917,
+      "events": {
+        "commit": 0.5,
+        "hit": 0.75,
+        "recover": 2.0,
+        "release": 1.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Interrupted": {
+      "loop": false,
+      "length": 1.0417,
+      "events": {
+        "impact": 0.0,
+        "step_r": 0.375,
+        "recover": 0.875
+      },
+      "root_travel": 0.15,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "attack_contact",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": -1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Jump": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "commit": 0.375,
+        "hit": 0.875,
+        "recover": 1.4167,
+        "impact": 0.875,
+        "step_l": 0.875
+      },
+      "root_travel": 1.2,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Slam": {
+      "loop": false,
+      "length": 1.9167,
+      "events": {
+        "commit": 0.5833,
+        "hit": 0.75,
+        "recover": 1.625,
+        "impact": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Special": {
+      "loop": false,
+      "length": 1.9167,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.2917,
+        "recover": 1.625,
+        "hit2": 0.875,
+        "impact": 0.2917
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "special_ready",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Spin": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.3333,
+        "hit": 0.8333,
+        "recover": 1.2917
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Attack_Whiff_Recover": {
+      "loop": false,
+      "length": 1.5417,
+      "events": {
+        "commit": 0.3333,
+        "hit": 0.5,
+        "recover": 1.3333,
+        "step_r": 0.9167
+      },
+      "root_travel": 0.21,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Balance_Recover": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "step_r": 0.6667,
+        "recover": 1.2083
+      },
+      "root_travel": 0.09,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Charge_Windup": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "release": 1.3333,
+        "commit": 0.9583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "run",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Combat_Enter_01": {
+      "loop": false,
+      "length": 0.75,
+      "events": {
+        "recover": 0.5833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Combat_Enter_02": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Combat_Exit": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "recover": 0.9583
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Confident_Twirl": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "recover": 1.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Counter_Attack": {
+      "loop": false,
+      "length": 1.0417,
+      "events": {
+        "commit": 0.0,
+        "hit": 0.2917,
+        "recover": 0.875
+      },
+      "root_travel": 0.06,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "attack",
+      "root_dir": 1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Draw_TPP": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "grab": 0.4167,
+        "release": 0.8333,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "calm",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Getup_Back": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "rise": 0.625,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_back",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Getup_Front": {
+      "loop": false,
+      "length": 1.5833,
+      "events": {
+        "rise": 0.9167,
+        "recover": 1.3333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "floor_front",
+      "pose_out": "guard",
+      "family": "floor",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Guard_Cover_01": {
+      "loop": false,
+      "length": 0.9583,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Guard_Cover_02": {
+      "loop": false,
+      "length": 1.0417,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Hit_Back": {
+      "loop": false,
+      "length": 0.5833,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.2083,
+        "recover": 0.4167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Hit_Heavy_01": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_2h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "TwoHand_Hit_Heavy_02": {
+      "loop": false,
+      "length": 0.7083,
+      "events": {
+        "recover": 0.5666
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_2h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "TwoHand_Hit_Light_01": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_2h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "TwoHand_Hit_Light_02": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "recover": 0.3
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "sword_2h",
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard"
+    },
+    "TwoHand_Hit_Light_Left": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Hit_Light_Right": {
+      "loop": false,
+      "length": 0.375,
+      "events": {
+        "commit": 0.0,
+        "recover": 0.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Holster_TPP": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "release": 0.7083,
+        "recover": 1.25
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "calm_unarmed",
+      "family": "guard",
+      "left_hand_free": false,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Intimidate_01": {
+      "loop": false,
+      "length": 2.375,
+      "events": {
+        "release": 0.75,
+        "recover": 2.125
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Intimidate_02": {
+      "loop": false,
+      "length": 2.2917,
+      "events": {
+        "release": 0.6667,
+        "recover": 2.0
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Kneel_Hit": {
+      "loop": false,
+      "length": 1.875,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.4167,
+        "rise": 1.1667,
+        "recover": 1.7083
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Knockback": {
+      "loop": false,
+      "length": 1.5,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.5833,
+        "recover": 1.25
+      },
+      "root_travel": 1.5,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "root_dir": -1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Knockdown_Back": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.75,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_back",
+      "family": "floor",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Knockdown_Front": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "commit": 0.0,
+        "impact": 0.7083,
+        "recover": 1.1667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "floor_front",
+      "family": "floor",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Pain_01": {
+      "loop": false,
+      "length": 1.7917,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.5
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Pain_02": {
+      "loop": false,
+      "length": 1.875,
+      "events": {
+        "commit": 0.0,
+        "recover": 1.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Power_Windup": {
+      "loop": false,
+      "length": 1.4167,
+      "events": {
+        "release": 1.4167,
+        "commit": 1.0417
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "special_ready",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Pushback": {
+      "loop": false,
+      "length": 1.0833,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.375,
+        "step_l": 0.5833,
+        "recover": 0.875
+      },
+      "root_travel": 0.7,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stagger_01": {
+      "loop": false,
+      "length": 1.25,
+      "events": {
+        "commit": 0.0,
+        "step_r": 0.3333,
+        "step_l": 0.5417,
+        "recover": 1.0833
+      },
+      "root_travel": 0.28,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": -1,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stagger_02": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "commit": 0.0,
+        "step_l": 0.375,
+        "step_r": 0.5833,
+        "recover": 0.9583
+      },
+      "root_travel": 0.16,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "root_dir": 0,
+      "root_vector": [
+        -0.16,
+        0.0,
+        0.02
+      ],
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stance_Aggressive_01": {
+      "loop": true,
+      "length": 2.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stance_Aggressive_02": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stance_Defensive_01": {
+      "loop": true,
+      "length": 2.5,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stance_Defensive_02": {
+      "loop": true,
+      "length": 2.3333,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard_defensive",
+      "pose_out": "guard_defensive",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stance_Switch": {
+      "loop": false,
+      "length": 1.1667,
+      "events": {
+        "recover": 0.875
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Strafe_L": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "left",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Strafe_R": {
+      "loop": true,
+      "length": 1.25,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.625
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.387,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "right",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stun_Recover": {
+      "loop": false,
+      "length": 1.3333,
+      "events": {
+        "recover": 1.0833
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Stunned": {
+      "loop": true,
+      "length": 3.0,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "stun",
+      "pose_out": "stun",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Taunt_01": {
+      "loop": false,
+      "length": 2.125,
+      "events": {
+        "recover": 1.9167
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Taunt_02": {
+      "loop": false,
+      "length": 1.8333,
+      "events": {
+        "impact": 0.5,
+        "recover": 1.5417
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Taunt_03": {
+      "loop": false,
+      "length": 2.0,
+      "events": {
+        "recover": 1.8333
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "left_hand_free": true,
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Wait_Ready_01": {
+      "loop": true,
+      "length": 1.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Wait_Ready_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Walk_Back": {
+      "loop": true,
+      "length": 1.3333,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.398,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "direction": "back",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Walk_Cautious_01": {
+      "loop": true,
+      "length": 1.5,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.75
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.404,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "TwoHand_Walk_Cautious_02": {
+      "loop": true,
+      "length": 2.6667,
+      "events": {
+        "step_l": 0.0,
+        "step_r": 0.6667
+      },
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "speed": 0.539,
+      "cycles": 2,
+      "pose_in": "guard",
+      "pose_out": "guard",
+      "family": "guard",
+      "weapon": "sword_2h"
+    },
+    "Weapon_Draw": {
+      "loop": false,
+      "length": 0.4167,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "any",
+      "pose_out": "any",
+      "family": "ual",
+      "left_hand_free": true,
+      "note": "klip UAL; zdarzenia nieustalone - TODO(blocker: B32)"
+    },
+    "Weapon_Holster": {
+      "loop": false,
+      "length": 0.375,
+      "events": {},
+      "root_travel": 0.0,
+      "upper_body_only": false,
+      "weapon_safe": true,
+      "existing": true,
+      "weapon": "any",
+      "pose_in": "any",
+      "pose_out": "any",
+      "family": "ual",
+      "left_hand_free": true,
+      "note": "klip UAL; zdarzenia nieustalone - TODO(blocker: B32)"
+    }
+  }
+}

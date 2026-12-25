@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/volcanic_obsidian_alb_ht.png" id="1_j4e7x"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/volcanic_obsidian_nrm_rgh.png" id="2_yd8fk"]
+
+[resource]
+albedo_color = Color(0.46, 0.47, 0.52, 1)
+albedo_texture = ExtResource("1_j4e7x")
+roughness = 0.7
+roughness_texture = ExtResource("2_yd8fk")
+roughness_texture_channel = 3
+normal_enabled = true
+normal_scale = 0.85
+normal_texture = ExtResource("2_yd8fk")
+rim_enabled = true
+rim = 0.2
+rim_tint = 0.72
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_world_triplanar = true

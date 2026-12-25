@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/arena_portal.gdshader" id="1_3pdjq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3pdjq")
+shader_parameter/color_a = Color(0.18, 0.4, 1, 1)
+shader_parameter/color_b = Color(0.7, 0.95, 1, 1)
+shader_parameter/speed = null

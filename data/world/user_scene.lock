@@ -1,0 +1,2 @@
+Obiekty w scenes/world/world_map.tscn (płoty, sprzęty, nagrobki, krzewy, teren za klasztorem) są ustawione ręcznie w Godocie (23.12.2026).
+Nie uruchamiaj na tej scenie scripts/tools/build_world_village_forest.gd ani build_start_region.gd. Dopisuj tylko własne węzły.

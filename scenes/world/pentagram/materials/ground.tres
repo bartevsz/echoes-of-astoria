@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/muddy_road_dirt_alb_ht.png" id="1_njbtm"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain_v2/muddy_road_dirt_nrm_rgh.png" id="2_paoaj"]
+
+[resource]
+albedo_color = Color(0.2, 0.22, 0.19, 1)
+albedo_texture = ExtResource("1_njbtm")
+roughness_texture = ExtResource("2_paoaj")
+roughness_texture_channel = 3
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_paoaj")
+rim_enabled = true
+rim = 0.2
+rim_tint = 0.72
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

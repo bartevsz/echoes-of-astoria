@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://h5uamxgy7b08"
+path.s3tc="res://.godot/imported/outfit_array_albedo.png-3a7c48402c4e823258dd2fc1d4c662fb.s3tc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/textures/fabric/outfit_array_albedo.png"
+dest_files=["res://.godot/imported/outfit_array_albedo.png-3a7c48402c4e823258dd2fc1d4c662fb.s3tc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/high_quality_mode=0
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=6
+slices/vertical=6

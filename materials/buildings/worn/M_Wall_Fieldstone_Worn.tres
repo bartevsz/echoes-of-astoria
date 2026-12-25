@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dvilfihs1in6e"]
+
+[ext_resource type="Texture2D" uid="uid://brwqcummxtwy7" path="res://assets/textures/buildings/wall_fieldstone_albedo.png" id="a"]
+[ext_resource type="Texture2D" uid="uid://fpns2oxqsxg6" path="res://assets/textures/buildings/wall_fieldstone_normal.png" id="n"]
+[ext_resource type="Texture2D" uid="uid://crw4bjtd62pet" path="res://assets/textures/buildings/wall_fieldstone_roughness.png" id="r"]
+[ext_resource type="Shader" uid="uid://cke3rbqgypbjf" path="res://shaders/building_wear.gdshader" id="s"]
+
+[resource]
+resource_name = "M_Wall_Fieldstone"
+render_priority = 0
+shader = ExtResource("s")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/roughness_tex = ExtResource("r")
+shader_parameter/uv_scale = Vector2(0.8861, 0.8861)
+shader_parameter/metres_per_tile = Vector2(2.257, 2.257)
+shader_parameter/triplanar = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/moss_amount = 0.5
+shader_parameter/damp_amount = 0.7
+shader_parameter/soot_amount = 0.35
+shader_parameter/damp_height = 1.1
+shader_parameter/soot_start = 2.5
+shader_parameter/ground_from_origin = true
+shader_parameter/ground_y = 0.0
+shader_parameter/moss_color = Color(0.23, 0.27, 0.14, 1)
+shader_parameter/soot_color = Color(0.08, 0.07, 0.065, 1)

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/rock.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://assets/textures/rocks/rock_albedo.png" id="2_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/rocks/rock_normal.png" id="3_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/rocks/rock_rough.png" id="4_r"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/albedo_tex = ExtResource("2_a")
+shader_parameter/normal_tex = ExtResource("3_n")
+shader_parameter/rough_tex = ExtResource("4_r")

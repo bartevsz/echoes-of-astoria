@@ -1,0 +1,495 @@
+{
+ "source": "assets/concepts/tekstury_budynkow_arkusz.png",
+ "tiles": {
+  "01": {
+   "material": "M_Wall_HalfTimber",
+   "title": "Half-timber & plaster",
+   "texture_prefix": "assets/textures/buildings/wall_halftimber",
+   "source_crop_px": [
+    58,
+    148,
+    156,
+    156
+   ],
+   "metres_per_tile": [
+    2.41,
+    2.41
+   ],
+   "tile_rect_px": [
+    53,
+    143,
+    168,
+    168
+   ],
+   "colors": [
+    "#ada494",
+    "#a99f8d",
+    "#8e7e6b",
+    "#7d705c",
+    "#594d3f",
+    "#4e443a",
+    "#433a30",
+    "#403630"
+   ]
+  },
+  "02": {
+   "material": "M_Wall_Fieldstone",
+   "title": "Rough fieldstone wall",
+   "texture_prefix": "assets/textures/buildings/wall_fieldstone",
+   "source_crop_px": [
+    240,
+    143,
+    158,
+    158
+   ],
+   "metres_per_tile": [
+    2.26,
+    2.26
+   ],
+   "tile_rect_px": [
+    240,
+    143,
+    168,
+    168
+   ],
+   "colors": [
+    "#65635c",
+    "#66655d",
+    "#5e5b4f",
+    "#424136",
+    "#3b3b35",
+    "#504d43",
+    "#403e30",
+    "#37362e"
+   ]
+  },
+  "03": {
+   "material": "M_Wall_CrumblingPlaster",
+   "title": "Crumbling plaster & stone",
+   "texture_prefix": "assets/textures/buildings/wall_crumblingplaster",
+   "source_crop_px": [
+    431,
+    151,
+    152,
+    143
+   ],
+   "metres_per_tile": [
+    2.3,
+    2.17
+   ],
+   "tile_rect_px": [
+    430,
+    145,
+    165,
+    161
+   ],
+   "colors": [
+    "#b3aca1",
+    "#998f80",
+    "#958e81",
+    "#7a6f61",
+    "#827c71",
+    "#69645c",
+    "#5d554b",
+    "#423d35"
+   ]
+  },
+  "04": {
+   "material": "M_Wall_Brick",
+   "title": "Weathered medieval brick",
+   "texture_prefix": "assets/textures/buildings/wall_brick",
+   "source_crop_px": [
+    619,
+    143,
+    159,
+    159
+   ],
+   "metres_per_tile": [
+    1.99,
+    1.99
+   ],
+   "tile_rect_px": [
+    616,
+    143,
+    168,
+    168
+   ],
+   "colors": [
+    "#69493c",
+    "#65453a",
+    "#66473c",
+    "#533f34",
+    "#513c35",
+    "#43342b",
+    "#4a362f",
+    "#44352d"
+   ]
+  },
+  "05": {
+   "material": "M_Wall_Shingle",
+   "title": "Wood shingle siding",
+   "texture_prefix": "assets/textures/buildings/wall_shingle",
+   "source_crop_px": [
+    803,
+    145,
+    161,
+    141
+   ],
+   "metres_per_tile": [
+    1.92,
+    1.68
+   ],
+   "tile_rect_px": [
+    803,
+    143,
+    168,
+    168
+   ],
+   "colors": [
+    "#83705b",
+    "#6b5c4b",
+    "#665848",
+    "#584b3e",
+    "#55463b",
+    "#564b3f",
+    "#4c4733",
+    "#474231"
+   ]
+  },
+  "06": {
+   "material": "M_Roof_Slate",
+   "title": "Slate roof tiles",
+   "texture_prefix": "assets/textures/buildings/roof_slate",
+   "source_crop_px": [
+    53,
+    458,
+    157,
+    132
+   ],
+   "metres_per_tile": [
+    2.06,
+    1.73
+   ],
+   "tile_rect_px": [
+    53,
+    435,
+    168,
+    168
+   ],
+   "colors": [
+    "#50585f",
+    "#4d515a",
+    "#414650",
+    "#3e454a",
+    "#484e55",
+    "#3c4043",
+    "#30343a",
+    "#313739"
+   ]
+  },
+  "07": {
+   "material": "M_Roof_ClayTile",
+   "title": "Mossy clay tiles",
+   "texture_prefix": "assets/textures/buildings/roof_claytile",
+   "source_crop_px": [
+    258,
+    450,
+    113,
+    99
+   ],
+   "metres_per_tile": [
+    1.21,
+    1.06
+   ],
+   "tile_rect_px": [
+    240,
+    435,
+    168,
+    168
+   ],
+   "colors": [
+    "#82533e",
+    "#675e40",
+    "#644732",
+    "#7c4f3f",
+    "#5b553a",
+    "#81513d",
+    "#604134",
+    "#46332a"
+   ]
+  },
+  "08": {
+   "material": "M_Roof_Shingle",
+   "title": "Weathered roof shingles",
+   "texture_prefix": "assets/textures/buildings/roof_shingle",
+   "source_crop_px": [
+    437,
+    452,
+    152,
+    131
+   ],
+   "metres_per_tile": [
+    1.81,
+    1.56
+   ],
+   "tile_rect_px": [
+    428,
+    435,
+    168,
+    168
+   ],
+   "colors": [
+    "#605850",
+    "#585047",
+    "#544c44",
+    "#554d45",
+    "#4e443e",
+    "#423a35",
+    "#423d34",
+    "#443a30"
+   ]
+  },
+  "09": {
+   "material": "M_Roof_Thatch",
+   "title": "Thick thatch & straw",
+   "texture_prefix": "assets/textures/buildings/roof_thatch",
+   "source_crop_px": [
+    616,
+    463,
+    157,
+    103
+   ],
+   "metres_per_tile": [
+    1.87,
+    1.23
+   ],
+   "tile_rect_px": [
+    616,
+    435,
+    168,
+    168
+   ],
+   "colors": [
+    "#9f8662",
+    "#866f4f",
+    "#8a7252",
+    "#755e44",
+    "#786345",
+    "#614b39",
+    "#503f2f",
+    "#4d3c2e"
+   ]
+  },
+  "10": {
+   "material": "M_Roof_Metal",
+   "title": "Oxidized metal roof",
+   "texture_prefix": "assets/textures/buildings/roof_metal",
+   "source_crop_px": [
+    837,
+    455,
+    113,
+    118
+   ],
+   "metres_per_tile": [
+    1.61,
+    1.69
+   ],
+   "tile_rect_px": [
+    803,
+    435,
+    168,
+    167
+   ],
+   "colors": [
+    "#596863",
+    "#583c34",
+    "#554135",
+    "#4e3e36",
+    "#504137",
+    "#4f483d",
+    "#45352b",
+    "#4d3428"
+   ]
+  },
+  "11": {
+   "material": "M_Door_Oak",
+   "title": "Iron-reinforced oak",
+   "texture_prefix": "assets/textures/buildings/door_oak",
+   "source_crop_px": [
+    89,
+    740,
+    84,
+    95
+   ],
+   "metres_per_tile": [
+    1.0,
+    1.13
+   ],
+   "tile_rect_px": [
+    53,
+    726,
+    168,
+    169
+   ],
+   "colors": [
+    "#56473d",
+    "#5c4a3c",
+    "#504135",
+    "#574639",
+    "#443f41",
+    "#3c3a38",
+    "#404142",
+    "#38373a"
+   ]
+  },
+  "12": {
+   "material": "M_Foundation",
+   "title": "Heavy foundation stone",
+   "texture_prefix": "assets/textures/buildings/foundation",
+   "source_crop_px": [
+    241,
+    731,
+    123,
+    134
+   ],
+   "metres_per_tile": [
+    1.99,
+    2.17
+   ],
+   "tile_rect_px": [
+    241,
+    727,
+    167,
+    167
+   ],
+   "colors": [
+    "#838078",
+    "#78786d",
+    "#646258",
+    "#676351",
+    "#6d6b67",
+    "#5b5952",
+    "#49463f",
+    "#3b3931"
+   ]
+  },
+  "13": {
+   "material": "M_Wattle",
+   "title": "Wattle & daub",
+   "texture_prefix": "assets/textures/buildings/wattle",
+   "source_crop_px": [
+    430,
+    728,
+    148,
+    152
+   ],
+   "metres_per_tile": [
+    2.14,
+    2.2
+   ],
+   "tile_rect_px": [
+    428,
+    726,
+    166,
+    168
+   ],
+   "colors": [
+    "#a59274",
+    "#a08a6b",
+    "#857051",
+    "#836b4e",
+    "#50412f",
+    "#554a3e",
+    "#50433a",
+    "#3e3227"
+   ]
+  },
+  "14": {
+   "material": "M_Timber_Charred",
+   "title": "Charred / scorched timber",
+   "texture_prefix": "assets/textures/buildings/timber_charred",
+   "source_crop_px": [
+    617,
+    728,
+    153,
+    135
+   ],
+   "metres_per_tile": [
+    1.46,
+    1.29
+   ],
+   "tile_rect_px": [
+    616,
+    726,
+    168,
+    168
+   ],
+   "colors": [
+    "#232324",
+    "#2f3031",
+    "#2e3033",
+    "#2c2e2f",
+    "#232526",
+    "#191a1c",
+    "#26282a",
+    "#222323"
+   ]
+  },
+  "15": {
+   "material": "M_Window_Leaded",
+   "title": "Leaded windows & stone",
+   "texture_prefix": "assets/textures/buildings/window_leaded",
+   "source_crop_px": [
+    803,
+    730,
+    159,
+    155
+   ],
+   "metres_per_tile": [
+    2.46,
+    2.4
+   ],
+   "tile_rect_px": [
+    803,
+    727,
+    168,
+    167
+   ],
+   "colors": [
+    "#8a8374",
+    "#716c60",
+    "#716e63",
+    "#676158",
+    "#67645b",
+    "#5a5851",
+    "#49534f",
+    "#373835"
+   ]
+  },
+  "11p": {
+   "material": "M_Door_Oak_Panel",
+   "title": "Whole door leaf (UV 0..1, not tiled)",
+   "texture_prefix": "assets/textures/buildings/door_oak_panel",
+   "source_crop_px": [
+    53,
+    726,
+    168,
+    169
+   ],
+   "metres_per_tile": [
+    1.6,
+    1.61
+   ]
+  },
+  "15g": {
+   "material": "M_Window_Glass",
+   "title": "Leaded glass pane only",
+   "texture_prefix": "assets/textures/buildings/window_glass",
+   "source_crop_px": null,
+   "metres_per_tile": [
+    0.58,
+    0.7
+   ]
+  }
+ }
+}

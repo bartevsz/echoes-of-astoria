@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sky_world.gdshader" id="1_tg7df"]
+
+[resource]
+shader = ExtResource("1_tg7df")
+shader_parameter/sky_top_color = Color(0.015, 0.025, 0.07, 1)
+shader_parameter/sky_horizon_color = Color(0.07, 0.09, 0.16, 1)
+shader_parameter/ground_color = Color(0.02, 0.02, 0.03, 1)
+shader_parameter/sky_curve = null
+shader_parameter/sky_energy = null
+shader_parameter/sun_color_tint = null
+shader_parameter/sun_disc_size = null
+shader_parameter/sun_glow = null
+shader_parameter/cloud_dark_color = Color(0.03, 0.04, 0.08, 1)
+shader_parameter/cloud_light_color = Color(0.2, 0.24, 0.36, 1)
+shader_parameter/cloud_coverage = null
+shader_parameter/cloud_density = null
+shader_parameter/cloud_scale = null
+shader_parameter/cloud_wind = null
+shader_parameter/star_intensity = 1.1
+shader_parameter/star_density = 0.08
+shader_parameter/star_scale = null

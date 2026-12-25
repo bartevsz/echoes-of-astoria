@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/world_detail/plaster_normal.png" id="1_jiui0"]
+[ext_resource type="Texture2D" path="res://assets/textures/world_detail/plaster_rough.png" id="2_0efsg"]
+
+[resource]
+albedo_color = Color(0.35, 0.12, 0.1, 1)
+metallic_specular = 0.4
+roughness = 0.975
+roughness_texture = ExtResource("2_0efsg")
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("1_jiui0")
+uv1_scale = Vector3(0.8333333, 0.8333333, 0.8333333)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

@@ -1,0 +1,26 @@
+{
+ "monastery": {
+  "center": [
+   64.88849544659837,
+   -73.52154172883839
+  ],
+  "semi_axes_m": [
+   17.711329460729342,
+   10.457996748673624
+  ],
+  "axis_dir": [
+   -0.6111746438894091,
+   -0.7914957704666866
+  ],
+  "pink_points": 480
+ },
+ "ignored": "\u017c\u00f3\u0142ty okr\u0105g = kursor p\u0119dzla Blendera (B51), nie jest stref\u0105",
+ "points": {
+  "pink": 483,
+  "red": 1283,
+  "brown": 549,
+  "yellow": 337,
+  "green": 1020,
+  "blue": 741
+ }
+}

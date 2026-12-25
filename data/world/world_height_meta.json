@@ -1,0 +1,12 @@
+{
+  "source": "/tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/world_copy.blend",
+  "size": 256,
+  "step_m": 0.78125,
+  "origin_m": [
+    -100.0,
+    -100.0
+  ],
+  "height_min_m": -3.79327392578125,
+  "height_max_m": 14.78118896484375,
+  "mapping": "Godot x = Blender x, Godot z = -Blender y, Godot y = Blender z"
+}

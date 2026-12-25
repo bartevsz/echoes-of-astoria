@@ -1,0 +1,30 @@
+{
+ "_uwagi": "Usta postaci jak na teksturze twarzy (assets/textures/proc/faces.py): w = połowa szerokości, droop = opad kącików; teeth_age 0-1.",
+ "bogumil": {},
+ "radek": {},
+ "milosz": {},
+ "dobromir": {
+  "w": 0.028,
+  "droop": 0.0036
+ },
+ "jagna": {
+  "droop": 0.0028,
+  "teeth_age": 0.85
+ },
+ "wojtek": {},
+ "zygfryd": {
+  "teeth_age": 0.6
+ },
+ "sulimir": {},
+ "jarek": {
+  "droop": -0.0018,
+  "teeth_age": 0.25
+ },
+ "ekbert": {
+  "w": 0.021,
+  "droop": 0.0,
+  "teeth_age": 0.3,
+  "lid": [0.92, 0.86, 0.84],
+  "lid_from": [-0.0125, -0.004]
+ }
+}

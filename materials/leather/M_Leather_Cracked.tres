@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_cracked_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_cracked_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://assets/textures/leather/leather_cracked_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Leather_Cracked"
+albedo_texture = ExtResource("a")
+roughness = 1.0
+roughness_texture = ExtResource("r")
+normal_enabled = true
+normal_texture = ExtResource("n")
+uv1_scale = Vector3(2.8011, 2.9851, 1)
+texture_filter = 5

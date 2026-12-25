@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://shaders/wood_bridge_post.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://assets/textures/bridge_wood/wood_grain_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/bridge_wood/wood_grain_normal.png" id="n"]
+
+[resource]
+resource_name = "M_Bridge_Wood_Post"
+shader = ExtResource("s")
+shader_parameter/grain_albedo = ExtResource("a")
+shader_parameter/grain_normal = ExtResource("n")

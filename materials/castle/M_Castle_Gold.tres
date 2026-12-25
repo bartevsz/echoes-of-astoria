@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/castle/gold_albedo.png" id="a"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle/gold_normal.png" id="n"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle/gold_roughness.png" id="r"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle/gold_metallic.png" id="m"]
+
+[resource]
+resource_name = "M_Castle_Gold"
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = false
+albedo_texture = ExtResource("a")
+metallic = 1.0
+metallic_texture = ExtResource("m")
+roughness = 1.0
+roughness_texture = ExtResource("r")
+normal_enabled = true
+normal_texture = ExtResource("n")
+uv1_scale = Vector3(4.0000, 4.0000, 1.0000)
+texture_filter = 5

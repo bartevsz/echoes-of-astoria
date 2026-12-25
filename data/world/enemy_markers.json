@@ -1,0 +1,923 @@
+{
+  "note": "Eksport węzła Wrogowie z scenes/world/world_map.tscn — nie edytować ręcznie.",
+  "groups": [
+    {
+      "name": "LOK_Droga",
+      "template": "Patrol",
+      "level": 5,
+      "band": [
+        5,
+        6
+      ],
+      "patrol": [
+        [
+          -84.0,
+          0.881,
+          -46.0
+        ],
+        [
+          -72.0,
+          0.515,
+          -49.0
+        ],
+        [
+          -89.0,
+          -0.44,
+          -36.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Bandyta_01",
+          "class": "Bandyta",
+          "level": 5,
+          "weapon": "crossbow",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -84.0,
+            0.881,
+            -46.0
+          ],
+          "yaw": -3.118
+        },
+        {
+          "name": "ENEMY_Lotr_01",
+          "class": "Lotr",
+          "level": 6,
+          "weapon": "dagger",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -87.298,
+            0.705,
+            -45.928
+          ],
+          "yaw": -3.039
+        }
+      ]
+    },
+    {
+      "name": "LOK_Pustkowie_Zachodnie",
+      "template": "Samotnik",
+      "level": 6,
+      "band": [
+        5,
+        6
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_01",
+          "class": "Zbir",
+          "level": 6,
+          "weapon": "axe",
+          "template": "Samotnik",
+          "wave": 1,
+          "pos": [
+            -66.0,
+            -0.456,
+            -25.0
+          ],
+          "yaw": -1.706
+        }
+      ]
+    },
+    {
+      "name": "LOK_Wiatrak",
+      "template": "Oboz",
+      "level": 6,
+      "band": [
+        6,
+        7
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_02",
+          "class": "Zbir",
+          "level": 7,
+          "weapon": "axe",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -31.0,
+            1.491,
+            13.0
+          ],
+          "yaw": -0.129
+        },
+        {
+          "name": "ENEMY_Bandyta_02",
+          "class": "Bandyta",
+          "level": 6,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -28.0,
+            1.205,
+            15.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "name": "ENEMY_Lotr_02",
+          "class": "Lotr",
+          "level": 6,
+          "weapon": "dagger",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -34.0,
+            1.255,
+            16.0
+          ],
+          "yaw": -0.227
+        },
+        {
+          "name": "ENEMY_Bandyta_03",
+          "class": "Bandyta",
+          "level": 6,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -30.0,
+            0.931,
+            19.0
+          ],
+          "yaw": -0.069
+        }
+      ],
+      "trigger": {
+        "pos": [
+          -30.8,
+          1.2,
+          15.8
+        ],
+        "radius": 40.0
+      }
+    },
+    {
+      "name": "LOK_Pola_Patrol",
+      "template": "Patrol",
+      "level": 6,
+      "band": [
+        6,
+        7
+      ],
+      "patrol": [
+        [
+          -66.0,
+          -0.253,
+          5.0
+        ],
+        [
+          -60.0,
+          -0.018,
+          18.0
+        ],
+        [
+          -76.0,
+          0.001,
+          24.0
+        ],
+        [
+          -80.0,
+          0.001,
+          6.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Bandyta_04",
+          "class": "Bandyta",
+          "level": 6,
+          "weapon": "crossbow",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -66.0,
+            -0.327,
+            4.0
+          ],
+          "yaw": -1.599
+        },
+        {
+          "name": "ENEMY_Lotr_03",
+          "class": "Lotr",
+          "level": 6,
+          "weapon": "dagger",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -68.0,
+            -0.043,
+            6.0
+          ],
+          "yaw": -1.545
+        },
+        {
+          "name": "ENEMY_Lotr_04",
+          "class": "Lotr",
+          "level": 7,
+          "weapon": "dagger",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -64.0,
+            -0.415,
+            7.0
+          ],
+          "yaw": -1.512
+        }
+      ]
+    },
+    {
+      "name": "LOK_Pola_Oboz",
+      "template": "Oboz",
+      "level": 7,
+      "band": [
+        6,
+        7
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_03",
+          "class": "Zbir",
+          "level": 7,
+          "weapon": "axe",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -66.0,
+            0.001,
+            56.0
+          ],
+          "yaw": -0.551
+        },
+        {
+          "name": "ENEMY_Bandyta_05",
+          "class": "Bandyta",
+          "level": 6,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -63.0,
+            0.001,
+            58.0
+          ],
+          "yaw": -0.435
+        },
+        {
+          "name": "ENEMY_Lotr_05",
+          "class": "Lotr",
+          "level": 7,
+          "weapon": "dagger",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -69.0,
+            0.001,
+            59.0
+          ],
+          "yaw": -0.58
+        },
+        {
+          "name": "ENEMY_Bandyta_06",
+          "class": "Bandyta",
+          "level": 7,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            -64.5,
+            0.001,
+            61.0
+          ],
+          "yaw": -0.438
+        }
+      ],
+      "trigger": {
+        "pos": [
+          -65.6,
+          0.0,
+          58.5
+        ],
+        "radius": 40.0
+      }
+    },
+    {
+      "name": "LOK_Las_Oboz",
+      "template": "Oboz",
+      "level": 8,
+      "band": [
+        7,
+        8
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_04",
+          "class": "Zbir",
+          "level": 8,
+          "weapon": "axe",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            47.0,
+            3.02,
+            80.0
+          ],
+          "yaw": 1.033
+        },
+        {
+          "name": "ENEMY_Bandyta_08",
+          "class": "Bandyta",
+          "level": 7,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            43.5,
+            3.896,
+            83.0
+          ],
+          "yaw": 0.896
+        },
+        {
+          "name": "ENEMY_Lotr_07",
+          "class": "Lotr",
+          "level": 7,
+          "weapon": "dagger",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            51.0,
+            2.966,
+            82.866
+          ],
+          "yaw": 1.022
+        },
+        {
+          "name": "ENEMY_Bandyta_09",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            47.5,
+            3.314,
+            86.0
+          ],
+          "yaw": 0.9
+        }
+      ],
+      "trigger": {
+        "pos": [
+          47.3,
+          3.227,
+          83.0
+        ],
+        "radius": 36.0
+      }
+    },
+    {
+      "name": "LOK_Las_Patrol",
+      "template": "Patrol",
+      "level": 7,
+      "band": [
+        7,
+        8
+      ],
+      "patrol": [
+        [
+          14.0,
+          1.775,
+          31.0
+        ],
+        [
+          30.0,
+          2.204,
+          38.0
+        ],
+        [
+          26.0,
+          4.196,
+          62.0
+        ],
+        [
+          8.0,
+          1.266,
+          52.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Lotr_08",
+          "class": "Lotr",
+          "level": 7,
+          "weapon": "dagger",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            14.0,
+            1.826,
+            32.0
+          ],
+          "yaw": 1.488
+        },
+        {
+          "name": "ENEMY_Lotr_09",
+          "class": "Lotr",
+          "level": 8,
+          "weapon": "dagger",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            16.0,
+            1.7,
+            30.0
+          ],
+          "yaw": 1.571
+        },
+        {
+          "name": "ENEMY_Bandyta_10",
+          "class": "Bandyta",
+          "level": 7,
+          "weapon": "crossbow",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            11.5,
+            1.66,
+            29.134
+          ],
+          "yaw": 1.611
+        }
+      ]
+    },
+    {
+      "name": "LOK_Las_Samotnik",
+      "template": "Samotnik",
+      "level": 8,
+      "band": [
+        7,
+        8
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_05",
+          "class": "Zbir",
+          "level": 8,
+          "weapon": "axe",
+          "template": "Samotnik",
+          "wave": 1,
+          "pos": [
+            69.75,
+            2.478,
+            42.433
+          ],
+          "yaw": 1.657
+        }
+      ]
+    },
+    {
+      "name": "LOK_Gory_Zachod",
+      "template": "Patrol",
+      "level": 8,
+      "band": [
+        8,
+        9
+      ],
+      "patrol": [
+        [
+          -63.0,
+          9.409,
+          -80.0
+        ],
+        [
+          -72.0,
+          8.487,
+          -80.0
+        ],
+        [
+          -64.0,
+          14.292,
+          -72.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Bandyta_11",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -63.0,
+            9.409,
+            -80.0
+          ],
+          "yaw": -1.349
+        },
+        {
+          "name": "ENEMY_Lotr_10",
+          "class": "Lotr",
+          "level": 9,
+          "weapon": "dagger",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            -63.819,
+            11.347,
+            -77.026
+          ],
+          "yaw": -1.268
+        }
+      ]
+    },
+    {
+      "name": "LOK_Wschodnia_Polana",
+      "template": "Oboz",
+      "level": 8,
+      "band": [
+        8,
+        9
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_06",
+          "class": "Zbir",
+          "level": 9,
+          "weapon": "axe",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            44.0,
+            -0.026,
+            -42.0
+          ],
+          "yaw": -0.117
+        },
+        {
+          "name": "ENEMY_Bandyta_12",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            41.0,
+            -0.131,
+            -40.0
+          ],
+          "yaw": -0.192
+        },
+        {
+          "name": "ENEMY_Lotr_11",
+          "class": "Lotr",
+          "level": 8,
+          "weapon": "dagger",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            47.0,
+            -0.082,
+            -39.0
+          ],
+          "yaw": -0.027
+        },
+        {
+          "name": "ENEMY_Bandyta_13",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Oboz",
+          "wave": 1,
+          "pos": [
+            44.0,
+            -0.093,
+            -36.0
+          ],
+          "yaw": -0.1
+        }
+      ],
+      "trigger": {
+        "pos": [
+          44.0,
+          -0.1,
+          -39.2
+        ],
+        "radius": 36.0
+      }
+    },
+    {
+      "name": "LOK_Gran",
+      "template": "Samotnik",
+      "level": 9,
+      "band": [
+        8,
+        9
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_07",
+          "class": "Zbir",
+          "level": 9,
+          "weapon": "axe",
+          "template": "Samotnik",
+          "wave": 1,
+          "pos": [
+            26.59,
+            13.289,
+            -3.487
+          ],
+          "yaw": -0.679
+        }
+      ]
+    },
+    {
+      "name": "LOK_Fort",
+      "template": "Straz",
+      "level": 9,
+      "band": [
+        8,
+        10
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Zbir_08",
+          "class": "Zbir",
+          "level": 8,
+          "weapon": "axe",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            72.0,
+            2.469,
+            43.8
+          ],
+          "yaw": 0.0
+        },
+        {
+          "name": "ENEMY_Bandyta_14",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            76.2,
+            2.401,
+            43.6
+          ],
+          "yaw": 0.015
+        },
+        {
+          "name": "ENEMY_Zbir_10",
+          "class": "Zbir",
+          "level": 10,
+          "weapon": "axe",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            78.0,
+            2.743,
+            57.4
+          ],
+          "yaw": 0.0
+        },
+        {
+          "name": "ENEMY_Bandyta_16",
+          "class": "Bandyta",
+          "level": 9,
+          "weapon": "crossbow",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            81.6,
+            2.766,
+            54.6
+          ],
+          "yaw": 0.724
+        },
+        {
+          "name": "ENEMY_Lotr_12",
+          "class": "Lotr",
+          "level": 9,
+          "weapon": "dagger",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            75.0,
+            2.748,
+            56.4
+          ],
+          "yaw": -0.896
+        },
+        {
+          "name": "ENEMY_Zbir_09",
+          "class": "Zbir",
+          "level": 9,
+          "weapon": "axe",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            83.0,
+            2.71,
+            52.6
+          ],
+          "yaw": 0.938
+        },
+        {
+          "name": "ENEMY_Bandyta_15",
+          "class": "Bandyta",
+          "level": 8,
+          "weapon": "crossbow",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            71.4,
+            2.864,
+            57.6
+          ],
+          "yaw": -0.22
+        }
+      ]
+    },
+    {
+      "name": "LOK_Jezioro",
+      "template": "Straz",
+      "level": 7,
+      "band": [
+        7,
+        8
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Topielec_01",
+          "class": "Topielec",
+          "level": 8,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -45.0,
+            -2.719,
+            78.0
+          ],
+          "yaw": 1.438
+        },
+        {
+          "name": "ENEMY_Topielec_02",
+          "class": "Topielec",
+          "level": 7,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -46.0,
+            -2.264,
+            74.0
+          ],
+          "yaw": 1.292
+        },
+        {
+          "name": "ENEMY_Topielec_03",
+          "class": "Topielec",
+          "level": 7,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -44.5,
+            -3.046,
+            82.0
+          ],
+          "yaw": 1.823
+        }
+      ]
+    },
+    {
+      "name": "LOK_Staw",
+      "template": "Straz",
+      "level": 5,
+      "band": [
+        5,
+        6
+      ],
+      "patrol": [],
+      "markers": [
+        {
+          "name": "ENEMY_Topielec_04",
+          "class": "Topielec",
+          "level": 6,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -75.0,
+            -1.938,
+            -24.5
+          ],
+          "yaw": -2.034
+        },
+        {
+          "name": "ENEMY_Topielec_05",
+          "class": "Topielec",
+          "level": 5,
+          "weapon": "",
+          "template": "Straz",
+          "wave": 1,
+          "pos": [
+            -78.5,
+            -1.188,
+            -31.5
+          ],
+          "yaw": -0.785
+        }
+      ]
+    },
+    {
+      "name": "LOK_Ghule_Wylot",
+      "template": "Patrol",
+      "level": 7,
+      "band": [
+        7,
+        8
+      ],
+      "patrol": [
+        [
+          40.0,
+          0.854,
+          19.0
+        ],
+        [
+          49.0,
+          2.119,
+          24.0
+        ],
+        [
+          31.0,
+          0.948,
+          22.0
+        ]
+      ],
+      "markers": [
+        {
+          "name": "ENEMY_Ghul_01",
+          "class": "Ghul",
+          "level": 8,
+          "weapon": "",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            40.0,
+            0.854,
+            19.0
+          ],
+          "yaw": -3.142
+        },
+        {
+          "name": "ENEMY_Ghul_02",
+          "class": "Ghul",
+          "level": 7,
+          "weapon": "",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            42.4,
+            1.316,
+            20.6
+          ],
+          "yaw": -2.973
+        },
+        {
+          "name": "ENEMY_Ghul_03",
+          "class": "Ghul",
+          "level": 7,
+          "weapon": "",
+          "template": "Patrol",
+          "wave": 1,
+          "pos": [
+            37.6,
+            1.0,
+            20.8
+          ],
+          "yaw": 2.969
+        }
+      ]
+    }
+  ]
+}

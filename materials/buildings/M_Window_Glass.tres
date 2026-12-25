@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d0m17eslp5kdo"]
+
+[ext_resource type="Texture2D" uid="uid://d2pmnafw4sbry" path="res://assets/textures/buildings/window_glass_albedo.png" id="a"]
+[ext_resource type="Texture2D" uid="uid://c5qvgwct7726g" path="res://assets/textures/buildings/window_glass_normal.png" id="n"]
+[ext_resource type="Texture2D" uid="uid://cx3sxwsbbhivc" path="res://assets/textures/buildings/window_glass_roughness.png" id="r"]
+
+[resource]
+resource_name = "M_Window_Glass"
+cull_mode = 2
+albedo_texture = ExtResource("a")
+roughness_texture = ExtResource("r")
+emission_enabled = true
+emission = Color(1, 0.68, 0.34, 1)
+emission_energy_multiplier = 4.0
+emission_operator = 1
+emission_texture = ExtResource("a")
+normal_enabled = true
+normal_texture = ExtResource("n")
+uv1_scale = Vector3(3.4483, 2.8571, 1)
+texture_filter = 5

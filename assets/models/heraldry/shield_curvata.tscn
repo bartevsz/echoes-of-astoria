@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/heraldry/shield_curvata.glb" id="m"]
+[ext_resource type="Material" path="res://materials/heraldry/M_Heraldry.tres" id="mat"]
+
+[node name="ShieldCurvata" instance=ExtResource("m")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("mat")

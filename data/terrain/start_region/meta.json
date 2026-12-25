@@ -1,0 +1,49 @@
+{
+	"colormap": "res://data/terrain/start_region/color.rgba8",
+	"controlmap": "res://data/terrain/start_region/control.r32",
+	"height_max_m": 140.0,
+	"height_min_m": -19.3051300048828,
+	"heightmap": "res://data/terrain/start_region/height.r16",
+	"landmap": "res://data/terrain/start_region/land.png",
+	"locations_path": "res://data/terrain/start_region/locations.json",
+	"poi_path": "res://data/terrain/start_region/poi.json",
+	"region_size": 128,
+	"resolution": [
+		256,
+		256
+	],
+	"sea_level_m": 0.0,
+	"slice": {
+		"map_region_px": [
+			566.849487304688,
+			175.665512084961,
+			327.569885253906,
+			328.250869750977
+		],
+		"map_size_px": [
+			1309.0,
+			736.0
+		],
+		"origin_px": [
+			128,
+			128
+		],
+		"resolution": [
+			1024,
+			575
+		],
+		"src_offset_px": [
+			443,
+			137
+		],
+		"step_m": 2.0019550342131,
+		"world_size_x": 2048.0,
+		"world_size_z": 1151.51107715814
+	},
+	"source_map": "res://assets/maps/terra_incognita_map.jpg",
+	"splatmap": "res://data/terrain/start_region/splat.png",
+	"vertex_spacing": 2.0019550342131,
+	"watermap": "res://data/terrain/start_region/water.png",
+	"world_size_x": 512.500488758553,
+	"world_size_z": 512.500488758553
+}
