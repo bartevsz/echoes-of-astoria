@@ -21,6 +21,9 @@ SkydomeServer="*res://addons/gnd_skydome/SkydomeServer.gd"
 
 [display]
 
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/size/mode.gotowa_gra=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
