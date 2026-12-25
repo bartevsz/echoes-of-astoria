@@ -2,7 +2,7 @@
 
 Prywatne: https://github.com/bartevsz/echoes-of-astoria
 
-- `robocze` (główna): projekt do edycji.
+- `robocze` (główna): projekt do edycji. Stan prac do przejęcia na innym urządzeniu: `claude/przekazanie/START.md`.
 - `gra`: gotowa gra na Windows, 1920x1080, pełny ekran. Każda wersja to ok. 1,1 GB limitu GitHuba, więc tylko ważniejsze wydania.
 
 ## Nowe urządzenie, jeden raz

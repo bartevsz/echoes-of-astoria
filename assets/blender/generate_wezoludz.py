@@ -658,6 +658,12 @@ def paint(me, spine):
     P = V[ids[:, 0]] * (1 - w1 - w2)[:, None] + V[ids[:, 1]] * w1[:, None] + V[ids[:, 2]] * w2[:, None]
     N = VN[ids[:, 0]] * (1 - w1 - w2)[:, None] + VN[ids[:, 1]] * w1[:, None] + VN[ids[:, 2]] * w2[:, None]
     parts = part_v[ids[:, 0]]
+    if "p0" in me.attributes:  # łeb maluje się w układzie sprzed miksu
+        raw = np.zeros(len(V) * 3, np.float32)
+        me.attributes["p0"].data.foreach_get("vector", raw)
+        V0 = raw.reshape(-1, 3).astype(float)
+        P0 = V0[ids[:, 0]] * (1 - w1 - w2)[:, None] + V0[ids[:, 1]] * w1[:, None] + V0[ids[:, 2]] * w2[:, None]
+        P = np.where(np.isin(parts, (HEAD, PLATE))[:, None], P0, P)
     kant_v = np.zeros(len(V))
     if "kant" in me.attributes:
         raw = np.zeros(len(V), np.float32)
@@ -852,8 +858,9 @@ def bone_table(spine):
          "Torso": ((-0.05, 0, -2.2), (-0.02, 0, 0.25), "Waist"),
          "Neck": ((-0.02, 0, 0.25), (0.0, FACE_Y, 0.8), "Torso"),
          "Head": ((0.0, FACE_Y, 0.8), (0.0, FACE_Y, 2.3), "Neck"),
-         "Jaw": (HINGE, (0.66, FACE_Y, 0.72), "Head"),
-         "Tongue": ((0.32, FACE_Y, MOUTH - 0.008), (0.62, FACE_Y, MOUTH - 0.008), "Jaw")}
+         "Jaw": (wezoludz_glowa.warp(HINGE), wezoludz_glowa.warp((0.66, FACE_Y, 0.72)), "Head"),
+         "Tongue": (wezoludz_glowa.warp((0.32, FACE_Y, MOUTH - 0.008)),
+                    wezoludz_glowa.warp((0.62, FACE_Y, MOUTH - 0.008)), "Jaw")}
     for s, sg in (("R", -1.0), ("L", 1.0)):
         t["Arm" + s] = ((0.0, sg * 1.82, 0.0), (0.15, sg * 2.15, -1.65), "Torso")
         t["Fore" + s] = ((0.15, sg * 2.15, -1.65), (0.15, sg * 2.08, -3.2), "Arm" + s)
@@ -889,10 +896,13 @@ def prepare(src):
         set_attr_int(ob.data, "part", ids)
     # kirys dopasowany do kaptura źródła (pancerz bez zmian), dopiero potem łeb z wezoludz_glowa (kaptur zostaje źródłowy)
     armour = wezoludz_pancerz.make(parts, Spine(parts[BODY].data), {"PELVIS_Z": PELVIS_Z})
+    def bvh(ob):
+        return BVHTree.FromPolygons([v.co.copy() for v in ob.data.vertices], [list(p.vertices) for p in ob.data.polygons])
+
+    # głowa z pliku użytkownika daje obrys do miksu, sama siatka powstaje od nowa
+    old_head = bvh(parts[HEAD])
     bpy.data.objects.remove(parts.pop(HEAD))
-    hood = parts[HOOD].data
-    hood_tree = BVHTree.FromPolygons([v.co.copy() for v in hood.vertices], [list(p.vertices) for p in hood.polygons])
-    parts[HEAD], parts[PLATE], eyes = wezoludz_glowa.build_head(dummy, mouth, hood_tree)
+    parts[HEAD], parts[PLATE], eyes = wezoludz_glowa.build_head(dummy, mouth, bvh(parts[HOOD]), old_head)
     for k in (HEAD, PLATE):
         set_attr_int(parts[k].data, "part", np.full(len(parts[k].data.vertices), k))
     eyes.data.materials.append(eye_mat)
@@ -972,8 +982,8 @@ def me_part(me, part):
 
 def markers(rig, m):
     """Puste węzły jak w ghulu: usta, oczy, szpony, środek trafień."""
-    spots = {"Marker_Mouth": ("Head", (1.05, FACE_Y, MOUTH)),
-             "Marker_Eyes": ("Head", (0.82, FACE_Y, wezoludz_glowa.EYE_C[2])),
+    spots = {"Marker_Mouth": ("Head", wezoludz_glowa.warp((1.05, FACE_Y, MOUTH))),
+             "Marker_Eyes": ("Head", wezoludz_glowa.warp((0.82, FACE_Y, wezoludz_glowa.EYE_C[2]))),
              "Marker_Hit": ("Torso", (0.3, 0.0, -1.2)),
              "Marker_Claw_R": ("HandR", (0.45, -2.07, -4.55)), "Marker_Claw_L": ("HandL", (0.45, 2.07, -4.55))}
     for name, (bone, co) in spots.items():

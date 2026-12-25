@@ -92,7 +92,7 @@ static func _paint_herald_field(composed_mesh: Array, variant_of_arms: String) -
 		var linear := Color(tone).srgb_to_linear()
 		factors.append(Color(minf(1.0, linear.r / maxf(float(mean[0]) * boost, 0.001)),
 				minf(1.0, linear.g / maxf(float(mean[1]) * boost, 0.001)),
-				minf(1.0, linear.b / maxf(float(mean[2]) * boost, 0.001))).linear_to_srgb())
+				minf(1.0, linear.b / maxf(float(mean[2]) * boost, 0.001))))
 	var touched := false
 	for i in uv2.size():
 		if int(round(uv2[i].y)) != field:

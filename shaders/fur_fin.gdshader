@@ -35,7 +35,7 @@ void fragment() {
 		discard;
 	}
 	float h = 1.0 - UV.y;
-	ALBEDO = fur_color(texture(albedo_tex, UV2).rgb, h * 0.7) * mix(0.65, 1.4, smoothstep(0.3, 0.95, t.r));
+	ALBEDO = fur_color(texture(albedo_tex, UV2).rgb, h * 0.45) * mix(0.8, 1.1, smoothstep(0.3, 0.95, t.r));
 	NORMAL = normalize(v_normal);
 	ROUGHNESS = mix(0.95, 0.82, fur_state.y);
 	SPECULAR = 0.1;

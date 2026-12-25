@@ -1,0 +1,9 @@
+# Role "waz2": put the user's NEW snake-man into the game (user's consent 2026-12-25: "dorób dłonie a resztę się teksturami zatenteguje")
+S=/tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad . Read $S/WSPOLNE.md first, then the last 100 lines of $S/zlecenia/waz_stan.md (previous snake-man work).
+Source: /home/bartevsz/snake_dlonie.blend = the user's snake.blend plus hands. READ ONLY, as are all ~/snake*.blend files. Work on copies in $S/snake_nowy. No .blend in the project folder.
+1. The user wants the SHAPE kept: face, hood, shoulders, torso, tail, proportions, hands. No resculpting. Allowed only: apply modifiers, join/weld parts so seams do not show or open when bending, add edge loops where bending needs them, and close holes. Hide remaining rough edges with textures and normals, not by changing the shape.
+2. Textures drawn anew: black snake scales, belly plates, clear cheekbones/eyes/mouth on the face, claws; albedo, normal, ORM. Smooth shading, "realism in low poly". No religious symbols.
+3. Rig with the bone names of the current game model and reuse the clips made by assets/blender/generate_wezoludz.py; adapt hand targets to the new arm length. The tail is modelled hanging down: lay it on the ground for the rest pose like the current model.
+4. Replace assets/models/monsters/wezoludz.* only after a backup to /home/bartevsz/echoes-archiwum-2026-12-25/wezoludz/. Do not touch scripts/ai/arena_monster.gd or data/monsters.json without re-reading them (changed 24.12; knockback_mult 0.7).
+5. Check: tests/test_monster_wezoludz (14/14 before), test_monster_models, test_monster_motion; renders through the player's camera (eye 1.56 m, FOV 78) at 3, 8, 15 m, idle, slither, each attack, death; look at them.
+Report in Polish, under 400 words: done / not done, files, test numbers, what still looks bad.

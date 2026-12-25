@@ -1,0 +1,15 @@
+- [Assets & discrepancies rule](feedback-assets-and-discrepancies.md) — report design conflicts as blockers, TODO(blocker: Bn)
+- [Fresh start 21.12](project-fresh-start-2026-12-21.md) — old trash code rejected; phases 0–3 rebuilt that evening; 2 anim packs (different rigs)
+- [Test workflow](project-test-workflow.md) — headless runner command, GutTest base, run --import after new class_name
+- [Status doc](project-status-doc.md) — PROJECT_STATUS.md in root; update after every stage, verified facts only
+- [Godot @tool rules](feedback-godot-tool-scripts.md) — owner after add_child, editor-hint guards, export-button triggers, no .tscn overwrites
+- [Low poly = smooth shading + material sheet](feedback-low-poly-smooth-shading.md) — few tris, smooth normals; buildings use the 15-tile dark-fantasy texture sheet palette
+- [Textures drawn anew](feedback-textures-drawn-anew.md) — concepts/atlases only inspire; never use their pixels
+- [Player perspective](feedback-player-perspective.md) — judge and show visuals through the in-game FPP camera, never side cameras
+- [User edits the scene by hand](feedback-user-scene-edits.md) — never rebuild world_map.tscn over user edits; diff nodes, back up, add only own nodes
+- [Agents per building](feedback-agents-split-for-buildings.md) — always separate agents for props, interiors and textures; shared plan file
+- [Castle from fort.blend](project-castle-from-fort-blend.md) — plan file, file owners, 15-min snapshots in echoes-archiwum/migawki, map place undecided
+- [Agent limit 3-4](feedback-agent-limit.md) — 3–4 agents at once on Sonnet (`wykonawca`), queue the rest
+- [No religious symbols](feedback-no-religious-symbols.md) — no crosses in new assets; map ones only after consent
+- [Round 24.12](project-tura-2026-12-24.md) — castle + snake-men into the game, notes in claude/uwagi-2026-12-23.md, 9 role agents; adrenaline waits for rules
+- [GitHub repo](project-github-repo.md) — branches robocze/gra, only coordinator commits, finished work only

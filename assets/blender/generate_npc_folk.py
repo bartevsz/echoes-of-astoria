@@ -24,7 +24,7 @@ import npc_folk_parts as k  # noqa: E402
 
 g, hb = v.g, v.hb
 STEEL, W_HEAD = k.STEEL, g.W_HEAD
-BUDGET = 17000
+BUDGET = 18000
 BUDGET_KNIGHT = 19500
 
 with open(os.path.join(g.ROOT, "data/materials/npc_folk_layers.json"), encoding="utf-8") as _f:
@@ -88,6 +88,7 @@ for _name, _preset in PRESETS.items():
 
 def start(name: str, seed: int):
     p = v.use(name)
+    k.LIGHT[0] = name in ("hyn", "alstr")
     parts = g.Parts(seed, name)
     return p, parts, parts.meshes["Body"]
 
@@ -156,10 +157,11 @@ def build_hyn(bones):
     p, parts, m = start("hyn", 202)
     t = v.head(m, "hair_brown", bald=False)
     table = hb.torso_table(p, 0.016)
-    hb.torso(m, p, "mail", grow=0.012, z0=0.90, sides=34, steps=20)
+    hb.torso(m, p, "mail", grow=0.012, z0=0.90, sides=18, steps=10)
     g.add_skirt(m, table, 1.02, 0.70, "mail", grow=0.030, flare=0.030, ragged=0.004, split_front=0.10)
-    k.sleeves(m, "mail", grow=0.006, x1=0.735, wrinkle=0.04, fold=0.0)
-    hose_boots(m, "hose", "leather_dark@Worn", top=0.30, cuff=None)
+    k.sleeves(m, "mail", grow=0.006, x1=0.735, wrinkle=0.04, fold=0.0, sides=10)
+    hb.legs(m, p, "hose", grow=0.006, wrinkle=0.05, sides=9, z0=0.11, z1=0.99)  # prawie całe pod płytą
+    hb.boots(m, p, "leather_dark@Worn", top=0.30, cuff=None)
     hb.hands(m, bones, p, "leather_dark@DarkOiled", "leather_dark@DarkOiled")
     k.plate_torso(m, table)
     k.tassets(m, table)
@@ -167,7 +169,7 @@ def build_hyn(bones):
     # Czepiec kolczy pod łebką (twarz odsłonięta) i kołnierz płytowy.
     k.coif(m, t, "mail", open_deg=60, grow=0.012, tie="steel", neck_to=1.548)
     k.sallet(m, t)
-    gorget = [g.ring_z(z, rx, ry, cy, 28) for z, rx, ry, cy in
+    gorget = [g.ring_z(z, rx, ry, cy, 20) for z, rx, ry, cy in
               ((1.556, 0.078, 0.078, 0.012), (1.535, 0.100, 0.096, 0.012), (1.505, 0.150, 0.130, 0.016),
                (1.478, 0.192, 0.158, 0.018))]
     m.loft(gorget, g.w_torso, "steel", g.DRAPE, STEEL)

@@ -947,6 +947,7 @@ Najnowsze wpisy na górze. Przy każdym wpisie: data, co, kto i jak sprawdzono.
 
 ### 2026-12-25, dzień — zadanie „Zaginiony syn Garbatej”, audyt, porządki
 
+- 🔄 **Zapis przed przejściem na laptop (ok. 14:20):** prace przerwane i ich stan w `claude/przekazanie/START.md`.
 - ✅ **Zadanie na mapie:** węzeł `SynGarbatej` (`scenes/world/quests/syn_garbatej.tscn`) bezpośrednio pod korzeniem `world_map.tscn`. Rozmowy z Garbatą i Aleksandrem, podpisy nad głowami, trzy wilki, szczątki Jansona za chatą drwala, niewidoczne z pól. Zadanie kończy się na znalezieniu ciała (dalszy ciąg: B273, B274), postęp żyje tylko w bieżącej sesji. `test_quest_syn_garbatej` 14/14, `test_dialogue_camera` 1/1.
 - 🔄 **Kadr rozmów:** twarz Garbatej zasłania kaptur, za Ekbertem stoi postać w kadrze, tekst mniejszy i grubszy niż we wzorze; w poprawce.
 - ✅ **Wężolud atakuje przodem do gracza.** 🔄 Nowa twarz zostaje, kaptur wraca z modelu użytkownika; potem animacje walki bronią (`claude/wezoludz-walka-bronia.md`).

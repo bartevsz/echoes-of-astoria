@@ -300,7 +300,7 @@ static func _build_fins(arrays: Array, index: PackedInt32Array, lengths: PackedF
 			# każdy kosmyk inny: kierunek, długość, szerokość, odstawanie i pochylenie na boki
 			flow = flow.normalized().rotated(nor, rng.randf_range(-0.75, 0.75))
 			var l := (lengths[a] * wa + lengths[b] * wb + lengths[c] * wc) * len_mult * lerpf(0.55, 1.55, pow(rng.randf(), 1.6))
-			var w := width * clampf(l / 0.05, 0.5, 1.2) * rng.randf_range(0.6, 1.45)
+			var w := width * clampf(l / 0.05, 0.35, 1.2) * rng.randf_range(0.6, 1.45)
 			var tip := nor * l * rng.randf_range(0.35, 1.0) + flow * l * rng.randf_range(0.65, 1.05) \
 					+ nor.cross(flow) * l * rng.randf_range(-0.3, 0.3)
 			var tex := uvs[a] * wa + uvs[b] * wb + uvs[c] * wc

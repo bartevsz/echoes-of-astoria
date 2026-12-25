@@ -1,0 +1,1 @@
+cd /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/glowa; bash mem.sh || exit 1; bash /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/waz2/gen.sh > gen.log 2>&1; grep -E 'Error|Trace|line [0-9]|TRÓJ|SKALA|ZAPIS|UWAGA|pokrycie|najniżej' gen.log | head -40

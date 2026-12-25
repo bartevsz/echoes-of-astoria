@@ -15,6 +15,9 @@ signal rushed()
 
 const Style := preload("res://scripts/ui/hud_style.gd")
 const DialogueFrame := preload("res://scripts/ui/dialogue_frame.gd")
+## Noto Serif (OFL, licencja obok pliku) z zasobów gry — także tam, gdzie system jej nie ma.
+const FONT_REGULAR := preload("res://assets/fonts/NotoSerif-Regular.ttf")
+const FONT_ITALIC := preload("res://assets/fonts/NotoSerif-Italic.ttf")
 const FIELD_ASPECT: float = 5.0 / 3.0
 const WIDTH_PART: float = 0.85
 const GAP_PART: float = 0.05
@@ -35,7 +38,6 @@ var text_label: RichTextLabel = null
 var capturing: bool = false
 
 var _shown: float = 0.0
-var _italic: Font = null
 var _font_size: int = 23
 var _lines: int = MAX_LINES
 var _font: Font = null
@@ -57,10 +59,7 @@ func _init() -> void:
 	add_child(panel)
 	name_label = Label.new()
 	name_label.name = "Imie"
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Noto Serif", "Liberation Serif", "DejaVu Serif", "serif"])
-	font.font_weight = 400
-	_font = font
+	_font = FONT_REGULAR
 	Style.style_label(name_label, 26, Style.GOLD, 3)
 	name_label.add_theme_font_override("font", _font)
 	panel.add_child(name_label)
@@ -71,11 +70,8 @@ func _init() -> void:
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var italic := font.duplicate() as SystemFont
-	italic.font_italic = true
-	_italic = italic
 	text_label.add_theme_font_override("normal_font", _font)
-	text_label.add_theme_font_override("italics_font", italic)
+	text_label.add_theme_font_override("italics_font", FONT_ITALIC)
 	text_label.add_theme_color_override("default_color", TEXT_COLOR)
 	text_label.add_theme_color_override("font_outline_color", Style.OUTLINE)
 	text_label.add_theme_constant_override("outline_size", 3)

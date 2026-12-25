@@ -1,0 +1,4 @@
+# użycie: bash mixgen.sh <udział jego w %>
+cd /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/glowa; bash mem.sh || exit 1
+WEZ_MIX=0.$1 timeout 560 nice -n 15 blender -b --factory-startup --python-exit-code 1 --python /home/bartevsz/echoes-of-astoria/assets/blender/generate_wezoludz.py -- --src /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/waz2/src.blend --out /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/glowa/mix/m$1 --blend /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/glowa/mix/m$1.blend > mix/m$1.log 2>&1
+grep -E 'MIKS|rror|Trace|line [0-9]|SKALA|UWAGA|pod ziem|ZAPISANO' mix/m$1.log

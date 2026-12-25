@@ -1,0 +1,21 @@
+{
+  "opis": "Snopy światła (scripts/world/light_shafts.gd): rodzaj źródła -> siła, zasięg, barwa, kształt. kierunek: w układzie rekwizytu (przód = +Z). energia_mgly: nadpisuje light_volumetric_fog_energy źródła (mniej okrągłej poświaty).",
+  "limit": 8,
+  "zasieg_m": 36.0,
+  "zasieg_okien_m": 16.0,
+  "przejscie_s": 0.7,
+  "rodzaje": {
+    "pochodnia": {"sila": 1.1, "dlugosc": 2.7, "r0": 0.08, "r1": 1.15, "kierunek": [0.0, -1.0, 0.55], "barwa": "#ff8230", "pasma": 14, "kontrast": 0.85, "energia_mgly": 0.15},
+    "kandelabr": {"sila": 0.6, "dlugosc": 1.9, "r0": 0.2, "r1": 1.1, "kierunek": [0.0, -1.0, 0.0], "barwa": "#ff8a30", "pasma": 16, "kontrast": 0.85, "energia_mgly": 0.15},
+    "zyrandol": {"sila": 0.26, "dlugosc": 4.8, "r0": 0.75, "r1": 2.5, "kierunek": [0.0, -1.0, 0.0], "barwa": "#ff8a30", "pasma": 18, "kontrast": 0.85, "energia_mgly": 0.15},
+    "latarnia": {"sila": 1.4, "dlugosc": 2.6, "r0": 0.14, "r1": 1.5, "kierunek": [0.0, -1.0, 0.0], "barwa": "#ff9438", "pasma": 8, "kontrast": 0.8, "energia_mgly": 0.2},
+    "okno_dzien": {"sila": 0.22, "zanik_od": 0.65, "dlugosc": 8.5, "rozszerzenie": 1.2, "opad": 0.72, "skos_slonca": 0.3, "barwa": "#a9bcd8", "barwa_sloneczna": "#ffc67a", "pasma": 7, "kontrast": 0.85}
+  },
+  "zrodla": [
+    {"wzor": "*chandelier*", "rodzaj": "zyrandol"},
+    {"wzor": "*candelabra*", "rodzaj": "kandelabr"},
+    {"wzor": "*wall_torch*", "rodzaj": "pochodnia"},
+    {"wzor": "*wall_sconce*", "rodzaj": "pochodnia"},
+    {"wzor": "*Gospodarstwo/Latarnie/*", "rodzaj": "latarnia"}
+  ]
+}

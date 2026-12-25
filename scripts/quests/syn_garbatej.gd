@@ -84,6 +84,7 @@ func _ready() -> void:
 	quests.flag_set.connect(func(_q: StringName, _f: StringName) -> void: _refresh_goal())
 	quests.quest_started.connect(func(_q: StringName) -> void: _refresh_goal())
 	_build_props()
+	add_child(DialogueDirector.new(self, "syn_garbatej", "Cialo"))  # twarze, usta i gesty w rozmowach
 
 
 func radius(key: String) -> float:
@@ -110,6 +111,16 @@ func _find_partners() -> void:
 			add_child(tag)
 			tag.follow(actor, String((data["speakers"] as Dictionary).get(id, id)))
 			name_tags.append(tag)
+
+
+## Siatki twarzy powstają raz (ok. 0,7 s na postać, potem z pamięci): przy wczytaniu świata, żeby rozmowa nie
+## zacięła gry. Postać Ekberta do tego jest chwilowa.
+func _prewarm_faces() -> void:
+	for id: StringName in actors:
+		DialoguePerformer.prewarm(actors[id], String(id))
+	var hero := _make_ekbert()
+	DialoguePerformer.prewarm(hero, "ekbert")
+	hero.free()
 
 
 ## Ciało i plama są płaskie: leżą w płaszczyźnie gruntu (4 próbki wokół), obrót wokół Y z markera zostaje.
@@ -149,6 +160,7 @@ func _bind_world() -> bool:
 	player = world.player
 	player.interact_requested.connect(interact)
 	_find_partners()
+	_prewarm_faces()
 	_lay_on_ground(marker("Cialo"))
 	wolves = QuestWolves.new()
 	add_child(wolves)

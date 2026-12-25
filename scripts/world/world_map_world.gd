@@ -54,6 +54,11 @@ func _ready() -> void:
 	# Promienie słońca (strojenie w scenes/world/sun_rays.tscn); dokładane w grze, bez zapisu do world_map.tscn.
 	sun_rays = (load(SUN_RAYS_SCENE) as PackedScene).instantiate() as Node3D
 	add_child(sun_rays)
+	# Snopy od pochodni, latarni i okien (data/world/light_shafts.json); po zamku i wsi, bo zbiera ich światła.
+	var light_shafts := LightShafts.new()
+	light_shafts.name = "LightShafts"
+	add_child(light_shafts)
+	light_shafts.build.call_deferred(self, castle.castle() if castle != null else null)
 
 
 func _setup_enemies() -> void:

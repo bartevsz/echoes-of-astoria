@@ -21,18 +21,18 @@
   "black_wolf": {
    "length": {
     "root": 0.02,
-    "pelvis": 0.024,
-    "spine": 0.022,
+    "pelvis": 0.028,
+    "spine": 0.028,
     "chest": 0.044,
-    "breath": 0.022,
+    "breath": 0.027,
     "neck": 0.056,
     "head": 0.016,
     "jaw": 0.008,
     "ear": 0.007,
     "lip": 0.003,
-    "upper": 0.022,
-    "shoulder": 0.022,
-    "lower": 0.011,
+    "upper": 0.025,
+    "shoulder": 0.027,
+    "lower": 0.012,
     "foot": 0.005,
     "toe": 0.0,
     "tail": 0.066
@@ -42,11 +42,11 @@
    "density": 1.0,
    "tip_tint": 1.04,
    "root_tint": 0.74,
-   "fin_spacing": 0.017,
+   "fin_spacing": 0.0175,
    "fin_length": 1.3,
    "fin_width": 0.024,
-   "fin_min_length": 0.019,
-   "flank_scale": 0.72,
+   "fin_min_length": 0.014,
+   "flank_scale": 0.85,
    "breeches_scale": 1.9
   }
  }

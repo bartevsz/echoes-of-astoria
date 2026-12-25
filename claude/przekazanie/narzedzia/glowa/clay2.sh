@@ -1,0 +1,1 @@
+cd /tmp/claude-1000/-home-bartevsz-echoes-of-astoria/b0166c66-c83b-46f9-90b3-bf1843d34197/scratchpad/glowa; mkdir -p $1; bash mem.sh || exit 1; timeout 300 nice -n 15 blender -b --factory-startup --python-exit-code 1 --python clay2.py -- $PWD/$1 > $1.log 2>&1; grep -E '^PART|rror|line [0-9]' $1.log; python3 -I sheet.py $1.png 3 $1/{skos,przod,profil,tyl,gora,tyl_skos}.png

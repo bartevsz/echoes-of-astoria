@@ -39,6 +39,40 @@ def _f(self, idx, col, mat=g.CLOTH, uvs=None):
 
 g.Mesh.f = _f
 
+# Postacie z dużą liczbą obrzeży (płyta, futro) rysują lamówki i rzemienie co drugim punktem.
+LIGHT = [False]
+_orig_rim, _orig_strap = g.add_rim, g.Mesh.strap
+
+
+def _thin(pts):
+    pts = list(pts)
+    return pts[:-1:2] + [pts[-1]] if LIGHT[0] and len(pts) > 9 else pts
+
+
+
+
+def _rim(m, pts, wfn, col, part=g.BODY, thick=0.009, mat=g.CLOTH):
+    """Jak g.add_rim; w trybie LIGHT przekrój ma trzy boki zamiast czterech."""
+    if not LIGHT[0]:
+        _orig_rim(m, pts, wfn, col, part, thick, mat)
+        return
+    pts = [Vector(q) for q in _thin(pts)]
+    rings = []
+    for i, q in enumerate(pts):
+        d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+        d = d.normalized() if d.length > 1e-5 else Vector((1, 0, 0))
+        out = Vector((q.x, q.y - 0.02, 0.0))
+        out = out - d * out.dot(d)
+        out = out.normalized() if out.length > 1e-5 else d.orthogonal().normalized()
+        side = d.cross(out).normalized()
+        rings.append([q + out * thick * 0.7, q - out * thick * 0.3 + side * thick * 0.6,
+                      q - out * thick * 0.3 - side * thick * 0.6])
+    m.loft(rings, wfn, col, part, mat, cap0=True, cap1=True, seam=0.5)
+
+
+g.add_rim = _rim
+g.Mesh.strap = lambda self, pts, *a, **kw: _orig_strap(self, _thin(pts), *a, **kw)
+
 
 def cur() -> "hb.Preset":
     return v._current
@@ -338,7 +372,7 @@ def neck_fur(m, z=1.505, rx=0.15, ry=0.115, dip=0.07, radius=0.038, front_gap=0.
     for i in range(22):
         a = math.radians(a0 + (360 - 2 * a0) * i / 21)
         path.append(Vector((rx * math.sin(a), 0.012 - ry * math.cos(a), z - dip * max(0.0, math.cos(a)) ** 3 - 0.012 * math.sin(a) ** 2)))
-    fur_roll(m, path, g.w_torso, radius, sides=8, sub=2)
+    fur_roll(m, path, g.w_torso, radius, sides=6 if LIGHT[0] else 8, sub=1 if LIGHT[0] else 2)
 
 
 def herald_panel(m, table, levels, a0, a1, trim="gold_cloth", fold=0.004, n=9):
@@ -572,7 +606,7 @@ def plate_torso(m, table, col="steel"):
     rings = []
     for z, gr in levels:
         rx, ry, cy = g.interp(table, z)
-        ring = g.ring_z(z, rx + gr, ry + gr, cy, 36, power=0.88)
+        ring = g.ring_z(z, rx + gr, ry + gr, cy, 26, power=0.88)
         for p in ring:  # łagodna grań napierśnika
             if p.y < cy:
                 p.y -= 0.014 * math.exp(-(p.x / 0.045) ** 2) * math.exp(-((z - 1.27) / 0.13) ** 2)
@@ -583,14 +617,14 @@ def plate_torso(m, table, col="steel"):
     for a in (-62, 62, -118, 118):
         for z in (1.16, 1.36):
             q = g.surf(table, z, math.radians(a), 0.032)
-            m.blob(q, (0.014, 0.014, 0.014), g.w_torso, "bronze", g.GEAR, g.METAL, sides=6)
+            m.blob(q, (0.014, 0.014, 0.014), g.w_torso, "bronze", g.GEAR, g.METAL, sides=4)
     for i in range(4):  # folgi fartucha
         z = 1.075 - i * 0.045
         out = 0.020 + i * 0.016
         rs = []
         for dz, gr in ((0.0, out - 0.006), (-0.030, out + 0.008), (-0.058, out + 0.012)):
             rx, ry, cy = g.interp(table, max(z + dz, 0.95))
-            rs.append(g.ring_z(z + dz, rx + gr, ry + gr, cy, 36, power=0.88))
+            rs.append(g.ring_z(z + dz, rx + gr, ry + gr, cy, 26, power=0.88))
         m.loft(rs, g.w_skirt, col, g.GEAR, STEEL)
         rim(m, rs[-1] + rs[-1][:1], g.w_skirt, col, g.GEAR, 0.009, STEEL)
 
@@ -598,7 +632,7 @@ def plate_torso(m, table, col="steel"):
 def tassets(m, table, col="steel"):
     for a0, a1 in ((10, 56), (-56, -10)):
         for i, (z0, z1) in enumerate(((0.91, 0.84), (0.855, 0.785), (0.80, 0.72))):
-            panel(m, table, [(z0, 0.062 + i * 0.008), (z1, 0.080 + i * 0.008)], col, a0 + i * 3, a1 - i * 3, 8,
+            panel(m, table, [(z0, 0.062 + i * 0.008), (z1, 0.080 + i * 0.008)], col, a0 + i * 3, a1 - i * 3, 5,
                   mat=STEEL, part=g.GEAR)
 
 
@@ -615,14 +649,14 @@ def plate_limbs(m, col="steel", mail_gap=True):
                      for x, k in ((x0, 0.90), (x0 + 0.014, 1.04), (x0 + 0.050, 1.03), (x0 + 0.064, 0.96))]
             m.loft(rings, wa, col, g.GEAR, STEEL, closed=False)
             rim(m, rings[-1], wa, "gold" if i == 2 else col, g.GEAR, 0.010, STEEL)
-            m.blob(Vector((s * (x0 + 0.032), 0.052, 1.444 + r * 1.04)), (0.014, 0.014, 0.012), wa, "bronze", g.GEAR, g.METAL, sides=6)
-    arm_tube(m, [(x, hb.arm_radius(p, x, 0.016)) for x in (0.27, 0.31, 0.36, 0.42)], col, g.GEAR, STEEL, edges=(True, True))
+            m.blob(Vector((s * (x0 + 0.032), 0.052, 1.444 + r * 1.04)), (0.014, 0.014, 0.012), wa, "bronze", g.GEAR, g.METAL, sides=4)
+    arm_tube(m, [(x, hb.arm_radius(p, x, 0.016)) for x in (0.27, 0.31, 0.36, 0.42)], col, g.GEAR, STEEL, edges=(True, True), sides=11)
     r = hb.arm_radius(p, 0.466, 0.020)
-    arm_tube(m, [(0.425, r - 0.006), (0.445, r + 0.010), (0.468, r + 0.018), (0.492, r + 0.010), (0.512, r - 0.004)], col, g.GEAR, STEEL)
+    arm_tube(m, [(0.425, r - 0.006), (0.445, r + 0.010), (0.468, r + 0.018), (0.492, r + 0.010), (0.512, r - 0.004)], col, g.GEAR, STEEL, sides=11)
     arm_tube(m, [(0.520, hb.arm_radius(p, 0.52, 0.016)), (0.58, hb.arm_radius(p, 0.58, 0.017)),
-                 (0.64, hb.arm_radius(p, 0.64, 0.014)), (0.695, hb.arm_radius(p, 0.695, 0.012))], col, g.GEAR, STEEL, edges=(True, True))
+                 (0.64, hb.arm_radius(p, 0.64, 0.014)), (0.695, hb.arm_radius(p, 0.695, 0.012))], col, g.GEAR, STEEL, edges=(True, True), sides=11)
     arm_tube(m, [(0.69, hb.arm_radius(p, 0.69, 0.020)), (0.715, hb.arm_radius(p, 0.715, 0.016)),
-                 (0.742, hb.arm_radius(p, 0.74, 0.010))], col, g.GEAR, STEEL, edges=(True, False))
+                 (0.742, hb.arm_radius(p, 0.74, 0.010))], col, g.GEAR, STEEL, edges=(True, False), sides=11)
     for s, name in ((1, "L"), (-1, "R")):
         wl = lambda q, n=name: g.w_leg(q, n)
         wa = lambda q, n=name: g.w_arm(q, n)
@@ -650,12 +684,12 @@ def core_hand(name):
 
 def _leg_plate(m, p, s, wfn, col, z0, z1, _front):
     zs = [z0 + (z1 - z0) * i / 6 for i in range(7)]
-    rings = [hb.leg_ring(p, s, z, 0.018, 20) for z in zs]
+    rings = [hb.leg_ring(p, s, z, 0.018, 14) for z in zs]
     m.loft(rings, wfn, col, g.GEAR, STEEL)
     for ring in (rings[0], rings[-1]):
         rim(m, ring + ring[:1], wfn, col, g.GEAR, 0.010, STEEL)
     for k in (1, 5):
-        r2 = hb.leg_ring(p, s, zs[k], 0.024, 20)
+        r2 = hb.leg_ring(p, s, zs[k], 0.024, 14)
         m.strap(r2 + r2[:1], 0.022, 0.008, lambda q: Vector((q.x - s * 0.09, q.y, 0)).normalized(), wfn, "leather_dark@Woven", g.GEAR, sub=1)
 
 
@@ -936,7 +970,7 @@ def cloak(m, col, z_bottom, half_top=0.21, half_bottom=0.34, clasp="bronze", hem
         m.strap([Vector((s * 0.20, 0.055, 1.515)), Vector((s * 0.165, -0.055, 1.505)), q], 0.026, 0.010,
                 lambda p: Vector((p.x * 0.3, -0.5, 1)).normalized(), g.w_torso, "leather_dark@Woven", sub=3)
         pts.append(q)
-    chain(m, [pts[0], Vector((0, -0.150, 1.395)), pts[1]], g.w_torso, clasp, 0.014)
+    chain(m, [pts[0], Vector((0, -0.150, 1.395)), pts[1]], g.w_torso, clasp, 0.020 if LIGHT[0] else 0.014)
 
 
 def scapular(m, table, col, z_bottom=0.34, half=0.115, grow=0.040, trim=None):

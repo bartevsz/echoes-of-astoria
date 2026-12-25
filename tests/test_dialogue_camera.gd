@@ -45,7 +45,9 @@ func _check_window(quest: QuestSynGarbatej, label: String) -> void:
 	assert_almost_eq((area.y - rect.end.y) / area.y, 0.05, 0.003, label + ": odstęp od dołu")
 	assert_almost_eq(rect.get_center().x, area.x * 0.5, 1.0, label + ": wyśrodkowane")
 	assert_almost_eq(box.text_label.get_theme_font_size("normal_font_size") / area.y, 0.0335, 0.002, label + ": czcionka")
-	assert_eq((box.text_label.get_theme_font("normal_font") as SystemFont).font_weight, 400, label + ": zwykła grubość")
+	assert_eq(box.text_label.get_theme_font("normal_font").resource_path, "res://assets/fonts/NotoSerif-Regular.ttf", label + ": czcionka z projektu, zwykła")
+	assert_eq(box.text_label.get_theme_font("italics_font").resource_path, "res://assets/fonts/NotoSerif-Italic.ttf", label + ": kursywa z projektu")
+	assert_eq(box.name_label.get_theme_font("font").resource_path, "res://assets/fonts/NotoSerif-Regular.ttf", label + ": imię tą samą")
 	assert_true(box.text_label.get_theme_font("normal_font").has_char("ą".unicode_at(0)), label + ": polskie znaki")
 	# Pasek bez pustej dolnej części: pod tekstem zostaje mniej niż pół linii i margines.
 	var spare := rect.end.y - box.text_label.get_global_rect().position.y - box.text_label.get_content_height()
@@ -121,6 +123,38 @@ func _check_people(quest: QuestSynGarbatej, world: WorldMapWorld, label: String)
 	assert_eq(strangers.size(), 0, label + ": postronni w kadrze %s" % str(strangers))
 
 
+## Kierunek głowy po gestach i spojrzeniu (modyfikator szkieletu widać tylko w chwili skeleton_updated).
+var _head_dirs := {}
+
+
+func _watch_head(node: Node3D, plus_z: bool) -> void:
+	var skel := node.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var head := skel.find_bone("Head")
+	skel.skeleton_updated.connect(func() -> void:
+		var turn := (skel.get_bone_global_pose(head).basis * skel.get_bone_global_rest(head).basis.inverse()).orthonormalized()
+		var frame := skel.global_transform.basis.orthonormalized()
+		var forward: Vector3 = frame * turn * frame.inverse() * (node.global_basis.z if plus_z else -node.global_basis.z)
+		_head_dirs[node] = Vector3(forward.x, 0.0, forward.z).normalized())
+
+
+## Przez czas kwestii (tekst płynie, gesty): najmniejszy i największy kąt twarzy oraz czy głowa zostaje nad paskiem.
+func _sample_head(quest: QuestSynGarbatej, label: String, frames: int) -> Vector2:
+	var cam := quest.camera
+	var speaker := cam.actors[cam.speaker] as Node3D
+	var range_ := Vector2(1000.0, -1000.0)
+	var size := cam.camera.get_viewport().get_visible_rect().size
+	for i in frames:
+		await _frames(1)
+		if not _head_dirs.has(speaker):
+			continue
+		var s: Vector3 = cam.eyes[cam.speaker].call()
+		var angle := cam.face_angle(cam.camera.global_position, s, _head_dirs[speaker])
+		range_ = Vector2(minf(range_.x, angle), maxf(range_.y, angle))
+		var px := cam.camera.unproject_position(s + Vector3.UP * 0.15)
+		assert_true(px.x > 0.0 and px.x < size.x and px.y > 0.0 and px.y < size.y * quest.box.top_fraction(), label + ": głowa w kadrze w ruchu %s" % px)
+	return range_
+
+
 func test_shots_window_input_and_restore() -> void:
 	tree.root.size = Vector2i(1920, 1080)
 	var world := (load(SCENE) as PackedScene).instantiate() as WorldMapWorld
@@ -150,6 +184,12 @@ func test_shots_window_input_and_restore() -> void:
 				break
 			await _frames(1)
 		assert_eq(tree.root.get_camera_3d(), cam.camera, "kamera rozmowy")
+		_head_dirs.clear()
+		_watch_head(npc, true)
+		_watch_head(quest.ekbert, false)
+		var director := quest.get_node("DialogueDirector") as DialogueDirector
+		assert_not_null(director.performer(id), "twarz i gesty rozmówcy")
+		assert_not_null(director.performer(&"ekbert"), "twarz i gesty Ekberta")
 		assert_ne(cam.camera.attributes, attrs, "własne atrybuty, nie świata")
 		for n: Node in world.find_children("*", "CanvasLayer", true, false):
 			if not quest.is_ancestor_of(n) and (n as CanvasLayer).visible:
@@ -184,7 +224,10 @@ func test_shots_window_input_and_restore() -> void:
 			last_speaker = cam.speaker
 			await _frames(3)
 			var window := quest.box.panel.get_global_rect()
-			await _frames(27)
+			var moving: Vector2 = await _sample_head(quest, label, 150 if page > 0 else 27)
+			print("    %s: kąt twarzy w ruchu %.1f–%.1f°" % [label, moving.x, moving.y])
+			# W ruchu głowa nigdy nie odwraca się w profil (≤ 35°); gest może na chwilę zwrócić ją prawie na wprost.
+			assert_true(moving.x >= 5.0 and moving.y <= 35.5, label + ": twarz w ruchu (%.1f–%.1f°)" % [moving.x, moving.y])
 			quest.box.reveal_all()
 			await _frames(2)
 			_check_shot(quest, label)

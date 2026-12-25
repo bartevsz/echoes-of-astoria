@@ -43,5 +43,5 @@ void fur_light(vec3 n, vec3 t, vec3 view, vec3 light, vec3 color, float att, flo
 	// pod światło: cienki, matowy odblask na końcach włosów przy krawędzi (tylko od słońca zza zwierzęcia)
 	float edge = 1.0 - clamp(abs(dot(n, view)), 0.0, 1.0);
 	float behind = clamp(dot(-view, light), 0.0, 1.0);
-	spec += color * att * edge * edge * behind * h * clamp(ndl + 0.5, 0.0, 1.0) * 0.14;
+	spec += color * att * edge * edge * behind * h * clamp(ndl + 0.5, 0.0, 1.0) * 0.13;
 }
