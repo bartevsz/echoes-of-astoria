@@ -212,15 +212,15 @@ static func _fur_vertices(verts: PackedVector3Array, indices: PackedInt32Array, 
 			weld[k] = i
 			parent[i] = i
 	for tri in range(0, indices.size(), 3):
-		var a := _root(parent, indices[tri])
+		var a := island_root(parent, indices[tri])
 		for j in [1, 2]:
-			var b := _root(parent, indices[tri + j])
+			var b := island_root(parent, indices[tri + j])
 			if a != b:
 				parent[b] = a
 	var size: Dictionary = {}
 	var sum: Dictionary = {}
 	for i in count:
-		var r := _root(parent, i)
+		var r := island_root(parent, i)
 		size[r] = int(size.get(r, 0)) + 1
 		sum[r] = (sum.get(r, Vector3.ZERO) as Vector3) + verts[i]
 	var body := -1
@@ -234,7 +234,7 @@ static func _fur_vertices(verts: PackedVector3Array, indices: PackedInt32Array, 
 	var mask := PackedByteArray()
 	mask.resize(count)
 	for i in count:
-		var r := _root(parent, i)
+		var r := island_root(parent, i)
 		mask[i] = 1 if r == body or r == jaw or (names[dominant[r]].begins_with("ear") and size[r] > 60) else 0
 	var holes := PackedVector3Array()
 	for r: int in size:
@@ -244,7 +244,8 @@ static func _fur_vertices(verts: PackedVector3Array, indices: PackedInt32Array, 
 	return {"mask": mask, "holes": holes}
 
 
-static func _root(parent: PackedInt32Array, i: int) -> int:
+## Korzeń zbioru (union-find) dla wysp siatki; używa go też HairMesh.
+static func island_root(parent: PackedInt32Array, i: int) -> int:
 	while parent[i] != i:
 		parent[i] = parent[parent[i]]
 		i = parent[i]

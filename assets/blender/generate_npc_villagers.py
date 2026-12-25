@@ -159,7 +159,7 @@ def trousers_boots(m, bones, trousers: str, boots="leather_dark", top=0.40, cuff
 
 
 def hands(m, bones):
-    hb.hands(m, bones, _current)
+    hb.hands(m, bones, _current, thumb_r=0.0158, thumb_tip=0.62, web=True)
 
 
 def collar(m, col: str, z=1.515, r=0.082, height=0.05, mat=g.CLOTH, open_front=0.0):
@@ -528,10 +528,20 @@ g.BUILDERS = {"bogumil": build_bogumil, "radek": build_radek, "milosz": build_mi
               "jarek": build_jarek}
 
 
+def _hunch_torso(parts, p) -> None:
+    """Jak hb.hunch, ale bez rąk: przesunięta w przód dłoń rozjeżdżała się z kośćmi (palce łamały się w klipach).
+    Przesunięcie wygasa od barku (|x| 0,16 m) do przedramienia (0,38 m)."""
+    if p.hunch <= 0.0:
+        return
+    for m in parts.meshes.values():
+        for v in m.verts:
+            v.y -= p.hunch * hb.g01((v.z - 1.12) / 0.42) * (1.0 - hb.g01((abs(v.x) - 0.16) / 0.22))
+
+
 def _with_hunch(fn, name):
     def build(bones):
         parts = fn(bones)
-        hb.hunch(parts, hb.PRESETS[PRESET[name]])
+        _hunch_torso(parts, hb.PRESETS[PRESET[name]])
         return parts
     return build
 

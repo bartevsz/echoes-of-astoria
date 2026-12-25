@@ -14,7 +14,7 @@ Gałąź `gra` ma wersję z ok. 13:36, bez zmian opisanych niżej.
 5. **NPC:** Torsten, Haldor, Knut zatwierdzeni razem z herbami. Hyn, Vít, Alstr zbudowani (`obrazy/npc_hyn_vit_alstr.jpg`), czekają na ocenę; ujęcie tyłu nie wyszło (kamera w ścianie), u Víta naszywka nachodzi na herb. Zostało 11 postaci: `claude/npc-imiona-i-herb.md`. Nikt z nowych nie stoi na mapie.
 
 ## Pytania do użytkownika
-- Który miks głowy (65, 50, 35 albo wersja z gry)?
+- (rozstrzygnięte 26.12) Głowa wężoludzia: użytkownik wybrał miks 50.
 - Czy promienie są dobre, czy słabsze?
 - Podobno naszyjnik Garbatej ma drewniany krzyżyk (raport agenta, niesprawdzone): usunąć?
 - Kto mieszka w zamku: wężoludzie czy rycerze? Które barwy do kogo (B280)? Drugi Radek (B278)?

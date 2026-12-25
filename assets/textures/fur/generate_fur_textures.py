@@ -67,3 +67,4 @@ img = img.resize((W * 4, H), Image.LANCZOS)
 l, a = img.split()
 Image.merge("RGBA", (l, l, l, a)).save(os.path.join(HERE, "fur_tuft.png"))
 print("ok")
+

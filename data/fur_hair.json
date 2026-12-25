@@ -49,5 +49,21 @@
    "flank_scale": 0.85,
    "breeches_scale": 1.9
   }
+ },
+ "hair": {
+  "near_m": 25.0,
+  "max_sway_m": 0.05,
+  "palette": {
+   "white": "#a8a298",
+   "grey": "#7d766d",
+   "brown": "#4a3323",
+   "dark": "#1f1712",
+   "blond": "#7a5a38"
+  },
+  "villagers": {
+   "jagna": ["white"],
+   "zygfryd": ["white"],
+   "jarek": ["brown", "blond"]
+  }
  }
 }

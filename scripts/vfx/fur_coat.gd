@@ -65,33 +65,16 @@ static func clear_caches() -> void:
 
 ## Dokłada futro do modelu zwierzęcia; null, gdy gatunek go nie ma albo jakość = off.
 static func attach(actor: WildlifeActor, rig: Node3D, species: StringName) -> FurCoat:
-	var q := quality()
-	var level: Dictionary = data().get("levels", {}).get(q, {})
-	var profile: Dictionary = data().get("species", {}).get(String(species), {})
-	if level.is_empty() or profile.is_empty():
+	var parts := _prepare(rig, species)
+	if parts.is_empty():
 		return null
-	var meshes := rig.find_children("*", "MeshInstance3D", true, false)
-	if meshes.is_empty():
-		return null
-	var mi := meshes[0] as MeshInstance3D
-	var skeleton := mi.get_node_or_null(mi.skeleton) as Skeleton3D
-	var built := FurMesh.build(mi, skeleton, profile)
-	if built.is_empty():
-		return null
+	var mi: MeshInstance3D = parts["source"]
+	var built: Dictionary = parts["built"]
+	var mats: Array = parts["materials"]
 	var coat := FurCoat.new()
 	coat.name = "FurCoat"
 	coat._actor = actor
 	coat._lod = data().get("lod", {})
-	var key := "%s|%s" % [species, q]
-	if not _materials.has(key):
-		var layers := int(level.get("layers", 8))
-		var src := built["material"] as BaseMaterial3D
-		var albedo: Texture2D = src.albedo_texture if src != null else null
-		var normal: Texture2D = src.normal_texture if src != null else null
-		@warning_ignore("integer_division")
-		_materials[key] = [_shell_chain(layers, 1, profile, albedo, normal), _shell_chain(layers, 2, profile, albedo, normal),
-				_fin_material(profile, albedo, normal)]
-	var mats: Array = _materials[key]
 	coat._full_mat = mats[0]
 	coat._half_mat = mats[1]
 	coat.shell = _instance(mi, built["shell"], "FurShells")
@@ -102,6 +85,54 @@ static func attach(actor: WildlifeActor, rig: Node3D, species: StringName) -> Fu
 	actor.add_child(coat)
 	coat.set_tier(Tier.OFF)
 	return coat
+
+
+## Przy wczytaniu świata: buduje siatki i materiały gatunku (ok. 150 ms na wilka) i pokazuje je silnikowi
+## na modelu rozgrzewkowym (PerfPrewarm), żeby pierwsze zwierzę w grze nie zacinało klatki.
+static func prewarm(rig: Node3D, species: StringName) -> bool:
+	var parts := _prepare(rig, species)
+	if parts.is_empty():
+		return false
+	var mi: MeshInstance3D = parts["source"]
+	var built: Dictionary = parts["built"]
+	var mats: Array = parts["materials"]
+	for k in 2:
+		var shell_mi := _instance(mi, built["shell"], "FurPrewarmShells%d" % k)
+		shell_mi.material_override = mats[k]
+		shell_mi.visible = true
+	var fin_mesh := built["fins"] as ArrayMesh
+	if fin_mesh.get_surface_count() > 0:
+		var fin_mi := _instance(mi, fin_mesh, "FurPrewarmFins")
+		fin_mi.material_override = mats[2]
+		fin_mi.visible = true
+	return true
+
+
+## Wspólna dla gatunku część: model źródłowy, siatki futra i materiały (z pamięci, gdy już są).
+static func _prepare(rig: Node3D, species: StringName) -> Dictionary:
+	var q := quality()
+	var level: Dictionary = data().get("levels", {}).get(q, {})
+	var profile: Dictionary = data().get("species", {}).get(String(species), {})
+	if level.is_empty() or profile.is_empty():
+		return {}
+	var meshes := rig.find_children("*", "MeshInstance3D", true, false)
+	if meshes.is_empty():
+		return {}
+	var mi := meshes[0] as MeshInstance3D
+	var skeleton := mi.get_node_or_null(mi.skeleton) as Skeleton3D
+	var built := FurMesh.build(mi, skeleton, profile)
+	if built.is_empty():
+		return {}
+	var key := "%s|%s" % [species, q]
+	if not _materials.has(key):
+		var layers := int(level.get("layers", 8))
+		var src := built["material"] as BaseMaterial3D
+		var albedo: Texture2D = src.albedo_texture if src != null else null
+		var normal: Texture2D = src.normal_texture if src != null else null
+		@warning_ignore("integer_division")
+		_materials[key] = [_shell_chain(layers, 1, profile, albedo, normal), _shell_chain(layers, 2, profile, albedo, normal),
+				_fin_material(profile, albedo, normal)]
+	return {"source": mi, "built": built, "materials": _materials[key]}
 
 
 static func _instance(source: MeshInstance3D, mesh: ArrayMesh, node_name: String) -> MeshInstance3D:

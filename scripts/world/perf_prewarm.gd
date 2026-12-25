@@ -54,6 +54,10 @@ static func creatures(world: Node3D, director: EnemyDirector, wildlife: Wildlife
 		for rec: Dictionary in wildlife.records:
 			var species := WildlifeActor.species_config(rec["species"])
 			paths.append(String(species.get("model", "")))
+	var fur_species: Dictionary = {}  # ścieżka modelu -> gatunek (futro budowane przy wczytaniu)
+	if wildlife != null:
+		for rec: Dictionary in wildlife.records:
+			fur_species[String(WildlifeActor.species_config(rec["species"]).get("model", ""))] = rec["species"]
 	var done: Array[String] = []
 	for path: String in paths:
 		if path in done or not ResourceLoader.exists(path):
@@ -65,5 +69,7 @@ static func creatures(world: Node3D, director: EnemyDirector, wildlife: Wildlife
 		var model := scene.instantiate() as Node3D
 		world.add_child(model)
 		model.position = Vector3(0.0, -200.0, 0.0)
+		if fur_species.has(path):
+			FurCoat.prewarm(model, fur_species[path])
 		model.queue_free()
 	return done.size()

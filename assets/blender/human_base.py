@@ -273,7 +273,10 @@ def arms(m, p: Preset, col, grow: float = 0.0, x0: float = 0.125, x1: float = 0.
         m.loft(rings, lambda q, n=name: core.w_arm(q, n), col, part, mat, cap0=True, seam=0.75)
 
 
-def hands(m, bones: dict, p: Preset, palm_col: str = "skin", finger_col: str = "skin"):
+def hands(m, bones: dict, p: Preset, palm_col: str = "skin", finger_col: str = "skin", thumb_r: float = 0.0128,
+          thumb_tip: float = 1.0, web: bool = False):
+    # thumb_tip < 1 skraca ostatni człon kciuka (koniec kości liścia wystaje poza palec), web = gruby kłąb u nasady
+    # (bez niego zgięty kciuk widać jako pętlę z prześwitem)
     """Dłoń: śródręcze z kłębem kciuka i kłykciami, pięć palców po trzy człony z pogrubionymi stawami."""
     k = p.hand
     for s, name in ((1, "L"), (-1, "R")):
@@ -293,8 +296,9 @@ def hands(m, bones: dict, p: Preset, palm_col: str = "skin", finger_col: str = "
                palm_col, core.HAND, sides=8, power=0.9)
         for finger in ("f_index", "f_middle", "f_ring", "f_pinky", "thumb"):
             segs = [bones["DEF-%s.%02d.%s" % (finger, i, name)] for i in (1, 2, 3)]
-            r = {"thumb": 0.0128, "f_pinky": 0.0090}.get(finger, 0.0104) * k
-            pts = [segs[0][0], segs[1][0], segs[2][0], segs[2][1]]
+            r = {"thumb": thumb_r, "f_pinky": 0.0090}.get(finger, 0.0104) * k
+            end = segs[2][0].lerp(segs[2][1], thumb_tip) if finger == "thumb" else segs[2][1]
+            pts = [segs[0][0], segs[1][0], segs[2][0], end]
             names = ["DEF-hand." + name] + ["DEF-%s.%02d.%s" % (finger, i, name) for i in (1, 2, 3)]
             d0 = (pts[1] - pts[0]).normalized()
             rows = [(pts[0] - d0 * 0.018, r * 1.12, {names[0]: 0.6, names[1]: 0.4}),
@@ -305,6 +309,8 @@ def hands(m, bones: dict, p: Preset, palm_col: str = "skin", finger_col: str = "
                     (pts[2], r * 0.96, {names[2]: 0.5, names[3]: 0.5}),
                     (pts[2].lerp(pts[3], 0.7), r * 0.80, {names[3]: 1.0}),
                     (pts[3], r * 0.55, {names[3]: 1.0})]
+            if web and finger == "thumb":
+                rows = [(q, rad * (2.1, 1.9, 1.6, 1.25, 1.0, 1.0, 1.0, 1.0)[n], w) for n, (q, rad, w) in enumerate(rows)]
             prev = None
             for q, rad, w in rows:
                 u = Vector((0, 0, 1))

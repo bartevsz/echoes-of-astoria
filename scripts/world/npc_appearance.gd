@@ -173,6 +173,7 @@ static func dress(rig: Node, id: String, variant: int) -> MeshInstance3D:
 	body.skin = mesh[1]
 	skeleton.add_child(body)
 	body.skeleton = NodePath("..")
+	HairSim.attach(body, id)  # ruch włosów; null dla postaci bez wpisu w data/fur_hair.json
 	# Wzrost postaci (tylko "folk"): skala riga, stopy zostają w punkcie postawienia.
 	if rig is Node3D and config(id).has("height"):
 		(rig as Node3D).scale = Vector3.ONE * float(config(id)["height"])
