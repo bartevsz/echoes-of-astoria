@@ -341,6 +341,100 @@ func test_chest_and_face_stay_on_player_through_attacks() -> void:
 		await _close(a)
 
 
+## Zgłoszenie z gry „atakuje plecami”: gracz w ruchu (krąży w sprincie, przebiega obok, unik i przewrót za plecy).
+## W żadnej klatce ataku pierś ani twarz nie odwracają się dalej niż na bok (90 st.), a po urwanym albo skończonym
+## ciosie potwór obraca się do gracza w ciągu 1,5 s.
+func test_never_strikes_with_back_to_a_moving_player() -> void:
+	for key: StringName in [&"claws", &"bite", &"sweep"]:
+		var dist := {&"claws": 2.1, &"bite": 3.6, &"sweep": 2.0}[key] as float
+		for how: StringName in [&"krazy", &"przebiega", &"unik", &"przewrot"]:
+			for sg: float in [1.0, -1.0]:
+				var a := await _arena(Vector3(0.0, 0.0, dist))
+				var p := a["p"] as PlayerController
+				p.god_mode = true
+				p.set_physics_process(false)
+				var m := await _spawn(a, Vector3.ZERO)
+				m.target = p
+				await _frames(20)
+				assert_true(m.start_attack(key), "%s: start" % key)
+				var r := await _run_around(m, p, m.hit_times(key)[0], how, sg)
+				var tag := "%s, %s %+d" % [key, how, int(sg)]
+				assert_lt(float(r["chest"]), 90.0, "%s: pierś w ataku (%.0f st.)" % [tag, r["chest"]])
+				assert_lt(float(r["face"]), 90.0, "%s: twarz w ataku (%.0f st.)" % [tag, r["face"]])
+				for i in 90:
+					await tree.physics_frame
+				if m.state != ArenaMonster.State.ATTACK:
+					assert_lt(_bone_angle(m, p, "Torso"), 45.0, "%s: po ataku obraca się do gracza" % tag)
+				await _close(a)
+
+
+## Rusza graczem według `how`, dopóki trwa atak; zwraca największe kąty piersi i głowy w klatkach ataku.
+func _run_around(m: MonsterWezoludz, p: PlayerController, hit: float, how: StringName, sg: float) -> Dictionary:
+	var out := {"chest": 0.0, "face": 0.0}
+	var from := Vector3.ZERO
+	var t := 0.0
+	while m.state == ArenaMonster.State.ATTACK and t < 5.0:
+		var rel := (p.global_position - m.global_position) * Vector3(1.0, 0.0, 1.0)
+		var at := p.global_position
+		match how:
+			&"krazy":
+				at = m.global_position + rel.rotated(Vector3.UP, sg * 6.0 / maxf(rel.length(), 1.0) / 60.0)
+			&"przebiega":
+				if t > hit - 0.7:
+					from = p.global_position if from == Vector3.ZERO else from
+					at = p.global_position.move_toward(from + Vector3(sg * 1.4, 0.0, -6.0), 6.5 / 60.0)
+			_:
+				var span := 0.3 if how == &"unik" else 0.55
+				if t > hit - span:
+					from = rel if from == Vector3.ZERO else from
+					at = m.global_position + from.rotated(Vector3.UP, sg * PI * 0.92 * clampf((t - hit + span) / span, 0.0, 1.0))
+		p.global_position = Vector3(at.x, 0.02, at.z)
+		await tree.physics_frame
+		t += 1.0 / 60.0
+		if m.state == ArenaMonster.State.ATTACK:
+			out["chest"] = maxf(out["chest"], _bone_angle(m, p, "Torso"))
+			out["face"] = maxf(out["face"], _bone_angle(m, p, "Head"))
+	return out
+
+
+## Przyczyna „ciągle atakuje plecami”: załoga zamku wisiała pod obróconym węzłem Zamek (110 st.), a potwory obracają
+## się w kątach świata. Na prawdziwej mapie, pod reżyserem zamku, stają przodem do gracza i tak uderzają.
+func test_castle_garrison_faces_and_strikes_the_player() -> void:
+	var w := (load("res://scenes/world/world_map.tscn") as PackedScene).instantiate() as WorldMapWorld
+	tree.root.add_child(w)
+	await _frames(40)
+	w.enemies.set_enemies_enabled(false)
+	var d: EnemyDirector = w.castle.director
+	d.set_enemies_enabled(false)
+	assert_true(d.global_basis.is_equal_approx(Basis.IDENTITY), "reżyser zamku bez obrotu")
+	var at := (w.castle.find_child("ENEMY_Wezoludz_Z01", true, false) as Node3D).global_position
+	var p := w.player
+	p.god_mode = true
+	p.set_physics_process(false)
+	for i in 4:
+		var side := Vector3(0.0, 0.0, 2.1).rotated(Vector3.UP, TAU * i / 4.0 + 0.3)
+		p.global_position = at + side + Vector3(0.0, 0.05, 0.0)
+		var m := ArenaMonster.spawn(d, KIND, at + Vector3(0.0, 0.02, 0.0), atan2(-side.x, -side.z), 9, 3) as MonsterWezoludz
+		m.autonomous = false
+		m.director = null
+		m.target = p
+		await _frames(60)
+		assert_lt(_bone_angle(m, p, "Torso"), 30.0, "strona %d: stoi przodem" % i)
+		assert_true(m.start_attack(&"claws"), "strona %d: atak rusza" % i)
+		var worst := 0.0
+		while m.state == ArenaMonster.State.ATTACK:
+			p.global_position = at + side + Vector3(0.0, 0.05, 0.0)
+			await tree.physics_frame
+			worst = maxf(worst, _bone_angle(m, p, "Torso"))
+		assert_lt(worst, 45.0, "strona %d: pierś przez cały atak (%.0f st.)" % [i, worst])
+		assert_eq(m.aborted, 0, "strona %d: cios niepotrzebnie urwany" % i)
+		m.queue_free()
+		await tree.process_frame
+	w.queue_free()
+	await tree.process_frame
+	await tree.process_frame
+
+
 ## Gracz z boku albo z tyłu: najpierw obrót, cios rusza dopiero przodem.
 func test_does_not_start_attack_sideways() -> void:
 	for at: Vector3 in [Vector3(2.2, 0.0, 0.0), Vector3(0.0, 0.0, -2.2), Vector3(-1.6, 0.0, 1.2)]:

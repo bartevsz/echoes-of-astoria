@@ -541,6 +541,9 @@ func start_garrison() -> void:
 		return
 	director = EnemyDirector.new()
 	director.name = "RezyserZamku"
+	# Potwory obracają się przez rotation.y w kątach świata: rodzic nie może dziedziczyć obrotu zamku (110 st.),
+	# inaczej stoją i biją bokiem albo plecami do gracza.
+	director.top_level = true
 	director.manages_player = false
 	director.indoor = true
 	director.height_fn = func(_x: float, _z: float) -> float: return global_position.y

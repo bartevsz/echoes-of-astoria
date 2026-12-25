@@ -48,6 +48,12 @@ static var _skins: Dictionary = {}
 
 ## Największy kąt do gracza, przy którym wolno zacząć atak.
 const START_ANGLE := deg_to_rad(37.0)
+## Gracz dalej niż tyle od przodu ciała w trakcie ataku: cios i tak by nie sięgnął, więc atak się urywa i potwór
+## się obraca, zamiast dograć klip w pustkę plecami do gracza. TODO(blocker: B253): liczba własna.
+const ABORT_ANGLE := deg_to_rad(65.0)
+## Talia i tułów wyprzedzają obrót ciała w stronę gracza: od LEAD_DEAD, najwyżej o LEAD_MAX.
+const LEAD_DEAD := 0.15
+const LEAD_MAX := 0.9
 
 enum Mode { APPROACH, CIRCLE, COMMIT, WITHDRAW }
 
@@ -60,6 +66,7 @@ var clip: StringName = &""
 ## Liczniki taktyki (diagnostyka, testy).
 var misses: int = 0
 var retreats: int = 0
+var aborted: int = 0
 
 var _mode_t: float = 0.0
 var _circle_side: float = 1.0
@@ -82,6 +89,7 @@ var _tail: PackedInt32Array = PackedInt32Array()
 var _len: PackedFloat32Array = PackedFloat32Array()
 var _marker_local: Dictionary = {}
 var _hip: float = 0.0
+var _lead: float = 0.0
 ## Ślad ogona w świecie (głowy członów DRAG_FROM..koniec) i jego udział w pozie (0: sam klip).
 var _trail: PackedVector3Array = PackedVector3Array()
 var _drag_w: float = 0.0
@@ -183,6 +191,8 @@ func _on_reset() -> void:
 	clip = &""
 	misses = 0
 	retreats = 0
+	aborted = 0
+	_lead = 0.0
 	_mode_t = 0.0
 	_circle_side = 1.0 if _rng.randf() < 0.5 else -1.0
 	_crowd_t = 0.0
@@ -383,6 +393,8 @@ func _tick_retreat(dist: float, dir: Vector3, delta: float) -> void:
 		_circle_side = -_circle_side
 		_enter(Mode.CIRCLE)
 		return
+	if absf(_to_target_angle()) > PI / 3.0:
+		return  # najpierw się obraca: nie odpełza tyłem do gracza
 	set_walk(_centered(-dir), _tactic("withdraw_speed", 2.8))
 
 
@@ -438,6 +450,8 @@ func _turn_to(dir: Vector3, delta: float, rate: float) -> void:
 	if dir.length_squared() < 0.0001:
 		return
 	var diff := angle_difference(rotation.y, atan2(-dir.x, -dir.z))
+	if absf(diff) > PI * 0.5:
+		rate *= 1.6  # gracz za plecami: żwawszy obrót, ale nadal bez pstryknięcia
 	rotation.y += clampf(diff * minf(1.0, 9.0 * delta), -rate * delta, rate * delta)
 
 
@@ -499,6 +513,9 @@ func _begin_attack(key: StringName) -> void:
 
 
 func _tick_attack(delta: float) -> void:
+	if absf(_to_target_angle()) > ABORT_ANGLE:
+		_abort_attack()
+		return
 	match attack_key:
 		&"claws":
 			_tick_claws(delta)
@@ -511,6 +528,32 @@ func _tick_attack(delta: float) -> void:
 			return
 	if attack_key != &"" and attack_t >= attack_length(attack_key):
 		_finish_attack()
+
+
+## Kąt w poziomie od przodu ciała do gracza (dodatni w lewo); 0 bez celu albo gdy gracz stoi w osi potwora.
+func _to_target_angle() -> float:
+	if target == null or not is_instance_valid(target) or target.is_dead or flat_dist_to_target() < 0.3:
+		return 0.0
+	var dir := flat_dir_to_target()
+	return angle_difference(rotation.y, atan2(-dir.x, -dir.z))
+
+
+## Gracz uciekł za bok albo plecy: koniec ciosu, dalej obrót (klip ruchu sam się wmiesza).
+func _abort_attack() -> void:
+	aborted += 1
+	_scripted_motion = false
+	set_telegraph(false)
+	var c := attack_cfg(attack_key)
+	var hit := _landed
+	if not hit:
+		misses += 1
+	end_attack(float(c.get("cooldown", 4.0)))
+	if state == State.CHASE:
+		if hit:
+			_enter(Mode.CIRCLE)
+		else:
+			retreats += 1
+			_enter(Mode.WITHDRAW)
 
 
 func _finish_attack() -> void:
@@ -843,7 +886,18 @@ func _layer_body(delta: float) -> void:
 	if _jolt.length() > 0.002:
 		_turn_bone(&"Torso", Basis.from_euler(_jolt * 0.6))
 		_turn_bone(&"Head", Basis.from_euler(_jolt * 0.9))
+	_layer_lead(delta)
 	_layer_look(delta)
+
+
+## Górna połowa ciała obraca się ku graczowi przed ogonem i biodrami, także gdy ciało jeszcze dokręca.
+func _layer_lead(delta: float) -> void:
+	var a := _to_target_angle() if state in [State.CHASE, State.ATTACK] else 0.0
+	var want := signf(a) * clampf(absf(a) - LEAD_DEAD, 0.0, LEAD_MAX)
+	_lead = lerpf(_lead, want, 1.0 - exp(-14.0 * delta))
+	if absf(_lead) > 0.003:
+		_turn_bone(&"Waist", Basis(Vector3.UP, _lead * 0.45))
+		_turn_bone(&"Torso", Basis(Vector3.UP, _lead * 0.55))
 
 
 ## Głowa i szyja pilnują gracza. W pościgu i ataku poprawka skrętu liczy się od tego, gdzie głowę zostawił

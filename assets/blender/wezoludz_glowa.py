@@ -36,8 +36,8 @@ SKULL_RING = [(0.0, 0.085, True), (0.42, 0.07, True), (0.76, 0.035, True), (0.93
               (0.66, 0.94, False), (0.46, 0.98, False), (0.23, 0.996, False), (0.0, 1.0, False)]
 JAW_RING = [(0.0, 0.83, True), (0.45, 0.87, True), (0.78, 0.95, True), (0.93, 1.0, False), (1.0, 0.91, False),
             (1.0, 0.72, False), (0.95, 0.50, False), (0.83, 0.28, False), (0.63, 0.12, False), (0.35, 0.03, False), (0.0, 0.0, False)]
-# udział głowy użytkownika w miksie (0 = sama nowa czaszka, 1 = jego sylwetka i proporcje); wybór tymczasowy 50/50
-MIX = float(os.environ.get("WEZ_MIX", "0.5"))
+# udział głowy użytkownika w miksie (0 = sama nowa czaszka, 1 = jego sylwetka i proporcje); domyślnie 0, jak wezoludz.glb w grze (użytkownik jeszcze nie wybrał)
+MIX = float(os.environ.get("WEZ_MIX", "0.0"))
 _PROFILE = None  # (wysokości nowej, wysokości jego, stosunek przodu, stosunek szerokości); ustawia build_head
 
 
@@ -390,7 +390,7 @@ def _fit_hood(M, first, hood, margin, join=False):
             hit = hood.ray_cast(Vector((p.x, p.y, 1.75)), Vector((0, 0, 1)))[0]
             if hit is not None and p.z > hit.z - margin:
                 p.z = hit.z - margin
-            elif hit is not None and join and p.x < 0.25 and p.z > 2.0 and hit.z - p.z < 0.08:
+            elif hit is not None and join and p.x < 0.25 and p.z > 2.0 and hit.z - p.z < 0.16:
                 p.z = hit.z - margin  # czubek czaszki dochodzi do dachu kaptura, bez prześwitu z boku
         if p.x < -0.10:
             o = Vector((0, FY, p.z))
