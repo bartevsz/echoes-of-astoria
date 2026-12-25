@@ -394,8 +394,14 @@ func is_guard_up() -> bool:
 
 
 ## Perfect block: krótka chwila od momentu, w którym blok zaczął chronić (block.perfect_window_sec). Bez kontry.
+## U gracza okno otwiera się już z wciśnięciem Shift (block.player_perfect_from_press, uwaga użytkownika 25.12):
+## cios, który trafia w trakcie unoszenia broni, też jest perfect block. Przeciwnik AI musi najpierw unieść broń.
 func is_perfect_block_moment() -> bool:
-	return is_guard_up() and _block_t <= block_raise_sec() + CombatTuning.value("block", "perfect_window_sec", 0.15)
+	return blocking and (is_guard_up() or _perfect_from_press()) and _block_t <= block_raise_sec() + CombatTuning.value("block", "perfect_window_sec", 0.15)
+
+
+func _perfect_from_press() -> bool:
+	return _player != null and _player.team_group == &"player" and bool(CombatTuning.section("block").get("player_perfect_from_press", true))
 
 
 ## Czas uniesienia bloku bieżącą bronią [s] (data/combat_feel.json → block_raise, TODO(blocker: B262)).
@@ -543,12 +549,12 @@ func block_speed_mult() -> float:
 	return CombatTuning.value("block", "speed_mult", 0.55) if blocking else 1.0
 
 
-## Nadchodzący cios wręcz / pocisk w stanie bloku (chroni dopiero uniesiona garda). Zwraca {"result": &"none"|&"block"|&"guard_break", "damage": float}.
+## Nadchodzący cios wręcz / pocisk w stanie bloku (chroni uniesiona garda albo perfect block). Zwraca {"result": &"none"|&"block"|&"guard_break", "damage": float}.
 ## Blok: obrażenia ×block.damage_mult, koszt staminy wg ciosu. Guard break: ciężki cios (heavy_breaks_guard) albo brak
 ## staminy na pochłonięcie — blok pęka, pełne obrażenia, chwilowy zakaz bloku i odrzut. Tylko z przodu (arc_deg).
 func try_block_incoming(attacker: Node, damage: float, is_heavy: bool) -> Dictionary:
 	# Cios w gardę, która właśnie opadła z wyczerpania, też ją łamie.
-	if _player == null or (not is_guard_up() and exhausted_guard_t <= 0.0) or not _attacker_in_front(attacker):
+	if _player == null or (not is_guard_up() and not is_perfect_block_moment() and exhausted_guard_t <= 0.0) or not _attacker_in_front(attacker):
 		return {"result": &"none", "damage": damage}
 	var cost := CombatTuning.value("block", "stamina_heavy" if is_heavy else "stamina_light", 10.0)
 	if is_perfect_block_moment():

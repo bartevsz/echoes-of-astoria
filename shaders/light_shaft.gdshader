@@ -27,10 +27,12 @@ varying vec3 v_local;
 varying vec3 v_world;
 // Kamera w układzie bryły: liczona raz na wierzchołek, nie na piksel.
 varying flat vec3 v_origin;
+varying flat vec3 v_axis;
 
 void vertex() {
 	v_local = VERTEX;
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_axis = MODEL_MATRIX[1].xyz;
 	v_origin = (inverse(MODEL_MATRIX) * vec4(INV_VIEW_MATRIX[3].xyz, 1.0)).xyz;
 }
 
@@ -63,9 +65,10 @@ void fragment() {
 		vec2 q = p.xz / mix(half_start, vec2(1.0), h);
 		vec2 q2 = q * q;
 		float r_round = q2.x + q2.y;
+		// Kwadraty: jasność i jej nachylenie schodzą do zera na brzegu, więc nie widać krawędzi bryły.
 		float round_w = max(1.0 - r_round, 0.0);
 		vec2 edge = max(1.0 - q2 * q2, vec2(0.0));
-		float cross_w = mix(round_w, edge.x * edge.y, rect);
+		float cross_w = mix(round_w * round_w, edge.x * edge.x * edge.y * edge.y, rect);
 		if (cross_w <= 0.0) {
 			continue;
 		}
@@ -80,6 +83,9 @@ void fragment() {
 	// Pył: powolny ruch w świecie, jedna próbka w środku przejazdu.
 	vec3 w = cam_world + (v_world - cam_world) * (0.5 * (t0 + t1) / frag_dist);
 	acc *= 0.55 + 0.9 * textureLod(dust_noise, w * 0.21 + vec3(0.012, -0.018, 0.009) * TIME, 0.0).r;
+	// Okno oglądane wzdłuż snopa daje płaską mgłę zamiast promieni, więc wtedy słabnie.
+	float along_view = abs(dot(normalize(v_world - cam_world), normalize(v_axis)));
+	acc *= 1.0 - 0.75 * rect * smoothstep(0.55, 0.95, along_view);
 	// Nasycenie: nawet długi przejazd przez snop nie wypala obrazu.
 	ALBEDO = shaft_color * (1.0 - exp(-acc * strength)) * peak;
 }

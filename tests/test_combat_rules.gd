@@ -136,7 +136,7 @@ func test_block_at_any_moment_gives_player_no_counter() -> void:
 		var up := wc.is_guard_up()
 		var perfect := wc.is_perfect_block_moment()
 		var res := p.take_hit(20.0, 7, false, Vector3.BACK, foe)
-		assert_eq(res["reaction"], &"blocked" if up else &"flinch", "%d klatek po Shift: blok albo zwykłe trafienie" % lead)
+		assert_eq(res["reaction"], &"blocked" if up or perfect else &"flinch", "%d klatek po Shift: blok albo zwykłe trafienie" % lead)
 		if perfect:
 			assert_almost_eq(float(res["dealt"]), 0.0, 1e-6, "%d klatek: perfect block bez obrażeń" % lead)
 			assert_almost_eq(st - p.stamina.current, CombatTuning.value("block", "stamina_light", 9.0), 1e-3, "%d klatek: perfect block kosztuje jak blok" % lead)
@@ -186,7 +186,12 @@ func test_perfect_block_window_for_player_and_enemy() -> void:
 			wc.blocking = true
 			wc._block_t = raise * 0.5
 			wc.exhausted_guard_t = 0.0
-			assert_false(wc.is_perfect_block_moment(), "w trakcie unoszenia nie ma perfect block")
+			var res_up := c.take_hit(20.0, 7, true, Vector3.BACK, pair[1])
+			if c == p:
+				assert_eq(res_up["reaction"], &"blocked", "%s: gracz odbija cios już w trakcie unoszenia" % w)
+				assert_almost_eq(float(res_up["dealt"]), 0.0, 1e-6, "%s: bez obrażeń" % w)
+			else:
+				assert_true(res_up["reaction"] != &"blocked", "AI w trakcie unoszenia jeszcze się nie zasłania")
 			wc.end_block()
 	assert_true(foe.taken.is_empty() and foe2.taken.is_empty(), "bez automatycznej kontry")
 	await _cleanup(a)
@@ -321,7 +326,7 @@ func test_block_raise_min_hold_lower_and_cooldown() -> void:
 		await _tap(a, &"blok")  # samo stuknięcie
 		assert_true(wc.is_blocking(), "%s: wciśnięcie zaczyna unosić broń" % w)
 		assert_false(wc.is_guard_up(), "%s: jeszcze nie chroni" % w)
-		assert_eq(p.take_hit(5.0, 7, false, Vector3.BACK, foe)["reaction"], &"flinch", "%s: cios w czasie unoszenia wchodzi" % w)
+		assert_eq(p.take_hit(5.0, 7, false, Vector3.BACK, foe)["reaction"], &"blocked", "%s: cios w czasie unoszenia to perfect block" % w)
 		var up_at := -1
 		var down_at := -1
 		for i in range(1, 90):

@@ -152,6 +152,9 @@ func _add(kind: String, k: Dictionary, xf: Transform3D, start: Vector2, rect: bo
 	mat.set_shader_parameter("beam_contrast", float(k["kontrast"]))
 	mat.set_shader_parameter("strength", 0.0)
 	mat.set_shader_parameter("fade_out", float(k.get("zanik_od", 0.35)))
+	mat.set_shader_parameter("peak", float(k.get("szczyt", 0.2)))
+	mat.set_shader_parameter("fade_in", float(k.get("wejscie", 0.16)))
+	mat.set_shader_parameter("steps", int(k.get("kroki", 8)))
 	var mesh := MeshInstance3D.new()
 	mesh.name = "Snop_%s_%d" % [kind, shafts.size()]
 	mesh.mesh = _box
@@ -204,8 +207,18 @@ func choose(eye: Vector3, forward: Vector3) -> void:
 		s["d"] = d + absf(to.y) * 1.5
 		order.append(s)
 	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["d"] < b["d"])
-	for i in mini(int(config["limit"]), order.size()):
-		order[i]["on"] = true
+	# Okna mają osobny, mniejszy limit: zajmują dużo ekranu i to one kosztują najwięcej.
+	var used := 0
+	var windows := 0
+	for s in order:
+		if used >= int(config["limit"]):
+			break
+		if s["light"] == null and s["kind"] == "okno_dzien":
+			if windows >= int(config["limit_okien"]):
+				continue
+			windows += 1
+		s["on"] = true
+		used += 1
 
 
 func update(delta: float, camera: Camera3D) -> void:

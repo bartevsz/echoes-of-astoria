@@ -965,7 +965,9 @@ Najnowsze wpisy na górze. Przy każdym wpisie: data, co, kto i jak sprawdzono.
 - ✅ **Wężolud** z nowego `snake.blend` z dorobionymi dłońmi, czarna łuska, zbroja według obrazka użytkownika: sztywny kirys z wężami, kołnierz, karwasze, pasy. Testy 14/14, 10/10, 7/7, 5/5. 🟡 Po śmierci (ragdoll) ręce wchodzą w tułów do 22 cm.
 - ✅ **Adrenalina** (W7): pasek w prawym górnym rogu, liczby w `data/combat_feel.json` → `adrenaline`. `test_adrenaline` 10/10. W symulacji pełna w 8/32 walk z grupami, wyczerpanie w 3/32. TODO(blocker: B272).
 - ✅ **Ścieżka leśna** omija zamek (`paths.json`, `paths_mesh.res`, `castle_grounds.json`), teren bez zmian; zdublowany `Terrain3D2` usunięty. `test_castle_world` 8/8. 🟡 Osiem koron drzew nad ścieżką, strzępienie na skale za przedmurzem.
-- ✅ **Blok**: samo trzymanie nic nie kosztuje; stamina schodzi za zablokowany cios (9 / 22), PERFECT BLOCK kosztuje tyle samo i nie łamie gardy. Kontra usunięta, akcja `parry` usunięta z `project.godot`.
+- 🔄 **Promienie światła, etap 1** (`light_shafts.gd`, `light_shafts.json`, test_light_shafts 8/8): pochodnie, okna wielkiej sali, latarnie; koszt do 0,66 ms w sali. Czeka na ocenę siły okien; etap 2: B281.
+- ✅ **Rozmowa Garbatej**: usta, mruganie, miny; płynne ręce (wygładzanie dwustopniowe), błąd materiału w `_prewarm_faces` usunięty; testy 14/14, 1/1, 6/6.
+- ✅ **Blok**: samo trzymanie nic nie kosztuje; stamina schodzi za zablokowany cios (9 / 22), PERFECT BLOCK kosztuje tyle samo i nie łamie gardy; u gracza działa od wciśnięcia Shift (0,33–0,40 s zależnie od broni), u AI dopiero po uniesieniu broni (0,15 s). Kontra usunięta, akcja `parry` usunięta z `project.godot`.
 - ✅ **Dźwięk ostrzegawczy** 0,65–0,8 s przed ciężkim ciosem (`test_telegraph_audio` 12/12), nieodsłuchany. Uniki: 2 ładunki, 0,50 s. Sztylet: jeden, 3 staminy za lekki cios, premia z zaskoczenia. Mikstura w HUD.
 - ✅ **Lewa ręka w FPP** (`fpp_free_hand.gd`), ręce poza tułowiem w TPP. 🟡 Śmierć w trakcie ciosu sztyletem: skok dłoni ok. 13 cm; `test_weapon_grip` 2/3 (B269).
 - ✅ **Zwierzęta i topielec**: zachowania A1–A12 z `claude/uwagi-2026-12-23.md`. ⛔ Brak nagrania wycia wilka (B257).

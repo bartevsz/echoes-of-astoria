@@ -120,7 +120,17 @@ func _prewarm_faces() -> void:
 		DialoguePerformer.prewarm(actors[id], String(id))
 	var hero := _make_ekbert()
 	DialoguePerformer.prewarm(hero, "ekbert")
+	_strip_materials(hero)
 	hero.free()
+
+
+## Kopie materiałów trzyma tylko siatka postaci. Przy zwalnianiu węzła silnik porzuca je wcześniej niż
+## instancję w rendererze, stąd błędy "material is null" — dlatego najpierw zdejmujemy je z siatek.
+static func _strip_materials(hero: Node3D) -> void:
+	for n: Node in hero.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for s in mi.get_surface_override_material_count():
+			mi.set_surface_override_material(s, null)
 
 
 ## Ciało i plama są płaskie: leżą w płaszczyźnie gruntu (4 próbki wokół), obrót wokół Y z markera zostaje.
@@ -589,6 +599,7 @@ func _exit_tree() -> void:
 	# Scena usunięta w trakcie rozmowy nie może zostawić gracza zablokowanego.
 	if phase != Phase.IDLE and is_instance_valid(player):
 		if ekbert != null:
+			_strip_materials(ekbert)  # zginie razem z zadaniem
 			_leave_scene()  # HUD, ciało gracza, kamera i rozmówca jak przed rozmową
 		elif actors.has(_partner) and is_instance_valid(actors[_partner]):
 			_resume_partner()

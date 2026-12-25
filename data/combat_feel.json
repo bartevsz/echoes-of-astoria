@@ -140,6 +140,8 @@
     "guard_break_knockback": 5.5,
     "note_cycle": "W2: uniesienie (block_raise) -> garda co najmniej min_hold_sec -> opuszczanie lower_sec -> przerwa cooldown_sec. TODO(blocker: B262).",
     "perfect_window_sec": 0.15,
+    "player_perfect_from_press": true,
+    "note_press": "Uwaga uzytkownika 25.12 (okno za male): u gracza perfect block liczy sie od wcisniecia Shift, czyli przez block_raise + perfect_window_sec (0.33-0.40 s). AI: dopiero po uniesieniu broni.",
     "note_perfect": "Perfect block (decyzja uzytkownika 24.12): cios w tym czasie od chwili, gdy blok zaczal chronic = 0 obrazen, koszt staminy jak zwykly blok (25.12), ciezki cios nie lamie gardy. Bez kontry, krytyka, ogluszenia, nietykalnosci i spowolnienia czasu.",
     "min_hold_sec": 0.25,
     "lower_sec": 0.2,

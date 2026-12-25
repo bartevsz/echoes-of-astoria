@@ -276,7 +276,9 @@ func weight(shape: StringName) -> float:
 func face_nodes() -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
 	for f: Dictionary in _faces:
-		out.append(f["node"])
+		# Postać mogła już zniknąć (Ekbert po rozmowie).
+		if is_instance_valid(f["node"]):
+			out.append(f["node"])
 	return out
 
 
@@ -322,9 +324,16 @@ static func _vec(v: Variant) -> Vector3:
 func _hand(name_: String) -> Dictionary:
 	var h: Dictionary = (_library.get("hands", {}) as Dictionary).get(name_, {})
 	return {"p": _vec(h["p"]), "dir": _vec(h["dir"]), "palm": _vec(h["palm"]), "pole": _vec(h["pole"]),
-			"curl": float(h["curl"]), "index": float(h.get("index", -1.0)),
+			# Wskazujący bez własnej wartości zgina się jak reszta. Liczba, nie znacznik -1: poza jest
+			# interpolowana i przejście przez zero przerzucało palec (a z nim dłoń przy twarzy) w jednej klatce.
+			"curl": float(h["curl"]), "index": _index_curl(h),
 			"thumb": float(h.get("thumb", 16.0)), "face": float(h.get("face", 0.0)),
 			"straight": float(h.get("straight", 0.0))}
+
+
+static func _index_curl(h: Dictionary) -> float:
+	var own := float(h.get("index", -1.0))
+	return own if own >= 0.0 else float(h["curl"]) * 0.92
 
 
 ## Wskazanie: ramię i dłoń obrócone w stronę celu w świecie (tylko po stronie ręki i przed siebie).
@@ -370,9 +379,10 @@ func _update_pose() -> void:
 	var head := _vec(pose.get("head", [0, 0, 0]))
 	# Zerknięcia: na chwilę głowa i oczy w bok, potem wracają na rozmówcę.
 	var away := local_look_away()
-	head += _glance if _glance_left > 0.0 else Vector3.ZERO
+	# Głowa idzie tylko część drogi (resztę robią oczy), żeby twarz nie odwracała się od kadru trzy czwarte.
+	head += _glance * Vector3(1.0, 0.6, 1.0) if _glance_left > 0.0 else Vector3.ZERO
 	head.x += away * 6.0
-	head.y += away * (-14.0)
+	head.y += away * (-9.0)  # więcej skrętu plus głowa z gestu zwracały twarz prawie na wprost kamery
 	if _nod >= 0.0:
 		head.x += sin(clampf(_nod / 0.5, 0.0, 1.0) * PI) * 9.0
 	if speaking:

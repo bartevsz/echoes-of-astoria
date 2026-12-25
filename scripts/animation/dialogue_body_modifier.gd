@@ -3,7 +3,7 @@ extends SkeletonModifier3D
 
 ## Ręce (IK dwóch kości), palce, tułów i głowa podczas rozmowy — nakładane na spokojny klip postawy, więc nogi
 ## i stopy zostają nietknięte. Pozy w układzie modelu (x na zewnątrz danej strony, y w górę, z w przód).
-## Każdy parametr dochodzi do celu sprężyście, więc zmiany gestów nie skaczą.
+## Ręce, tułów i głowa dochodzą do celu dwustopniowo: ruch zaczyna się i kończy łagodnie, bez szarpnięcia.
 
 const SIDES := ["Left", "Right"]
 const FINGERS := ["Index", "Middle", "Ring", "Little"]
@@ -13,7 +13,10 @@ const CURL_DEG := [52.0, 64.0, 42.0]
 const TOGETHER_DEG := [4.0, 1.0, -2.5, -6.0]
 ## Od nadgarstka do opuszki wskazującego wzdłuż dłoni i w stronę jej wnętrza [m].
 const TIP_REACH := Vector2(0.165, 0.030)
-const FOLLOW: float = 5.5
+## Tempo każdego z dwóch stopni wygładzania [1/s] (ręce i tułów; obrót do rozmówcy; drobne ruchy głowy).
+const FOLLOW: float = 7.0
+const LOOK_FOLLOW: float = 8.0
+const HEAD_FOLLOW: float = 13.0
 
 ## Cel: {"L": {...}, "R": {...}, "lean": Vector3 (skłon, skręt, przechył) [st.], "shrug": float}.
 var target: Dictionary = {}
@@ -30,6 +33,9 @@ var stoop: float = 0.0
 var eyes_at := Vector3.INF
 
 var _state: Dictionary = {}
+var _mid: Dictionary = {}  # pierwszy stopień: idzie za celem, a _state za nim
+var _look_mid := Vector2.ZERO
+var _head_mid := Vector3.ZERO
 var _look := Vector2.ZERO
 var _head := Vector3.ZERO
 var _time: float = 0.0
@@ -75,8 +81,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	var k := 1.0 - exp(-delta * FOLLOW)
 	if _state.is_empty():
 		_state = target.duplicate(true)
+		_mid = target.duplicate(true)
 	else:
-		_approach(_state, target, k)
+		_approach(_mid, target, k)
+		_approach(_state, _mid, k)
 	var lean: Vector3 = _state["lean"]
 	var breath := sin(_time * 1.55) * 0.7 * breath_scale
 	_turn(sk, "Spine", _angles(Vector3(lean.x * 0.55, lean.y * 0.4, lean.z * 0.5)))
@@ -256,8 +264,12 @@ func _head_look(sk: Skeleton3D, delta: float) -> void:
 			# W górę głowa idzie tylko trochę (resztę robią oczy), żeby nie zadzierać brody do kogoś stojącego wyżej.
 			want.x = clampf(rad_to_deg(atan2(-d.y, Vector2(d.x, d.z).length())), -7.0, 26.0)
 			want.y = clampf(rad_to_deg(atan2(d.x, d.z)), -48.0, 48.0)
-	_look = _look.lerp(want, 1.0 if _snap else 1.0 - exp(-delta * 4.0))
-	_head = _head.lerp(head_offset, 1.0 if _snap else 1.0 - exp(-delta * 7.0))
+	var look_k := 1.0 if _snap else 1.0 - exp(-delta * LOOK_FOLLOW)
+	var head_k := 1.0 if _snap else 1.0 - exp(-delta * HEAD_FOLLOW)
+	_look_mid = _look_mid.lerp(want, look_k)
+	_look = _look.lerp(_look_mid, look_k)
+	_head_mid = _head_mid.lerp(head_offset, head_k)
+	_head = _head.lerp(_head_mid, head_k)
 	_snap = false
 	var rest_q := (_rest["Head"] as Transform3D).basis.get_rotation_quaternion()
 	var goal := _angles(Vector3(_look.x + _head.x, _look.y + _head.y, _head.z))
