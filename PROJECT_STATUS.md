@@ -5,7 +5,7 @@
 > **Scena główna:** `res://scenes/world/world_map.tscn` (wg `project.godot`)
 > **Testy:** pełny przebieg 25.12 ok. 1:30: 662/683 (96 zestawów); po nim poprawiono 3 zestawy (8 testów mierzyło za wcześnie lub po nazwie), zostaje 13 znanych błędów. Pełnego przebiegu po zmianach nie powtórzono.
 >
-> Dokument opisuje to, co faktycznie jest w plikach projektu i co zostało sprawdzone: kod, dane, sceny, testy, raporty agentów i rendery kontrolne. Polecenia, które nie mają pokrycia w kodzie, są oznaczone jako niezrealizowane. Projekt nie jest repozytorium git, więc historia zmian w sekcji 12 pochodzi z raportów i dat plików.
+> Dokument opisuje to, co faktycznie jest w plikach projektu i co zostało sprawdzone: kod, dane, sceny, testy, raporty agentów i rendery kontrolne. Polecenia, które nie mają pokrycia w kodzie, są oznaczone jako niezrealizowane. Repozytorium git istnieje od 25.12.2026, więc historia zmian w sekcji 12 pochodzi z raportów i dat plików.
 
 ## Spis treści
 
@@ -953,7 +953,7 @@ Najnowsze wpisy na górze. Przy każdym wpisie: data, co, kto i jak sprawdzono.
 - ✅ **Pipeline animacji** po wytycznych użytkownika: `skeleton_ik_util.gd`, kolejność modyfikatorów w `CharacterAnimator.order_modifiers()`. Zostaje znane przekroczenie w `test_weapon_grip` (2/3).
 - ✅ **Audyt** (`claude/audyt-kodu-2026-12-25.md`): naprawione podwójne doświadczenie za potwora zabitego efektem i potwory wracające po zabiciu; reszta listy czeka. HUD nie sypie już błędami po usunięciu gracza. Ostrzeżenia GDScript usunięte z 34 skryptów.
 - ✅ **Oczy Ekberta** jak u NPC. 🔄 Herby Ala Solus (wersja 2), pierwsi trzej nowi NPC, mimika i gesty, futro wilka: w toku, bez oceny użytkownika.
-- `.gitignore` i `.gitattributes` przygotowane pod GitHub; repozytorium jeszcze nie istnieje.
+- ✅ **GitHub:** prywatne repozytorium, gałęzie `robocze` i `gra` (eksport Windows, 1920x1080); instrukcja w `claude/github.md`. Eksport uruchomiony na Linuksie bez błędów, `.exe` na Windowsie niesprawdzony.
 - **Testy po wstawieniu zadania:** world_wildlife 3/3, woodcutter_hut 7/7, world_locations 7/7, world_enemies 10/10, performance_budget 8/8, world_map 16/21 (znane skutki ręcznej rzeźby i układu sceny). Pełnego przebiegu nie powtórzono.
 - **Blokery do decyzji:** B273–B280.
 
