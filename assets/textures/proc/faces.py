@@ -89,7 +89,8 @@ def paint(c: dict, rng) -> tuple:
     pale = c.get("pale", False)
     hair = P.hex_rgb(c.get("hair", "#2d1e15"))
     mott = P.fbm(rng, 34, 4, N)
-    rgb = tone * (1.0 + 0.030 * mott + 0.018 * P.noise(rng, 3.0, size=N))[..., None]
+    rough_skin = 1.0 - 0.75 * c.get("smooth", 0.0)
+    rgb = tone * (1.0 + (0.030 * mott + 0.018 * P.noise(rng, 3.0, size=N)) * rough_skin)[..., None]
     height = np.zeros((N, N))
 
     def shade(mask, colour_mul):
@@ -115,7 +116,7 @@ def paint(c: dict, rng) -> tuple:
         shade(soft(s * 0.074, 1.712, 0.016, 0.040), mild((0.90, 0.90, 0.92)))
         shade(soft(s * 0.044, 1.640 - 0.004, 0.014, 0.016) * (0.5 + 0.6 * c.get("gaunt", age)), mild((0.84, 0.82, 0.82)))
         # Oczodół i cienie przy nosie.
-        shade(soft(s * ex, ez + 0.003, 0.019, 0.0115, 2.6) * 0.9, (0.74, 0.69, 0.68) if not pale else (0.46, 0.40, 0.46))
+        shade(soft(s * ex, ez + 0.003, 0.019, 0.0115, 2.6) * 0.9 * c.get("socket", 1.0), (0.74, 0.69, 0.68) if not pale else (0.46, 0.40, 0.46))
         shade(soft(s * 0.0125, 1.690, 0.0055, 0.022), mild((0.82, 0.78, 0.77)))
         shade(soft(s * ex, ez - 0.0125, 0.013, 0.0038) * (age * 0.9 + c.get("tired", 0.0)), (0.80, 0.72, 0.74))
         shade(soft(s * 0.012, FL.NOSE_TIP_Z - 0.001, 0.0038, 0.0060), mild((0.72, 0.62, 0.60)))       # skrzydełko
@@ -123,8 +124,8 @@ def paint(c: dict, rng) -> tuple:
     shade(soft(0, FL.NOSTRIL_Z - 0.0030, 0.014, 0.0036), mild((0.62, 0.52, 0.50)))                        # cień pod nosem
     for s in (1, -1):
         shade(soft(s * 0.0066, FL.NOSTRIL_Z - 0.0002, 0.0042, 0.0021), mild((0.40, 0.30, 0.28)))           # nozdrza
-    shade(soft(0, 1.6145, 0.015, 0.0038), (0.74, 0.68, 0.66))                                        # pod wargą
-    shade(soft(0, 1.585, 0.05, 0.008), (0.80, 0.76, 0.76))
+    shade(soft(0, 1.6145, 0.015, 0.0038), mild((0.74, 0.68, 0.66)))                                        # pod wargą
+    shade(soft(0, 1.585, 0.05, 0.008), mild((0.80, 0.76, 0.76)))
     paint_col(soft(0, FL.CHIN_Z + 0.001, 0.012, 0.007), np.clip(tone * 1.10, 0, 1), 0.5)
     paint_col(soft(0, 1.745, 0.035, 0.014), np.clip(tone * 1.09, 0, 1), 0.4)
     if c.get("blush"):
@@ -144,12 +145,14 @@ def paint(c: dict, rng) -> tuple:
         paint_col(white, np.array([0.62, 0.57, 0.52]) if not pale else np.array([0.70, 0.70, 0.66]), 0.95)
         cx = s * (ex - 0.0008)
         d = np.hypot(XM - cx, ZM - ez)
-        ir = P.step(0.0052, 0.0046, d) * white
+        kr = c.get("iris_r", 1.0)
+        ir = P.step(0.0052 * kr, 0.0046 * kr, d) * white
         paint_col(ir, iris, 1.0)
-        paint_col(ir * P.step(0.0036, 0.0052, d), iris * 0.45, 0.9)
-        paint_col(P.step(0.0022, 0.0017, d) * white, np.array([0.03, 0.02, 0.02]), 1.0)
-        paint_col(soft(cx - 0.0016, ez + 0.0017, 0.0007, 0.0007), np.array([0.92, 0.92, 0.90]), 0.85)
-        shade(white * P.step(ez - 0.001, ez + top, ZM), (0.55, 0.52, 0.52))                        # cień powieki
+        paint_col(ir * P.step(0.0036 * kr, 0.0052 * kr, d), iris * 0.45, 0.9)
+        paint_col(P.step(0.0022 * kr, 0.0017 * kr, d) * white, np.array([0.03, 0.02, 0.02]), 1.0)
+        gk = c.get("glint", 1.0)
+        paint_col(soft(cx - 0.0016, ez + 0.0017, 0.0007 * gk, 0.0007 * gk), np.array([0.92, 0.92, 0.90]) if gk == 1.0 else np.array([1.0, 1.0, 0.98]), 0.85 if gk == 1.0 else 1.0)
+        shade(white * P.step(ez - 0.001, ez + top, ZM) * c.get("lid_shade", 1.0), (0.55, 0.52, 0.52))                        # cień powieki
         lid = stroke(upper, [0.0014, 0.0024, 0.0026, 0.0022, 0.0012], 0.00035)
         paint_col(lid, np.array([0.10, 0.06, 0.05]), 0.92)
         if c.get("lashes"):
@@ -168,7 +171,7 @@ def paint(c: dict, rng) -> tuple:
         line = mirror([(0.010, FL.BROW_Z + dz[0] - 0.0045 * frown), (0.024, FL.BROW_Z + dz[1]), (0.040, FL.BROW_Z + dz[2]),
                        (0.056, FL.BROW_Z + dz[3])], s)
         m = stroke(line, [thick, thick * 1.05, thick * 0.8, thick * 0.3], 0.0009)
-        paint_col(m, brow_col * 0.75, 0.55)
+        paint_col(m, brow_col * 0.75, c.get("brow_a", 0.55))
         h = hairs(rng, m, c.get("brow_hairs", 260), 0.0062, lambda x, z, s=s: (0.45 if s > 0 else math.pi - 0.45), 0.00042)
         paint_col(h, brow_col, 0.95)
         height += m * 0.5
@@ -283,7 +286,7 @@ def paint(c: dict, rng) -> tuple:
     h = np.asarray(Image.fromarray(height.astype(np.float32), "F").resize((P.S, P.S), Image.BILINEAR))
     # Pory i drobna faktura skóry nakładają się na bruzdy i blizny.
     f1, f2, _ = P.worley(rng, 90, warp=1.5)
-    pores = (1.0 - P.step(0.0, 0.25, f2 - f1)) * 0.10
+    pores = (1.0 - P.step(0.0, 0.25, f2 - f1)) * 0.10 * rough_skin
     normal = P.normal_map(P.gauss(h.astype(float), 1.0) * 1.6 - P.gauss(pores, 0.6) + P.noise(rng, 2.0) * 0.02, 1.5)
     rough = np.full((P.S, P.S), 0.66)
     return alb, normal, rough

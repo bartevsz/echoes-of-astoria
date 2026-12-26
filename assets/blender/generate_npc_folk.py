@@ -54,7 +54,8 @@ for _name, (_hex, _fabric) in _CLOTH.items():
     g.FABRICS[_name] = _fabric
 g.FABRIC_COLOURS = tuple(g.FABRIC_COLOURS) + tuple(n for n in _CLOTH if n not in g.FABRIC_COLOURS)
 g.PAL.update({"gold_cloth": "#b4903c", "hair_red": "#7a3c1c", "hair_sand": "#a27c46", "hair_black": "#181210",
-              "hair_steel": "#8d867d", "hair_auburn": "#5a2e18"})
+              "hair_steel": "#8d867d", "hair_auburn": "#5a2e18",
+              "hair_copper": "#8e421c", "hair_wheat": "#b48e4e", "hair_ash": "#b59c74"})
 
 # --- budowa ciała -----------------------------------------------------------------------------------------
 _P = hb.PRESETS
@@ -63,14 +64,14 @@ PRESETS = {
     "torsten": _R(_P["heavy"], chest=1.17, hollow=0.7, nose=1.2, jaw=1.14, brow=1.4, hunch=0.008),
     "hyn": _R(_P["heavy"], chest=1.18, jaw=1.12, nose=1.05),
     "vit": _R(_P["lean"], chest=0.92, jaw=0.90, nose=0.92, brow=0.8, hollow=0.2, hunch=0.0),
-    "astrid": _R(_P["female"], waist=0.86, bust=0.030, jaw=0.88, nose=0.52, brow=0.10, hollow=0.0, head=0.965),
+    "astrid": _R(_P["female"], waist=0.86, bust=0.030, jaw=0.82, nose=0.40, brow=0.04, hollow=0.0, head=0.965, neck=0.040),
     "hajib": _R(_P["lean"], chest=0.98, head=0.96, jaw=0.93, nose=1.22, brow=0.8, hollow=0.8, hunch=0.0),
-    "sigrid": _R(_P["female"], waist=0.76, jaw=0.78, head=0.93, nose=0.70, brow=0.15, hollow=0.35),
+    "sigrid": _R(_P["female"], waist=0.76, jaw=0.78, head=0.94, nose=0.48, brow=0.06, hollow=0.12, neck=0.040),
     "knut": _R(_P["massive"], belly=0.012, muscle=1.6, nose=1.1, jaw=1.12),
     "matr": _R(_P["massive"], chest=1.24, waist=1.14, belly=0.0, arm=1.38, forearm=1.30, jaw=1.20, nose=0.95, brow=1.1,
                head=1.02, neck=0.076),
     "radek_smolarz": _R(_P["elderly"], chest=1.0, arm=0.98, forearm=1.0, jaw=1.0, nose=1.25, brow=1.3, hunch=0.040),
-    "biela": _R(_P["female"], waist=0.98, hips=1.12, chest=0.92, arm=0.98, forearm=0.96, jaw=0.97, nose=0.80, brow=0.30, hollow=0.05, head=1.02, bust=0.028),
+    "biela": _R(_P["female"], waist=0.98, hips=1.12, chest=0.92, arm=0.98, forearm=0.96, jaw=0.84, nose=0.46, brow=0.06, hollow=0.04, head=0.98, neck=0.042, bust=0.028),
     "sven": _R(_P["elderly"], jaw=0.90, nose=1.35, brow=1.1, hollow=1.0, hunch=0.060, head=0.96),
     "leif": _R(_P["lean"], chest=0.84, waist=0.84, hips=0.88, arm=0.80, forearm=0.80, leg=0.86, neck=0.047, hand=0.90,
                  head=1.03, jaw=0.84, nose=0.78, brow=0.5, hollow=0.0, hunch=0.0),
@@ -94,19 +95,31 @@ def start(name: str, seed: int):
     return p, parts, parts.meshes["Body"]
 
 
-# Kształt twarzy kobiet: (pełność policzków, zwężenie żuchwy) jako ułamek szerokości.
-FACE_SHAPE = {"astrid": (0.075, 0.02), "biela": (0.085, -0.075), "sigrid": (-0.015, 0.085)}
+# Krągły obrys twarzy kobiet (życzenie użytkownika): (połowa szerokości owalu [m], kości policzkowe [m],
+# wypukłość policzka [m]).
+FACE_SHAPE = {"astrid": (0.0785, 0.0008, 0.0052), "biela": (0.0815, 0.0012, 0.0058), "sigrid": (0.0760, 0.0012, 0.0044)}
+FACE_MID, FACE_LOW = 1.684, 1.574  # środek i dół owalu
 
 
 def woman_head(m, name: str, hair: str):
-    """v.head z własnym obrysem twarzy (tylko przesunięcie w poziomie, żeby rysunek trafiał w rzeźbę)."""
+    """v.head z obrysem dolnej połowy twarzy sprowadzonym do owalu, pełnymi policzkami i płytszymi oczodołami
+    (rysunek rzutowany od przodu, więc przesunięcia tylko w poziomie i w głąb)."""
     n0 = len(m.verts)
     t = v.head(m, hair, bald=False)
-    cheek, taper = FACE_SHAPE[name]
+    wide, bone, puff = FACE_SHAPE[name]
     for i in range(n0, len(m.verts)):
         q = m.verts[i]
         if m.parts[i] == g.HEAD and q.z > 1.585:
-            q.x *= 1.0 + cheek * hb.bump(q.z - 1.650, 0.024) - taper * hb.bump(q.z - 1.608, 0.024)
+            if q.z < FACE_MID:
+                oval = wide * math.sqrt(max(0.0, 1.0 - ((FACE_MID - q.z) / (FACE_MID - FACE_LOW)) ** 2))
+                side = min(1.0, abs(q.x) / 0.030)  # usta i broda zostają na miejscu
+                fade = min(1.0, (FACE_MID - q.z) / 0.020)
+                q.x *= 1.0 + side * fade * (oval / g.interp(t, q.z)[0] - 1.0)
+            if q.y < -0.04:
+                ax = abs(q.x)
+                q.y -= 0.0034 * hb.bump(ax - 0.033, 0.015) * hb.bump(q.z - 1.701, 0.010)
+                q.y -= bone * hb.bump(ax - 0.049, 0.013) * hb.bump(q.z - 1.674, 0.012)
+                q.y -= puff * hb.bump(ax - 0.040, 0.018) * hb.bump(q.z - 1.645, 0.020)
     return t
 
 
@@ -304,7 +317,7 @@ def build_alstr(bones):
 def build_astrid(bones):
     """Służąca zamkowa: suknia ze sznurowanym gorsetem, fartuch, chustka, warkocz."""
     p, parts, m = start("astrid", 204)
-    t = woman_head(m, "astrid", "hair_auburn")
+    t = woman_head(m, "astrid", "hair_copper")
     table = hb.torso_table(p, 0.012)
     hb.torso(m, p, "rust", grow=0.008, sides=34, steps=22)
     hb.torso(m, p, "linen_white", grow=0.011, z0=1.385, z1=1.50, sides=34, steps=5)
@@ -321,9 +334,7 @@ def build_astrid(bones):
     for dx, ln in ((-0.014, 0.085), (0.002, 0.11), (0.017, 0.075)):
         k.rod(m, [q + Vector((dx * 0.4, -0.006, -0.015)), q + Vector((dx, -0.014, -ln))], 0.0045, "iron", g.w_skirt, mat=g.METAL, sides=6)
         m.blob(q + Vector((dx + 0.008, -0.014, -ln + 0.008)), (0.016, 0.006, 0.012), g.w_skirt, "iron", g.GEAR, g.METAL, sides=6)
-    k.scarf(m, t, "kerchief_white", "nape")
-    k.front_hair(m, t, "hair_auburn", 1.690)
-    k.braid(m, [(0.0, 0.125, 1.63), (0.012, 0.150, 1.54), (0.026, 0.160, 1.44), (0.030, 0.165, 1.33)], "hair_auburn", 0.028)
+    k.hair_cap(m, t, "hair_copper", length=1.42)
     a = parts.acc("apron")
     k.panel(a, table, [(1.05, 0.040), (0.93, 0.072), (0.76, 0.108), (0.56, 0.138), (0.36, 0.165)], "linen_white",
             -40, 40, 14, trim="linen_grey", fold=0.006)
@@ -397,7 +408,7 @@ def build_hajib(bones):
 def build_sigrid(bones):
     """Szlachcianka: aksamitna suknia z wysokim stanem, długie zwisające rękawy, diadem i welon."""
     p, parts, m = start("sigrid", 206)
-    t = woman_head(m, "sigrid", "hair_black")
+    t = woman_head(m, "sigrid", "hair_ash")
     table = hb.torso_table(p, 0.008)
     hb.torso(m, p, "v_wine", grow=0.008, z1=1.425, sides=24, steps=13)
     hb.torso(m, p, "skin", grow=0.001, z0=1.40, z1=1.54, sides=24, steps=5)
@@ -425,7 +436,7 @@ def build_sigrid(bones):
         c = Vector((s * (rx + 0.020), 0.014, 1.686))
         for i, rr in enumerate((0.036, 0.022, 0.009)):
             loop = [c + Vector((s * 0.010 * i, math.cos(a) * rr, math.sin(a) * rr)) for a in (math.tau * j / 14 for j in range(15))]
-            m.strap(loop, 0.022, 0.018, lambda q, s=s: Vector((s, 0, 0)), W_HEAD, "hair_black", g.HEADGEAR, sub=1)
+            m.strap(loop, 0.022, 0.018, lambda q, s=s: Vector((s, 0, 0)), W_HEAD, "hair_ash", g.HEADGEAR, sub=1)
         for a in (0.0, math.pi / 3, -math.pi / 3):
             d = Vector((0, math.cos(a), math.sin(a)))
             m.strap([c - d * 0.052 + Vector((s * 0.012, 0, 0)), c + Vector((s * 0.040, 0, 0)), c + d * 0.052 + Vector((s * 0.012, 0, 0))],
@@ -433,8 +444,9 @@ def build_sigrid(bones):
         for dz in (0.0, 0.016):
             m.strap([Vector((s * 0.004, -0.096, 1.790 + dz * 0.3)), Vector((s * 0.052, -0.080, 1.772 + dz)),
                      Vector((s * (rx + 0.012), -0.030, 1.735 + dz)), Vector((s * (rx + 0.022), 0.010, 1.714 + dz))],
-                    0.020, 0.010, lambda q: Vector((q.x, q.y, q.z - 1.72)).normalized(), W_HEAD, "hair_black", g.HEADGEAR, sub=3)
-    k.dome(m, t, [(1.762, 0.004), (1.795, 0.009), (1.824, 0.009), (1.842, 0.003)], "hair_black", centre_y=0.004)
+                    0.020, 0.010, lambda q: Vector((q.x, q.y, q.z - 1.72)).normalized(), W_HEAD, "hair_ash", g.HEADGEAR, sub=3)
+    k.locks(m, t, "hair_ash", 1.585)
+    k.dome(m, t, [(1.762, 0.004), (1.795, 0.009), (1.824, 0.009), (1.842, 0.003)], "hair_ash", centre_y=0.004)
     a = parts.acc("veil")
     rx, ry, cy = g.interp(t, 1.790)
     crown = g.ring_z(1.792, rx + 0.014, ry + 0.014, cy, 32)
@@ -598,10 +610,10 @@ def build_radek_smolarz(bones):
 def build_biela(bones):
     """Rolniczka w chuście wiązanej pod brodą, z sierpem albo koszem."""
     p, parts, m = start("biela", 210)
-    t = woman_head(m, "biela", "hair_grey")
+    t = woman_head(m, "biela", "hair_wheat")
     table = hb.torso_table(p, 0.014)
-    hb.torso(m, p, "linen_grey", grow=0.010, sides=34, steps=22)
-    hb.torso(m, p, "leaf", grow=0.020, z0=1.02, z1=1.36, sides=40, steps=14)
+    hb.torso(m, p, "linen_grey", grow=0.010, sides=30, steps=18)
+    hb.torso(m, p, "leaf", grow=0.020, z0=1.02, z1=1.36, sides=36, steps=12)
     k.rim(m, k.ring_path(table, 1.36, 0.010, n=30), g.w_torso, "earth", g.BODY, 0.012)
     k.lacing(m, table, 1.10, 1.33, 5, 0.024, "leather_dark@Woven", 0.016)
     k.pleated(m, table, 1.05, 0.20, "madder", grow=0.016, flare=0.11, pleats=13, depth=0.080, hem="earth")
@@ -609,8 +621,10 @@ def build_biela(bones):
     hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     shoes_under_gown(m, "leather@Patched", "earth")
     k.belt(m, table, "rope_cloth", "iron", 0.030, 1.045, 0.028, tail=False)
-    k.scarf(m, t, "kerchief_blue", "chin")
-    k.front_hair(m, t, "hair_grey")
+    k.scarf(m, t, "kerchief_blue", "nape")
+    k.front_hair(m, t, "hair_wheat")
+    k.braid(m, [(0.070, 0.050, 1.625), (0.088, -0.020, 1.560), (0.092, -0.108, 1.480), (0.088, -0.165, 1.400), (0.080, -0.185, 1.310)],
+            "hair_wheat", 0.027)
     a = parts.acc("apron")
     k.panel(a, table, [(1.04, 0.044), (0.90, 0.074), (0.72, 0.104), (0.52, 0.128), (0.40, 0.140)], "linen_white", -42, 42, 14,
             trim="linen_grey", fold=0.007)

@@ -91,6 +91,7 @@
 [ext_resource type="PackedScene" uid="uid://3qcxm736tvy3" path="res://assets/models/landmarks/bridge.glb" id="101_8bj2l"]
 [ext_resource type="PackedScene" path="res://scenes/world/woodcutter_hut.tscn" id="chata_drwala"]
 [ext_resource type="Script" uid="uid://cebqei7dl5nlm" path="res://scripts/world/npc_marker.gd" id="npc_marker"]
+[ext_resource type="Script" path="res://scripts/world/folk_residents.gd" id="folk_residents"]
 [ext_resource type="Script" uid="uid://brsdv8u3wu2d" path="res://scripts/world/monastery_residents.gd" id="npc_residents"]
 [ext_resource type="PackedScene" path="res://assets/models/rocks/boulder_a.tscn" id="rk_boulder_a"]
 [ext_resource type="PackedScene" path="res://assets/models/rocks/boulder_b.tscn" id="rk_boulder_b"]
@@ -12919,3 +12920,115 @@ transform = Transform3D(0.26515618, 0, -0.33041736, 0, 0.42365482, 0, 0.33041736
 
 [node name="ChataDrwala" parent="." unique_id=1212241802 instance=ExtResource("chata_drwala")]
 transform = Transform3D(-0.3907311, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, -0.3907311, -94.5, 0.03, 22)
+
+[node name="NowiMieszkancy" type="Node3D" parent="."]
+script = ExtResource("folk_residents")
+active_distance = 70.0
+
+[node name="NPC_Torsten_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.99189, 0, -0.12706, 0, 1, 0, 0.12706, 0, -0.99189, -10.04, 0.59, 33.53)
+script = ExtResource("npc_marker")
+villager = "torsten"
+clips = PackedStringArray("Idle", "Idle_Talking")
+
+[node name="NPC_Hyn_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.99572, 0, 0.09237, 0, 1, 0, -0.09237, 0, -0.99572, -12.0, 0.41, 32.85)
+script = ExtResource("npc_marker")
+villager = "hyn"
+clips = PackedStringArray("Idle", "Idle_Talking")
+
+[node name="NPC_Vit_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.75011, 0, -0.66131, 0, 1, 0, 0.66131, 0, -0.75011, -5.48, 0.96, 32.43)
+script = ExtResource("npc_marker")
+villager = "vit"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Alstr_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.92913, 0, 0.36975, 0, 1, 0, -0.36975, 0, -0.92913, -10.62, 0.43, 31.7)
+script = ExtResource("npc_marker")
+villager = "alstr"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Astrid_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.94721, 0, 0.32061, 0, 1, 0, -0.32061, 0, -0.94721, -8.15, 0.78, 34.0)
+script = ExtResource("npc_marker")
+villager = "astrid"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Hajib_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.98978, 0, -0.14263, 0, 1, 0, 0.14263, 0, -0.98978, -8.65, 0.6, 32.0)
+script = ExtResource("npc_marker")
+villager = "hajib"
+clips = PackedStringArray("Idle", "Idle_Talking")
+
+[node name="NPC_Sigrid_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.9857, 0, 0.16849, 0, 1, 0, -0.16849, 0, -0.9857, -10.51, 0.33, 30.01)
+script = ExtResource("npc_marker")
+villager = "sigrid"
+clips = PackedStringArray("Idle", "Idle_Talking")
+
+[node name="NPC_Knut_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.84805, 0, 0.52992, 0, 1, 0, -0.52992, 0, 0.84805, -92.14, 0.0, 26.09)
+script = ExtResource("npc_marker")
+villager = "knut"
+clips = PackedStringArray("Idle", "Idle_Talking")
+
+[node name="NPC_Matr_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.84805, 0, 0.52992, 0, 1, 0, -0.52992, 0, 0.84805, -95.0, 0.0, 27.0)
+script = ExtResource("npc_marker")
+villager = "matr"
+clips = PackedStringArray("Idle", "Idle_Talking")
+
+[node name="NPC_RadekSmolarz_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.84805, 0, 0.52992, 0, 1, 0, -0.52992, 0, 0.84805, -97.47, 0.0, 25.17)
+script = ExtResource("npc_marker")
+villager = "radek_smolarz"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Biela_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.13744, 0, 0.99051, 0, 1, 0, -0.99051, 0, 0.13744, -43.98, 0.0, -36.5)
+script = ExtResource("npc_marker")
+villager = "biela"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Sven_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.60738, 0, 0.79441, 0, 1, 0, -0.79441, 0, 0.60738, -44.67, 0.0, -32.47)
+script = ExtResource("npc_marker")
+villager = "sven"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Leif_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.72417, 0, 0.68962, 0, 1, 0, -0.68962, 0, 0.72417, -23.51, -0.08, -26.56)
+script = ExtResource("npc_marker")
+villager = "leif"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Vojt_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.14954, 0, -0.98876, 0, 1, 0, 0.98876, 0, 0.14954, 71.29, 10.51, -62.3)
+script = ExtResource("npc_marker")
+villager = "vojt"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Haldor_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.48634, 0, 0.87377, 0, 1, 0, -0.87377, 0, -0.48634, 71.98, 10.51, -69.24)
+script = ExtResource("npc_marker")
+villager = "haldor"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Einar_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.98769, 0, -0.15643, 0, 1, 0, 0.15643, 0, 0.98769, 73.95, 10.51, -69.31)
+script = ExtResource("npc_marker")
+villager = "einar"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Prokop_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(0.38912, 0, 0.92119, 0, 1, 0, -0.92119, 0, 0.38912, 68.95, 10.51, -68.9)
+script = ExtResource("npc_marker")
+villager = "prokop"
+clips = PackedStringArray("Idle")
+
+[node name="NPC_Ulf_1" type="Node3D" parent="NowiMieszkancy"]
+transform = Transform3D(-0.07324, 0, -0.99731, 0, 1, 0, 0.99731, 0, -0.07324, 75.33, 10.51, -75.61)
+script = ExtResource("npc_marker")
+villager = "ulf"
+clips = PackedStringArray("Idle")

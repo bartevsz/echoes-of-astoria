@@ -637,6 +637,50 @@ def front_hair(m, t, col, z_side=1.700):
             m.strap(pts, w, 0.006, lambda p: Vector((p.x, p.y, 0.25)).normalized(), W_HEAD, col, g.HEADGEAR, sub=3)
 
 
+def locks(m, t, col, z_end):
+    """Luźne pasmo przy każdej skroni, od linii włosów do brody."""
+    for s in (1, -1):
+        pts = []
+        for a, z, gr in ((38, 1.774, 0.006), (60, 1.735, 0.010), (66, 1.690, 0.012), (60, 1.640, 0.014), (66, z_end, 0.016)):
+            rx, ry, cy = g.interp(t, min(max(z, 1.62), 1.812))
+            an = math.radians(a) * s
+            pts.append(Vector(((rx + gr) * math.sin(an), cy - (ry + gr) * math.cos(an), z)))
+        m.strap(pts, 0.011, 0.005, lambda p: Vector((p.x, p.y, 0.0)).normalized(), v._hair_weights, col, g.HEADGEAR, sub=3)
+
+
+def hair_cap(m, t, col, length=1.42):
+    """Prosta bryła długich włosów: czapa z linią czoła i przedziałkiem, boki i plecy spływają do `length`."""
+    def ring(z, gr, o, n=28):
+        rx, ry, cy = g.interp(t, min(max(z, 1.62), 1.812))
+        return g.ring_z(z, rx + gr, ry + gr, cy + 0.006, n, a0=math.radians(o), a1=math.radians(360 - o))
+
+    rows = [ring(1.640, 0.016, 100), ring(1.690, 0.013, 86), ring(1.735, 0.011, 66), ring(1.762, 0.010, 50), ring(1.778, 0.010, 30)]
+    m.loft(rows, v._hair_weights, col, g.HEADGEAR, closed=False)
+    top = []
+    for z, gr, k in ((1.778, 0.010, 1.0), (1.806, 0.012, 0.98), (1.826, 0.012, 0.78), (1.838, 0.006, 0.30)):
+        rx, ry, cy = g.interp(t, min(z, 1.812))
+        top.append(g.ring_z(z, (rx + gr) * k, (ry + gr) * k, cy + 0.006, 28))
+    m.loft(top, W_HEAD, col, g.HEADGEAR, cap1=True)
+    front_hair(m, t, col, 1.700)
+    locks(m, t, col, 1.56)
+    for i in range(7):  # fale na plecach
+        k = (i - 3) / 3.0
+        pts = [Vector((k * 0.075, 0.085 - 0.02 * k * k, 1.690)), Vector((k * 0.092 + 0.006, 0.120 - 0.02 * k * k, 1.600)),
+               Vector((k * 0.100 - 0.006, 0.142 - 0.02 * k * k, 1.515)), Vector((k * 0.090 + 0.004, 0.150 - 0.02 * k * k, length))]
+        m.strap(pts, 0.036, 0.014, lambda p: Vector((0, 1, 0)), v._hair_weights, col, g.HEADGEAR, sub=3)
+
+
+def headband(m, t, col):
+    """Wąska chustka-przepaska za linią czoła, z węzłem na karku."""
+    pts = []
+    for a, z in ((-180, 1.700), (-130, 1.730), (-90, 1.775), (-50, 1.812), (0, 1.826), (50, 1.812), (90, 1.775), (130, 1.730), (180, 1.700)):
+        rx, ry, cy = g.interp(t, min(z, 1.812))
+        an = math.radians(a)
+        k = 1.0 if abs(a) > 60 else 0.55 + abs(a) / 133.0
+        pts.append(Vector(((rx + 0.019) * math.sin(an) * k, cy + 0.012 - (ry + 0.019) * math.cos(an) * 0.35, z)))
+    m.strap(pts, 0.036, 0.008, lambda p: Vector((p.x, p.y * 0.3, p.z - 1.72)).normalized(), W_HEAD, col, g.HEADGEAR, sub=3)
+
+
 def scarf(m, t, col, knot="nape"):
     """Płócienna chusta: luźna, z fałdami, odsunięta z czoła; węzeł na karku albo luźno na piersi."""
     def ring(z, gr, o, n=30):

@@ -3,97 +3,97 @@
 	"markers": [
 		{
 			"villager": "torsten",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-9.57,
-				0.77,
-				36.19
+				-10.04,
+				0.59,
+				33.53
 			],
 			"clips": [
 				"Idle",
 				"Idle_Talking"
 			],
 			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Dowódca patrzy w stronę zamku.",
-			"nearest_enemy_m": 15.6,
-			"moved_m": 2.4,
+			"nearest_enemy_m": 18.1,
+			"moved_m": 2.7,
 			"group": "zamek",
 			"yaw_deg": -172.7
 		},
 		{
 			"villager": "hyn",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
 				-12.0,
-				0.56,
-				36.0
-			],
-			"clips": [
-				"Idle"
-			],
-			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Rycerz obok dowódcy.",
-			"nearest_enemy_m": 15.4,
-			"moved_m": 0.0,
-			"group": "zamek",
-			"yaw_deg": 174.7
-		},
-		{
-			"villager": "vit",
-			"variant": 0,
-			"position": [
-				-3.86,
-				1.22,
-				33.21
-			],
-			"clips": [
-				"Idle"
-			],
-			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Młody strażnik przy dojściu.",
-			"nearest_enemy_m": 17.0,
-			"moved_m": 0.8,
-			"group": "zamek",
-			"yaw_deg": -138.6
-		},
-		{
-			"villager": "alstr",
-			"variant": 0,
-			"position": [
-				-15.51,
-				0.01,
-				36.48
+				0.41,
+				32.85
 			],
 			"clips": [
 				"Idle",
 				"Idle_Talking"
 			],
+			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Rycerz obok dowódcy.",
+			"nearest_enemy_m": 18.6,
+			"moved_m": 3.2,
+			"group": "zamek",
+			"yaw_deg": 174.7
+		},
+		{
+			"villager": "vit",
+			"variant": 0.0,
+			"position": [
+				-5.48,
+				0.96,
+				32.43
+			],
+			"clips": [
+				"Idle"
+			],
+			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Młody strażnik przy dojściu.",
+			"nearest_enemy_m": 20.4,
+			"moved_m": 0.0,
+			"group": "zamek",
+			"yaw_deg": -138.6
+		},
+		{
+			"villager": "alstr",
+			"variant": 0.0,
+			"position": [
+				-10.62,
+				0.43,
+				31.7
+			],
+			"clips": [
+				"Idle"
+			],
 			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Docelowo wielka sala (kasztelan z księgą).",
-			"nearest_enemy_m": 15.1,
-			"moved_m": 1.6,
+			"nearest_enemy_m": 19.8,
+			"moved_m": 6.3,
 			"group": "zamek",
 			"yaw_deg": 158.3
 		},
 		{
 			"villager": "astrid",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-14.0,
-				0.3,
+				-8.15,
+				0.78,
 				34.0
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Docelowo kuchnia zamkowa.",
-			"nearest_enemy_m": 17.4,
-			"moved_m": 4.0,
+			"nearest_enemy_m": 18.0,
+			"moved_m": 4.1,
 			"group": "zamek",
 			"yaw_deg": 161.3
 		},
 		{
 			"villager": "hajib",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-10.0,
-				0.5,
+				-8.65,
+				0.6,
 				32.0
 			],
 			"clips": [
@@ -101,217 +101,215 @@
 				"Idle_Talking"
 			],
 			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Docelowo wielka sala.",
-			"nearest_enemy_m": 19.6,
-			"moved_m": 0.0,
+			"nearest_enemy_m": 19.8,
+			"moved_m": 1.4,
 			"group": "zamek",
 			"yaw_deg": -171.8
 		},
 		{
 			"villager": "sigrid",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-12.0,
-				0.3,
-				31.0
+				-10.51,
+				0.33,
+				30.01
 			],
 			"clips": [
 				"Idle",
 				"Idle_Talking"
 			],
 			"reason": "Tymczasowo przed zamkiem: w zamku stoi załoga wężoludzi (B280, sprzeczność do decyzji). Obok Hajiba, docelowo komnaty.",
-			"nearest_enemy_m": 20.4,
-			"moved_m": 0.0,
+			"nearest_enemy_m": 21.5,
+			"moved_m": 0.5,
 			"group": "zamek",
 			"yaw_deg": 170.3
 		},
 		{
 			"villager": "knut",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-91.0,
+				-92.14,
 				0.0,
-				24.5
+				26.09
 			],
 			"clips": [
 				"Idle",
 				"Idle_Talking"
 			],
 			"reason": "Przed chatą drwala.",
-			"nearest_enemy_m": 15.0,
-			"moved_m": 0.0,
+			"nearest_enemy_m": 16.3,
+			"moved_m": 2.2,
 			"group": "las",
 			"yaw_deg": 32.0
 		},
 		{
 			"villager": "matr",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
 				-95.0,
 				0.0,
 				27.0
 			],
 			"clips": [
-				"Idle"
+				"Idle",
+				"Idle_Talking"
 			],
 			"reason": "Uczeń drwala przy chacie.",
-			"nearest_enemy_m": 19.2,
+			"nearest_enemy_m": 18.2,
 			"moved_m": 0.0,
 			"group": "las",
 			"yaw_deg": 32.0
 		},
 		{
 			"villager": "radek_smolarz",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-98.6,
+				-97.47,
 				0.0,
-				24.0
+				25.17
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Smolarz na skraju lasu za chatą.",
-			"nearest_enemy_m": 22.6,
-			"moved_m": 2.4,
+			"nearest_enemy_m": 16.2,
+			"moved_m": 1.4,
 			"group": "las",
 			"yaw_deg": 32.0
 		},
 		{
 			"villager": "biela",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-45.1,
-				1.0,
-				-35.09
+				-43.98,
+				0.0,
+				-36.5
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Przy polu pszenicy.",
-			"nearest_enemy_m": 23.2,
+			"nearest_enemy_m": 24.8,
 			"moved_m": 0.0,
 			"group": "pola",
-			"yaw_deg": 52.1
+			"yaw_deg": 82.1
 		},
 		{
 			"villager": "sven",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-43.99,
-				1.0,
-				-33.64
+				-44.67,
+				0.0,
+				-32.47
 			],
 			"clips": [
-				"Idle",
-				"Idle_Talking"
+				"Idle"
 			],
 			"reason": "Stary rolnik przy polu z kiełkami.",
-			"nearest_enemy_m": 23.6,
+			"nearest_enemy_m": 22.6,
 			"moved_m": 0.0,
 			"group": "pola",
 			"yaw_deg": 52.6
 		},
 		{
 			"villager": "leif",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				-24.68,
-				0.92,
-				-25.89
+				-23.51,
+				-0.08,
+				-26.56
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Chłopak od kóz przy kukurydzy.",
-			"nearest_enemy_m": 39.4,
+			"nearest_enemy_m": 40.3,
 			"moved_m": 0.0,
 			"group": "pola",
 			"yaw_deg": 43.6
 		},
 		{
 			"villager": "vojt",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				71.4,
+				71.29,
 				10.51,
-				-62.04
+				-62.3
 			],
 			"clips": [
-				"Idle",
-				"Idle_Talking"
+				"Idle"
 			],
 			"reason": "Opat na dziedzińcu klasztoru.",
-			"nearest_enemy_m": 33.6,
-			"moved_m": 0.8,
+			"nearest_enemy_m": 33.7,
+			"moved_m": 0.0,
 			"group": "klasztor",
-			"yaw_deg": -141.4
+			"yaw_deg": -81.4
 		},
 		{
 			"villager": "haldor",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				65.55,
+				71.98,
 				10.51,
-				-63.19
+				-69.24
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Zielarz przy murze klasztoru.",
-			"nearest_enemy_m": 30.2,
-			"moved_m": 1.6,
+			"nearest_enemy_m": 39.1,
+			"moved_m": 0.0,
 			"group": "klasztor",
 			"yaw_deg": 119.1
 		},
 		{
 			"villager": "einar",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				69.51,
+				73.95,
 				10.51,
-				-68.52
+				-69.31
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Nowicjusz na dziedzińcu.",
-			"nearest_enemy_m": 36.8,
-			"moved_m": 0.8,
+			"nearest_enemy_m": 40.5,
+			"moved_m": 0.0,
 			"group": "klasztor",
 			"yaw_deg": -9.0
 		},
 		{
 			"villager": "prokop",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				64.51,
+				68.95,
 				10.51,
-				-66.97
+				-68.9
 			],
 			"clips": [
 				"Idle"
 			],
 			"reason": "Skryba przy dziedzińcu.",
-			"nearest_enemy_m": 32.3,
-			"moved_m": 0.8,
+			"nearest_enemy_m": 36.7,
+			"moved_m": 0.0,
 			"group": "klasztor",
 			"yaw_deg": 67.1
 		},
 		{
 			"villager": "ulf",
-			"variant": 0,
+			"variant": 0.0,
 			"position": [
-				73.87,
+				75.33,
 				10.51,
-				-64.73
+				-75.61
 			],
 			"clips": [
-				"Idle",
-				"Idle_Talking"
+				"Idle"
 			],
 			"reason": "Kucharz od strony zabudowań.",
-			"nearest_enemy_m": 37.2,
-			"moved_m": 0.8,
+			"nearest_enemy_m": 45.9,
+			"moved_m": 0.0,
 			"group": "klasztor",
 			"yaw_deg": -94.2
 		}
