@@ -24,9 +24,9 @@ M = np.array([[1.0, 0, 0], [0, 0, 1], [0, -1, 0]])  # gra Blendera (x, przód, g
 ## Dłoń prawa i lewa trzymają rękojeść w tych punktach osi broni (od jej środka, ku przedniemu ostrzu) [m].
 HOLD_R, HOLD_L = 0.09, -0.12
 ## Ostrza: od końca rękojeści do czubka, liczone od środka broni [m].
-BLADE_FROM, BLADE_TO = 0.29, 0.84
+BLADE_FROM, BLADE_TO = 0.29, 0.90
 ## Cel trafienia: gracz tyle przed potworem (walec o promieniu i wysokości gracza).
-PLAYER_AT, PLAYER_R = 1.75, 0.35
+PLAYER_AT, PLAYER_R = 2.0, 0.35
 HITS = {"miecz_lekki": (0.85,), "miecz_ciezki": (1.35,), "miecz_kombo": (0.80, 1.40, 2.15)}
 LENGTHS = {"miecz_lekki": 2.0, "miecz_ciezki": 2.8, "miecz_kombo": 3.2}
 
@@ -96,13 +96,19 @@ class GlbRig(G.Rig):
             c = np.asarray(c, float) + dc
             d = G.unit(G.unit(np.asarray(d, float)) + dd)
             self.hold(D, P, f, "R", 1.0, np.asarray(c, float) + d * HOLD_R, d)
-            if f.get("both", 0.0) > 0.001:  # druga dłoń dochodzi płynnie na rękojeść
-                free = {s: D[s + "L"].copy() for s in ("Arm", "Fore", "Hand")}
-                free_p = {s: P[s + "L"].copy() for s in ("Arm", "Fore", "Hand")}
-                self.hold(D, P, f, "L", -1.0, np.asarray(c, float) + d * HOLD_L, d, float(f["both"]))
-                if f["both"] >= 0.999:
-                    self.reach_err = max(self.reach_err, f["_err"])
-                del free, free_p
+            both = float(f.get("both", 0.0))
+            if both > 0.001:  # druga dłoń dochodzi płynnie na rękojeść i może się po niej przesunąć
+                at, c = HOLD_L, np.asarray(c, float)
+                arm = {s: (D[s + "L"].copy(), P[s + "L"].copy()) for s in ("Arm", "Fore", "Hand")}
+                for _ in range(2):
+                    for s, (dd_, pp_) in arm.items():
+                        D[s + "L"], P[s + "L"] = dd_.copy(), pp_.copy()
+                    self.hold(D, P, f, "L", -1.0, c + d * at, d, both)
+                    got = P["HandL"] + D["HandL"] @ self.grip["L"]
+                    at = float(np.clip((got - c) @ d, -0.23, -0.07))
+                f["miss"] = got - (c + d * at)
+                if both >= 0.999:
+                    self.reach_err = max(self.reach_err, float(np.linalg.norm(f["miss"])))
         return D, P
 
     def hold(self, D, P, f, s, sg, at, d, weight=1.0):
@@ -154,9 +160,9 @@ def local_pose(R, D, P):
 def capsules(R, D, P):
     """Uproszczone ciało, którego broń nie może przecinać: (początek, koniec, promień z zapasem)."""
     head = P["Head"] + D["Head"] @ (0.0, 0.04, 0.12)
-    out = [(P["Waist"], P["Torso"], 0.27), (P["Torso"], P["Neck"], 0.40), (head, head, 0.33)]
+    out = [(P["Waist"], P["Torso"], 0.29), (P["Torso"], P["Neck"], 0.42), (head, head, 0.34)]
     out += [(P[a], P[b], 0.22) for a, b in zip(G.TAIL[:5], G.TAIL[1:6])]
-    out += [(P["ArmL"], P["ForeL"], 0.13)]
+    out += [(P["ArmL"], P["ForeL"], 0.14), (P["ArmR"], P["ForeR"], 0.14)]
     return out
 
 
@@ -171,6 +177,8 @@ def push_out(R, D, P):
         pts = centre + d * us[:, None]
         ab = b - a
         t = np.clip((pts - a) @ ab / max(ab @ ab, 1e-9), 0.0, 1.0)
+        if r == 0.14 and np.allclose(a, P["ArmR"]):  # własne ramię: tylko klingi, rękojeść jest w dłoni
+            pts = np.where((np.abs(us) > 0.2)[:, None], pts, 1e3)
         away = pts - (a + ab * t[:, None])
         dist = np.linalg.norm(away, axis=1)
         k = int(np.argmin(dist - r))
@@ -188,11 +196,11 @@ def push_out(R, D, P):
     pts = centre + d * us[:, None]
     gap = np.sqrt(((pts[:, None] - out[None]) ** 2).sum(-1)).min(1)
     k = int(np.argmin(gap))
-    if gap[k] < 0.06:
+    if gap[k] < 0.08:
         axis = P["Neck"] - P["Waist"]
         h = np.clip((pts[k] - P["Waist"]) @ axis / (axis @ axis), 0.0, 1.0)
         away = G.unit(pts[k] - P["Waist"] - axis * h)
-        push = away * (0.06 - gap[k]) * 1.6
+        push = away * (0.08 - gap[k]) * 1.6
         dc += push * 0.55
         dd += push * (us[k] / (us[k] ** 2 + 0.2)) * 0.45
     return dc, dd
@@ -211,11 +219,7 @@ def correct(R, fn, times):
             add[k] = push_out(R, D, P)
             both = float(f.get("both", 0.0))
             if both > 0.5:  # lewa dłoń nie sięga: rękojeść idzie do niej
-                c, d = f["weapon"]
-                d = G.unit(G.unit(np.asarray(d, float)) + fix[k, 1])
-                want = np.asarray(c, float) + fix[k, 0] + d * HOLD_L
-                got = P["HandL"] + D["HandL"] @ R.grip["L"]
-                add[k, 0] += (got - want) * 0.6 * both
+                add[k, 0] += f["miss"] * 0.8 * both
         wide = add.copy()
         for j in (-2, -1, 1, 2):  # sąsiednie klatki zaczynają omijać wcześniej
             rolled = np.roll(add, j, axis=0) * (1.0 - abs(j) / 3.5)
@@ -226,6 +230,17 @@ def correct(R, fn, times):
             wide = np.where(np.abs(rolled) > np.abs(wide), rolled, wide)
         fix += wide * 0.6
         fix[1:-1] = (fix[:-2] + 2 * fix[1:-1] + fix[2:]) / 4
+    for _ in range(10):  # domknięcie: poprawki, które wygładzanie zjadło
+        add = np.zeros((n, 2, 3))
+        for k, t in enumerate(times):
+            f = fn(R, t)
+            f["fix"] = (fix[k, 0], fix[k, 1])
+            D, P = R.solve(f)
+            add[k] = push_out(R, D, P)
+            if float(f.get("both", 0.0)) > 0.5:
+                add[k, 0] += f["miss"] * 0.8
+        add[1:-1] = (add[:-2] + 4 * add[1:-1] + add[2:]) / 6
+        fix += add
     return fix
 
 
@@ -308,22 +323,23 @@ GUARD = (GUARD_C, GUARD_D)
 
 
 def clip_lekki(R, t):
-    """Szybkie cięcie ukośne z prawej: ciężar w tył na prawy bok, biodra ruszają pierwsze, lewa ręka kontruje."""
+    """Szybkie cięcie z prawej: zamach szeroko w bok (ostrze na tle nieba), zawieszenie, biodra ruszają pierwsze,
+    klinga idzie poziomo w poprzek gracza, zatrzymuje się po lewej i dopiero wtedy wraca."""
     end = LENGTHS["miecz_lekki"]
     return attack(
         t, end,
-        pos=[(0, (0, 0, 0)), (0.45, (0.07, -0.16, 0.03)), (0.62, (0.08, -0.18, 0.02)), (0.85, (-0.04, 0.24, -0.16)), (1.05, (-0.07, 0.26, -0.20)), (1.5, (-0.02, 0.08, -0.07)), (end, (0, 0, 0))],
-        hips=[(0, 0), (0.45, -16), (0.62, -18), (0.80, 10), (1.05, 18), (1.5, 6), (end, 0)],
-        chest=[(0, 0), (0.45, -22), (0.64, -25), (0.85, 4), (1.05, 24), (1.5, 8), (end, 0)],
-        pitch=[(0, 3), (0.5, -12), (0.64, -13), (0.85, 24), (1.05, 30), (1.5, 12), (end, 3)],
-        roll=[(0, 0), (0.5, 10), (0.85, -6), (1.1, -10), (end, 0)],
-        weapon=[(0, *GUARD), (0.45, (0.62, 0.02, 1.95), (0.25, -0.62, 0.74)), (0.64, (0.62, -0.02, 2.0), (0.2, -0.75, 0.63)),
-                (0.74, (0.52, 0.35, 1.93), (0.15, 0.1, 0.98)), (0.85, (0.14, 0.78, 1.48), (-0.3, 0.93, -0.2)),
-                (1.0, (-0.14, 0.66, 1.02), (-0.82, 0.45, -0.34)), (1.25, (-0.16, 0.54, 0.98), (-0.85, 0.3, -0.42)),
-                (1.65, (0.24, 0.52, 1.1), (-0.5, 0.5, 0.6)), (end, *GUARD)],
+        pos=[(0, (0, 0, 0)), (0.45, (0.09, -0.20, 0.05)), (0.66, (0.10, -0.23, 0.06)), (0.85, (-0.04, 0.22, -0.16)), (0.98, (-0.09, 0.25, -0.21)), (1.18, (-0.09, 0.25, -0.21)), (1.6, (-0.02, 0.07, -0.06)), (end, (0, 0, 0))],
+        hips=[(0, 0), (0.45, -18), (0.62, -21), (0.78, 14), (0.98, 22), (1.18, 22), (1.6, 6), (end, 0)],
+        chest=[(0, 0), (0.45, -24), (0.66, -28), (0.85, 4), (0.98, 26), (1.18, 25), (1.6, 8), (end, 0)],
+        pitch=[(0, 3), (0.5, -14), (0.66, -17), (0.85, 20), (0.98, 28), (1.18, 28), (1.6, 10), (end, 3)],
+        roll=[(0, 0), (0.55, 12), (0.85, -6), (1.0, -13), (1.2, -12), (end, 0)],
+        weapon=[(0, *GUARD), (0.45, (0.72, 0.20, 1.92), (0.62, -0.35, 0.70)), (0.68, (0.76, 0.14, 1.98), (0.66, -0.45, 0.60)),
+                (0.77, (0.70, 0.62, 1.90), (0.35, 0.35, 0.87)), (0.85, (0.32, 1.10, 1.52), (-0.55, 0.83, 0.05)),
+                (0.95, (-0.08, 0.90, 1.28), (-0.93, 0.30, -0.20)), (1.18, (-0.18, 0.72, 1.10), (-0.90, 0.20, -0.38)),
+                (1.65, (0.24, 0.52, 1.12), (-0.5, 0.5, 0.6)), (end, *GUARD)],
         both=[(0, 0), (end, 0)],
-        left=[(0, (0.24, 0.34, -0.46)), (0.5, (0.12, 0.52, -0.2)), (0.85, (0.46, -0.04, -0.36)), (1.1, (0.52, -0.12, -0.3)), (end, (0.24, 0.34, -0.46))],
-        jaw=[(0, 0), (0.5, 8), (0.85, 24), (1.3, 8), (end, 0)])
+        left=[(0, (0.24, 0.34, -0.46)), (0.55, (0.12, 0.54, -0.16)), (0.85, (0.48, -0.06, -0.34)), (1.1, (0.56, -0.16, -0.26)), (end, (0.24, 0.34, -0.46))],
+        jaw=[(0, 0), (0.55, 8), (0.85, 26), (1.3, 8), (end, 0)])
 
 
 def clip_ciezki(R, t):
@@ -338,7 +354,7 @@ def clip_ciezki(R, t):
         roll=[(0, 0), (0.65, 6), (1.35, -4), (end, 0)],
         weapon=[(0, *GUARD), (0.35, (0.26, 0.48, 1.7), (-0.25, 0.15, 0.95)), (0.7, (0.20, 0.20, 2.30), (-0.45, -0.75, 0.48)),
                 (1.08, (0.20, 0.12, 2.34), (-0.5, -0.82, 0.3)), (1.22, (0.14, 0.50, 2.15), (-0.25, 0.25, 0.93)),
-                (1.35, (0.06, 0.86, 1.38), (-0.12, 0.97, -0.2)), (1.52, (0.02, 0.80, 0.95), (-0.25, 0.80, -0.55)),
+                (1.35, (0.06, 0.95, 1.38), (-0.12, 0.97, -0.2)), (1.52, (0.02, 0.84, 0.95), (-0.25, 0.80, -0.55)),
                 (1.9, (0.05, 0.70, 0.98), (-0.35, 0.78, -0.50)), (2.35, (0.24, 0.52, 1.12), (-0.4, 0.55, 0.65)), (end, *GUARD)],
         both=[(0, 0), (0.45, 1), (1.95, 1), (2.45, 0), (end, 0)],
         left=[(0, (0.24, 0.34, -0.46)), (end, (0.24, 0.34, -0.46))],
@@ -350,17 +366,17 @@ def clip_kombo(R, t):
     end = LENGTHS["miecz_kombo"]
     return attack(
         t, end,
-        pos=[(0, (0, 0, 0)), (0.5, (0.07, -0.13, 0.02)), (0.8, (0.0, 0.10, -0.14)), (1.12, (-0.07, 0.04, -0.08)), (1.40, (0.0, 0.12, -0.15)),
-             (1.80, (0.02, -0.08, 0.04)), (2.15, (0, 0.18, -0.22)), (2.45, (0, 0.15, -0.20)), (end, (0, 0, 0))],
+        pos=[(0, (0, 0, 0)), (0.5, (0.07, -0.13, 0.02)), (0.8, (0.0, 0.06, -0.14)), (1.12, (-0.07, 0.04, -0.08)), (1.40, (0.0, 0.06, -0.15)),
+             (1.80, (0.02, -0.16, 0.06)), (2.15, (0, 0.08, -0.24)), (2.45, (0, 0.06, -0.21)), (end, (0, 0, 0))],
         hips=[(0, 0), (0.5, -16), (0.8, 8), (1.05, 16), (1.40, -8), (1.65, -12), (1.85, -8), (2.15, 5), (end, 0)],
         chest=[(0, 0), (0.5, -22), (0.8, 2), (1.05, 22), (1.40, -4), (1.65, -20), (1.85, -12), (2.15, 3), (end, 0)],
-        pitch=[(0, 3), (0.5, -8), (0.8, 20), (1.1, 6), (1.40, 22), (1.80, -14), (2.15, 34), (2.45, 30), (end, 3)],
+        pitch=[(0, 3), (0.5, -8), (0.8, 20), (1.1, 6), (1.40, 22), (1.80, -18), (2.15, 22), (2.45, 20), (end, 3)],
         roll=[(0, 0), (0.5, 8), (0.8, -5), (1.1, -8), (1.40, 6), (1.8, 0), (end, 0)],
         weapon=[(0, *GUARD), (0.5, (0.50, 0.26, 1.72), (0.72, -0.35, 0.60)), (0.66, (0.42, 0.55, 1.62), (0.75, 0.62, 0.22)),
-                (0.8, (0.20, 0.78, 1.40), (-0.48, 0.87, -0.10)), (1.02, (-0.10, 0.60, 1.30), (-0.97, 0.22, 0.05)),
+                (0.8, (0.20, 0.88, 1.40), (-0.48, 0.87, -0.10)), (1.02, (-0.10, 0.60, 1.30), (-0.97, 0.22, 0.05)),
                 (1.22, (-0.06, 0.62, 1.40), (-0.80, -0.55, 0.22)), (1.40, (-0.08, 0.80, 1.36), (0.48, -0.87, 0.10)),
                 (1.58, (0.34, 0.56, 1.36), (0.90, -0.42, 0.05)), (1.85, (0.24, 0.30, 2.05), (0.15, 0.1, 0.98)),
-                (2.15, (0.20, 0.87, 1.34), (-0.42, 0.89, -0.18)), (2.45, (0.18, 0.82, 1.15), (-0.5, 0.82, -0.28)), (end, *GUARD)],
+                (2.15, (0.20, 0.96, 1.34), (-0.42, 0.89, -0.18)), (2.45, (0.18, 0.82, 1.15), (-0.5, 0.82, -0.28)), (end, *GUARD)],
         both=[(0, 0), (0.45, 1), (2.45, 1), (2.95, 0), (end, 0)],
         left=[(0, (0.24, 0.34, -0.46)), (end, (0.24, 0.34, -0.46))],
         jaw=[(0, 0), (0.5, 10), (0.8, 22), (1.1, 8), (1.4, 22), (1.8, 14), (2.15, 30), (2.7, 6), (end, 0)])

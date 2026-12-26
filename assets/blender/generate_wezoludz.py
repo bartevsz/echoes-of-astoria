@@ -577,7 +577,7 @@ def _shade_head(P, N):
     cheek = np.sqrt(((x - 0.40) / 1.5) ** 2 + (z - 1.16) ** 2)
     fine = np.maximum(1.0 - smooth_np(d_eye, 0.20, 0.24), (1.0 - smooth_np(cheek, 0.15, 0.19)) * smooth_np(ay, 0.30, 0.36))
     out = _blend(out, cells(0.050, theta, x), fine)
-    out = _blend(out, cells(0.110, ay, z), smooth_np(-x, 0.14, 0.22))  # potylica: łuska rzutowana od tyłu
+    out = _blend(out, cells(0.110, ay, z), smooth_np(-x + 0.035 * np.sin(z * 31 + ay * 23) + 0.02 * np.sin(z * 67), 0.08, 0.27))  # potylica: łuska rzutowana od tyłu
     up, low = _lip(wezoludz_glowa.SKULL, x), _lip(wezoludz_glowa.JAW, x)
     lips = smooth_np(x, 0.20, 0.32) * np.maximum(smooth_np(z - up, -0.02, 0.0) * (1.0 - smooth_np(z - up, 0.085, 0.10)),
                                                  smooth_np(low - z, -0.02, 0.0) * (1.0 - smooth_np(low - z, 0.085, 0.10)))

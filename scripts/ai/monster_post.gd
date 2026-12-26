@@ -76,8 +76,8 @@ func return_home(m: ArenaMonster) -> void:
 
 ## true = w tej klatce steruje posterunek (spokój, obserwacja, powrót); false = walka z ArenaMonster.
 func tick(m: ArenaMonster, delta: float) -> bool:
-	var p := m._find_player()
-	if m.alertness.tick(m, delta):
+	var p: PlayerController = null if m.friendly else m._find_player()
+	if not m.friendly and m.alertness.tick(m, delta):
 		m.calm.interrupt()
 		return true
 	if m.state != ArenaMonster.State.IDLE:

@@ -408,12 +408,16 @@ func test_7_garrison_spawns_patrols_and_fights() -> void:
 	assert_gt(float(yard["moved"]), 3.0, "patrol dziedzińca chodzi")
 	# Walka: gracz wchodzi między załogę; każda grupa ma go zauważyć i ruszyć do ataku (kusznicy nie muszą podchodzić).
 	for row: Array in [["ZAMEK_Dziedziniec", Vector3(7.0, 0.0, 0.0)], ["ZAMEK_Mury", Vector3(-10.0, 8.0, 23.2)],
-			["ZAMEK_Donzon", Vector3(-22.5, 20.0, 4.7)], ["ZAMEK_Loch", Vector3(-3.0, -4.0, 12.5)],
-			["ZAMEK_Cysterna", Vector3(9.5, -4.0, -0.7)]]:
+			["ZAMEK_Donzon", Vector3(-22.5, 20.0, 4.7)]]:
 		var r := await _visit(row[1], row[0], 16.0)
 		print("      %s: pojawiło się %d, najbliżej %.1f m, ruch %.1f m, stany %s" % [row[0], r["spawned"], r["near"], r["moved"], r["states"]])
 		assert_gt(float(r["spawned"]), 0.0, "%s: pojawia się" % row[0])
 		assert_true(r["fight"], "%s: walczy" % row[0])
+	# Wężoludzie to lud Astorii: gracz staje między nimi i nikt nie atakuje.
+	for row: Array in [["ZAMEK_Loch", Vector3(-3.0, -4.0, 12.5)], ["ZAMEK_Cysterna", Vector3(9.5, -4.0, -0.7)]]:
+		var r := await _visit(row[1], row[0], 8.0)
+		assert_eq(r["spawned"], 2, "%s: pojawiają się" % row[0])
+		assert_false(r["fight"], "%s: nie atakują" % row[0])
 	_enemies(false)
 
 

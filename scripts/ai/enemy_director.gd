@@ -336,6 +336,7 @@ func _spawn_monster(idx: int, pos: Vector3) -> ArenaMonster:
 	m.alertness = MonsterAwareness.new()
 	m.alertness.enabled = bool((EnemyCombatant.config().get("awareness", {}) as Dictionary).get("enabled", true))
 	m.died.connect(_on_monster_died)
+	m.set_friendly(bool(ArenaMonster.kind_config(kind).get("friendly", false)))
 	monsters.append(m)
 	spawned_total += 1
 	rec["state"] = &"active"

@@ -31,6 +31,9 @@ const CLIPS_FILE := "res://data/wezoludz_walka.json"
 const SWORD := "res://assets/models/monsters/wezoludz_miecz.glb"
 ## Środek miecza względem nadgarstka prawej ręki w spoczynku [m] (oś chwytu dłoni i HOLD_R z wezoludz_walka.py).
 const SWORD_AT := Vector3(-0.035, -0.225, 0.09)
+## Miecz niesiony na plecach: środek broni i kierunek przedniego ostrza w przestrzeni modelu w spoczynku.
+const BACK_AT := Vector3(0.0, 1.45, 0.33)
+const BACK_AXIS := Vector3(0.55, 0.835, 0.0)
 ## Klipy, w których lewa dłoń chwyta rękojeść: nazwa -> [od, do] w sekundach klipu.
 const TWO_HANDS := {&"miecz_ciezki": [0.3, 2.2], &"miecz_kombo": [0.3, 2.7]}
 const BLADE_ATTACKS: Array[StringName] = [&"miecz_lekki", &"miecz_ciezki", &"miecz_kombo"]
@@ -68,6 +71,8 @@ enum Mode { APPROACH, CIRCLE, COMMIT, WITHDRAW }
 var mode: Mode = Mode.APPROACH
 ## Czy trzyma podwójny miecz (set_armed); bez broni walczy szponami.
 var armed: bool = false
+## Uzbrojony: miecz w dłoni (alarm, walka) albo na plecach (spokój).
+var drawn: bool = false
 ## Wybrany atak, do którego właśnie podpełza.
 var commit_key: StringName = &""
 var anim: AnimationPlayer = null
@@ -96,7 +101,12 @@ var _path_t: float = 0.0
 
 static var _libraries: Dictionary = {}
 
-var _sword: BoneAttachment3D = null
+var _sword: Node3D = null
+var _sword_hand: BoneAttachment3D = null
+var _sword_back: BoneAttachment3D = null
+var _in_hand: Transform3D
+var _on_back: Transform3D
+var _armed_checked: bool = false
 var _body: MeshInstance3D = null
 var _left_grip: float = 0.0
 var _idx: Dictionary = {}
@@ -205,15 +215,26 @@ func _add_sword(model: Node3D) -> void:
 		if (n as MeshInstance3D).find_blend_shape_by_name(&"chwyt_R") >= 0:
 			_body = n as MeshInstance3D
 	var hand: int = _idx[&"HandR"]
-	_sword = BoneAttachment3D.new()
-	_sword.name = "Miecz"
-	skeleton.add_child(_sword)
-	_sword.bone_name = "HandR"
-	var sword := (load(SWORD) as PackedScene).instantiate() as Node3D
+	var torso: int = _idx[&"Torso"]
+	_sword_hand = _attach("Miecz", "HandR")
+	_sword_back = _attach("MieczPlecy", "Torso")
 	var rest := skeleton.get_bone_global_rest(hand)
-	sword.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, rest.origin + SWORD_AT)
-	_sword.add_child(sword)
+	_in_hand = rest.affine_inverse() * Transform3D(Basis.IDENTITY, rest.origin + SWORD_AT)
+	var z := -BACK_AXIS.normalized()
+	var x := Vector3.BACK  # płaz klingi przylega do pleców
+	_on_back = skeleton.get_bone_global_rest(torso).affine_inverse() * Transform3D(Basis(x, z.cross(x), z), BACK_AT)
+	_sword = (load(SWORD) as PackedScene).instantiate() as Node3D
+	_sword.name = "Klinga"
+	_sword_hand.add_child(_sword)
 	set_armed(bool(kind_cfg.get("armed", false)))
+
+
+func _attach(node_name: String, bone: String) -> BoneAttachment3D:
+	var out := BoneAttachment3D.new()
+	out.name = node_name
+	skeleton.add_child(out)
+	out.bone_name = bone
+	return out
 
 
 func set_armed(on: bool) -> void:
@@ -221,12 +242,37 @@ func set_armed(on: bool) -> void:
 	_left_grip = 0.0
 	if _sword != null:
 		_sword.visible = on
-	_set_grip(&"chwyt_R", 1.0 if on else 0.0)
 	_set_grip(&"chwyt_L", 0.0)
+	_set_drawn(on and not _calm())
+
+
+func _calm() -> bool:
+	return state == State.IDLE and (alertness == null or not alertness.is_watching())
+
+
+## Przełożenie miecza między plecami a dłonią; TODO(blocker: B252): klipy dobycia i schowania to etap 2.
+func _set_drawn(on: bool) -> void:
+	drawn = on
+	if _sword == null:
+		return
+	var holder := _sword_hand if on else _sword_back
+	if _sword.get_parent() != holder:
+		_sword.reparent(holder, false)
+	_sword.transform = _in_hand if on else _on_back
+	_set_grip(&"chwyt_R", 1.0 if on else 0.0)
 	if anim != null and clip != &"":
 		var current := clip
 		clip = &""
-		_play(current, 0.0)
+		_play(current, 0.15)
+
+
+## Załoga zamku: miecz dostają tylko strażnicy wymienieni w data/monsters.json -> wezoludz.armed_spawns.
+func _check_garrison_arms() -> void:
+	if _armed_checked or director == null or spawn_record < 0 or spawn_record >= director.records.size():
+		return
+	_armed_checked = true
+	if String(director.records[spawn_record]["name"]) in (kind_cfg.get("armed_spawns", []) as Array):
+		set_armed(true)
 
 
 func _set_grip(shape: StringName, value: float) -> void:
@@ -239,7 +285,7 @@ func _set_grip(shape: StringName, value: float) -> void:
 
 ## Nazwa klipu w bibliotece: uzbrojony bierze wersję „miecz_”, jeśli jest (spoczynek w zwoju zastępuje postawa).
 func _clip_name(anim_name: StringName) -> StringName:
-	if not armed:
+	if not drawn:
 		return anim_name
 	if anim_name == &"coil":
 		return &"miecz_idle"
@@ -603,6 +649,8 @@ func _track(delta: float, rate: float) -> void:
 	rotation.y += clampf(diff, -rate * delta, rate * delta)
 
 func _begin_attack(key: StringName) -> void:
+	if armed and not drawn:
+		_set_drawn(true)
 	_strikes_done = 0
 	_landed = false
 	_swept = false
@@ -707,7 +755,8 @@ func _tick_cuts(key: StringName, delta: float) -> void:
 			set_telegraph(false)
 		_strikes_done += 1
 		_sound(&"claw", -2.0, 0.85)
-		_strike(key, _strikes_done == hits.size())
+		# ostatnie cięcie szponami łamie zwykłą gardę; ciosy miecza da się zablokować (data: attacks.*.heavy)
+		_strike(key, bool(c.get("heavy", key == &"claws" and _strikes_done == hits.size())))
 		if _strikes_done >= hits.size():
 			attack_phase = &"recover"
 
@@ -877,6 +926,9 @@ func _animate(delta: float) -> void:
 	if visual == null or anim == null or skeleton == null:
 		return
 	_tick_i += 1
+	_check_garrison_arms()
+	if armed and not is_dead and drawn == _calm():
+		_set_drawn(not drawn)
 	_far = target != null and is_instance_valid(target) and global_position.distance_squared_to(target.global_position) > 400.0
 	_shot_t = maxf(0.0, _shot_t - delta)
 	if delta > 0.0:
@@ -885,7 +937,7 @@ func _animate(delta: float) -> void:
 	if not is_dead and state != State.ATTACK and _shot_t <= 0.0:
 		_play_locomotion(delta)
 	anim.advance(delta)
-	if armed:
+	if drawn:
 		var span: Array = TWO_HANDS.get(clip, [])
 		var at := anim.current_animation_position if not span.is_empty() and anim.is_playing() else -1.0
 		var want := 1.0 if not span.is_empty() and at >= span[0] and at <= span[1] else 0.0

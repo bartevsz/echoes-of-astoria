@@ -945,6 +945,12 @@ Bloker B1–B14 pochodzą z dokumentu projektowego (sekcja 8), B15–B27 dodano 
 
 Najnowsze wpisy na górze. Przy każdym wpisie: data, co, kto i jak sprawdzono.
 
+### 2026-12-26 — wężoludzie jako lud Astorii, stogi
+
+- ✅ **Wężoludzie nie są przeciwnikami** (decyzja użytkownika 26.12): siedmioro w podziemiach zamku stoi spokojnie, nie atakuje i nie jest celem broni (`data/monsters.json` → `friendly`). Walka i miecz zostają w arenie. TODO(blocker: B282): czy bronią się, gdy gracz zaatakuje; imiona i rozmowy. Testy: test_monster_wezoludz 20/20, test_castle_world 8/8, test_world_enemies 10/10, test_performance_budget 8/8.
+- ✅ **Miecz wężoludzia, etap 1**: cios lekki, ciężki, kombinacja; troje z załogi nosi go na plecach. Liczby: B252. Dobycie i schowanie miecza: etap 2.
+- ✅ **Słoma na stogach** w technice futra wilka (`straw_coat.gd`), +0,3–0,4 ms przy pięciu stogach. test_fur_hair 14/14, test_shaders_materials 7/7.
+
 ### 2026-12-25, dzień — zadanie „Zaginiony syn Garbatej”, audyt, porządki
 
 - 🔄 **Zapis przed przejściem na laptop (ok. 14:20):** prace przerwane i ich stan w `claude/przekazanie/START.md`.

@@ -70,6 +70,8 @@ var last_damage_dealt: float = 0.0
 var damage_taken_mult: float = 1.0
 ## false: potwor sam nie wybiera atakow (testy i debug); start_attack() nadal dziala.
 var autonomous: bool = true
+## Mieszkaniec, nie przeciwnik (data/monsters.json -> friendly): nie wypatruje gracza i nie jest celem broni.
+var friendly: bool = false
 ## Tylko potwory z markerów świata (EnemyDirector): posterunek, czujność i reżyser. Na arenach null.
 var post: MonsterPost = null
 var alertness: MonsterAwareness = null
@@ -385,6 +387,7 @@ func reset_for_spawn(pos: Vector3, yaw: float, level: int, seed_value: int = 1) 
 	damage_taken_mult = 1.0
 	status_speed_scale = 1.0
 	target = null
+	friendly = false
 	global_position = pos
 	rotation = Vector3(0.0, yaw, 0.0)
 	velocity = Vector3.ZERO
@@ -429,6 +432,15 @@ func reset_for_spawn(pos: Vector3, yaw: float, level: int, seed_value: int = 1) 
 	set_physics_process(true)
 
 
+## Ustawia reżyser świata; spawn() w arenie zostawia potwora wrogim.
+func set_friendly(on: bool) -> void:
+	friendly = on
+	if on:
+		remove_from_group(&"enemies")
+	elif not is_dead:
+		add_to_group(&"enemies")
+
+
 # --- kontrakt walki -------------------------------------------------------------------------------
 
 func get_hit_center() -> Vector3:
@@ -471,7 +483,7 @@ func frighten(_source: Node, _duration: float) -> bool:
 func take_hit(damage: float, _from_attacker_id: int, is_heavy: bool, direction: Vector3, attacker: Node = null, _melee: bool = true) -> Dictionary:
 	if is_dead:
 		return {"dealt": 0.0, "reaction": &"dead", "enemy_id": attacker_id, "remaining_hp": 0.0}
-	if not _is_vulnerable():
+	if friendly or not _is_vulnerable():
 		return {"dealt": 0.0, "reaction": &"avoided", "enemy_id": attacker_id, "remaining_hp": current_hp}
 	var dealt := maxf(damage, 0.0) * damage_taken_mult
 	current_hp = maxf(0.0, current_hp - dealt)
@@ -509,7 +521,7 @@ func take_hit(damage: float, _from_attacker_id: int, is_heavy: bool, direction: 
 
 
 func knockback(origin: Vector3, strength: float, _trigger_reaction: bool = true) -> void:
-	if is_dead or not _can_be_staggered():
+	if is_dead or friendly or not _can_be_staggered():
 		return
 	var dir := global_position - origin
 	dir.y = 0.0
@@ -520,7 +532,7 @@ func knockback(origin: Vector3, strength: float, _trigger_reaction: bool = true)
 
 ## Doświadczenie za śmierć przyznaje wywołujący (StatusEffectSystem, PerkCombat.explode), jak u ludzi i zwierząt.
 func apply_status_damage(amount: float, _kind: StringName, _source: Node) -> void:
-	if is_dead or amount <= 0.0 or not _is_vulnerable():
+	if is_dead or friendly or amount <= 0.0 or not _is_vulnerable():
 		return
 	current_hp = maxf(0.0, current_hp - amount)
 	if current_hp <= 0.0:

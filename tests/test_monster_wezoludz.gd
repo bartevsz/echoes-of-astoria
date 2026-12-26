@@ -289,24 +289,83 @@ func test_fight_circles_strikes_and_withdraws() -> void:
 
 # --- miecz ------------------------------------------------------------------------------------------
 
-## Uzbrojony: miecz w prawej dłoni, chwyt kształtem docelowym, klipy z bronią; wybiera cięcia zamiast szponów.
+## Uzbrojony: w spokoju miecz na plecach, w walce w prawej dłoni (chwyt kształtem docelowym); bije klingami.
 func test_armed_variant_holds_sword_and_uses_its_clips() -> void:
-	var a := await _arena(Vector3(0.0, 0.0, 9.0))
+	var a := await _arena(Vector3(0.0, 0.0, 35.0))
 	(a["p"] as PlayerController).god_mode = true
-	var m := await _spawn(a, Vector3.ZERO, PI, true)
-	var sword := m.skeleton.get_node("Miecz") as Node3D
+	var m := await _spawn(a, Vector3.ZERO, 0.0, false)  # tyłem i daleko: nic nie wie o graczu
+	var sword := m.skeleton.find_child("Klinga", true, false) as Node3D
+	var body := m.visual.find_children("Wezoludz", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var grip := body.find_blend_shape_by_name(&"chwyt_R")
 	assert_false(m.armed, "w zwykłej grze szpony")
 	assert_false(sword.visible)
+	m.set_physics_process(false)  # spokój posterunku: bez celu, stoi
+	m.state = ArenaMonster.State.IDLE
 	m.set_armed(true)
+	await _frames(3)
 	assert_true(sword.visible)
-	var body := m.visual.find_children("Wezoludz", "MeshInstance3D", true, false)[0] as MeshInstance3D
-	assert_eq(body.get_blend_shape_value(body.find_blend_shape_by_name(&"chwyt_R")), 1.0, "chwyt prawej dłoni")
-	for i in 60 * 25:
+	assert_eq(String(sword.get_parent().name), "MieczPlecy", "w spokoju na plecach")
+	assert_eq(body.get_blend_shape_value(grip), 0.0)
+	m.set_physics_process(true)
+	m.autonomous = true
+	m.target = a["p"]
+	for i in 60 * 30:
 		await tree.physics_frame
+	assert_eq(String(sword.get_parent().name), "Miecz", "w walce w dłoni")
+	assert_eq(body.get_blend_shape_value(grip), 1.0, "chwyt prawej dłoni")
 	for key: StringName in m.attacks_started:
 		assert_true(key == &"sweep" or String(key).begins_with("miecz_"), "uzbrojony nie bije szponami (%s)" % key)
 	assert_gt(m.attacks_started.size(), 0, "atakuje: %s" % m.attacks_started)
 	await _close(a)
+
+
+## Każdy cios miecza da się zablokować i każdy z osobna zatrzymać perfect blockiem. Trzech ciosów kombinacji nie da
+## się zbić perfect blockiem po kolei: opuszczenie i przerwa bloku (combat_feel.json) są dłuższe niż odstęp ciosów
+## (TODO(blocker: B252)).
+func test_every_sword_strike_can_be_blocked_and_perfect_blocked() -> void:
+	for key: StringName in [&"miecz_lekki", &"miecz_ciezki", &"miecz_kombo"]:
+		var open := await _sword_fight(key, -1, false)
+		var guarded := await _sword_fight(key, -1, true)
+		var n: int = open["strikes"]
+		assert_eq((open["hits"] as Array).size(), n, "%s: bez bloku trafia każdy cios" % key)
+		assert_eq((guarded["hits"] as Array).size(), n, "%s: zwykły blok nie pęka" % key)
+		for i in mini((guarded["hits"] as Array).size(), (open["hits"] as Array).size()):
+			assert_lt(float(guarded["hits"][i]), float(open["hits"][i]) * 0.5, "%s: blok zmniejsza cios %d" % [key, i + 1])
+		for i in n:
+			var perfect := await _sword_fight(key, i, false)
+			assert_eq((perfect["hits"] as Array).size(), n - 1, "%s: perfect block zatrzymuje cios %d (%s)" % [key, i + 1, perfect["hits"]])
+
+
+## Atak mieczem na stojącego gracza; `parry`: numer ciosu, przed którym blok idzie w górę (-1: żaden), `held`: blok stale.
+func _sword_fight(key: StringName, parry: int, held: bool) -> Dictionary:
+	var a := await _arena(Vector3(0.0, 0.0, 2.2))
+	var p := a["p"] as PlayerController
+	var m := await _spawn(a, Vector3.ZERO)
+	m.target = p
+	m.set_armed(true)
+	var got: Array[float] = []
+	p.damage_taken.connect(func(d: float) -> void: got.append(d))
+	p.max_hp = 100000.0
+	p.current_hp = 100000.0
+	var pin := AiCombatInput.new()
+	p.combat_input = pin
+	assert_true(m.start_attack(key), "%s: start" % key)
+	var hits := m.hit_times(key)
+	var down := false
+	while m.state == ArenaMonster.State.ATTACK:
+		p.look_at(Vector3(m.global_position.x, p.global_position.y, m.global_position.z))
+		var want := held or (parry >= 0 and m.attack_t > hits[parry] - 0.27 and m.attack_t < hits[parry] + 0.05)
+		pin.begin_frame()
+		if want != down:
+			down = want
+			if want:
+				pin.press(&"blok")
+			else:
+				pin.release(&"blok")
+		await tree.physics_frame
+	var out := {"hits": got.duplicate(), "strikes": hits.size()}
+	await _close(a)
+	return out
 
 
 # --- przodem do gracza ------------------------------------------------------------------------------
@@ -597,14 +656,18 @@ func test_spawns_from_marker_and_rests_at_post() -> void:
 		assert_not_null(m.post, "posterunek")
 		assert_true(m.clip in [&"coil", &"idle"], "spoczywa: %s" % m.clip)
 	assert_true(found.any(func(m: MonsterWezoludz) -> bool: return m.clip == &"coil"), "zwinięty na posterunku")
-	p.global_position = Vector3(2.0, 0.05, 7.0)
-	var fought := false
-	for i in 60 * 15:
+	p.global_position = Vector3(2.0, 0.05, 2.5)
+	for i in 60 * 6:
 		await tree.physics_frame
-		if found.any(func(m: MonsterWezoludz) -> bool: return m.state == ArenaMonster.State.ATTACK):
-			fought = true
+		if found.any(func(m: MonsterWezoludz) -> bool: return m.state != ArenaMonster.State.IDLE):
 			break
-	assert_true(fought, "zauważa gracza i atakuje")
+	for m in found:
+		assert_eq(m.state, ArenaMonster.State.IDLE, "lud Astorii: nie atakuje gracza")
+		assert_false(m.is_in_group(&"enemies"), "nie jest celem broni")
+		var hp := m.current_hp
+		m.take_hit(50.0, 1, true, Vector3.FORWARD, p)
+		assert_eq(m.current_hp, hp, "cios gracza go nie rani")
+		assert_eq(m.state, ArenaMonster.State.IDLE, "i nie zaczyna walki")
 	await _close(a)
 
 

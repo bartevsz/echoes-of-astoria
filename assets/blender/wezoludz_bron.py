@@ -12,7 +12,7 @@ import bpy
 import numpy as np
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "monsters", "wezoludz_miecz.glb")
-GRIP_R, GRIP_HALF, TIP = 0.018, 0.26, 0.84
+GRIP_R, GRIP_HALF, TIP = 0.018, 0.26, 0.90
 SIZE = 512
 ## Pasy atlasu (u od, u do): skóra, brąz z łuską, klinga.
 LEATHER, BRONZE, STEEL = (0.0, 0.25), (0.25, 0.5), (0.5, 1.0)
@@ -114,9 +114,9 @@ def paint():
     q = ((u - 0.5) * 8.0) % 2.0  # 0 = grzbiet, 1 = ostrze
     edge = 1.0 - np.abs(q - 1.0)
     groove = np.exp(-(((edge - 0.28 - 0.11 * np.sin(v * math.tau * 9)) / 0.045) ** 2)) * (v < 0.82)
-    col = np.array([0.40, 0.29, 0.17]) * (0.8 + 0.35 * (n1 - 0.5) + 0.2 * (n3 - 0.5))[..., None]
-    hone = smooth(edge, 0.72, 0.9)[..., None]
-    col = col * (1 - hone) + np.array([0.86, 0.72, 0.50]) * hone
+    col = np.array([0.50, 0.37, 0.22]) * (0.8 + 0.35 * (n1 - 0.5) + 0.2 * (n3 - 0.5))[..., None]
+    hone = smooth(edge, 0.55, 0.82)[..., None]
+    col = col * (1 - hone) + np.array([0.97, 0.87, 0.66]) * hone
     col = col * (1 - 0.6 * groove[..., None])
     alb[m], h[m] = col[m], (-groove * 1.2 + n3 * 0.08)[m]
     orm[m] = np.stack([1.0 - 0.3 * groove, 0.42 - 0.2 * hone[..., 0] + 0.15 * n2 + 0.2 * groove, np.full_like(u, 0.82)], -1)[m]
