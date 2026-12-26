@@ -103,7 +103,7 @@ def shell(m, rings, wfn, col, part=g.DRAPE, mat=g.CLOTH, closed=True, edges=(Tru
 
 def panel(m, table, levels, col, a0, a1, n=10, wfn=None, trim=None, part=g.DRAPE, mat=g.CLOTH, fold=0.0):
     """Płat tkaniny/płyty na tułowiu: levels = [(z, odstęp)], kąty w stopniach (0 = przód)."""
-    wfn = wfn or (lambda p: g.w_skirt(p) if p.z < 1.05 else g.w_torso(p))
+    wfn = wfn or (lambda p: w_gown(p) if p.z < 1.05 else g.w_torso(p))
     rings = []
     for i, (z, gr) in enumerate(levels):
         rx, ry, cy = g.interp(table, max(z, 0.95))
@@ -116,10 +116,30 @@ def panel(m, table, levels, col, a0, a1, n=10, wfn=None, trim=None, part=g.DRAPE
     return rings
 
 
+def w_gown(p):
+    """Długa suknia: poniżej kolan idzie za goleniami (siad, chód), środek przodu i tyłu dzieli się na obie nogi."""
+    w = dict(g.w_skirt(p))
+    knee = g.smooth01((0.60 - p.z) / 0.18) * 0.92
+    if knee > 0.0:
+        for side in ("L", "R"):
+            thigh = w.get("DEF-thigh." + side, 0.0)
+            w["DEF-thigh." + side] = thigh * (1.0 - knee)
+            w["DEF-shin." + side] = thigh * knee
+        # Reszta wagi miednicy przy dole też przechodzi na golenie, inaczej brzeg zostaje i buty go przebijają.
+        rest = sum(v_ for b, v_ in w.items() if "thigh" not in b and "shin" not in b) * knee
+        for b in list(w):
+            if "thigh" not in b and "shin" not in b:
+                w[b] *= 1.0 - knee
+        r = g.smooth01(p.x / 0.1 + 0.5)
+        w["DEF-shin.L"] = w.get("DEF-shin.L", 0.0) + rest * r
+        w["DEF-shin.R"] = w.get("DEF-shin.R", 0.0) + rest * (1.0 - r)
+    return w
+
+
 def pleated(m, table, z_top, z_bottom, col, grow=0.016, flare=0.07, pleats=14, depth=0.085, split=0.0,
             hem=None, steps=16, wfn=None, hem_h=0.05, n=None):
     """Suknia, habit, szata: głębokie fałdy narastające ku dołowi, obrąbek i grubość brzegu."""
-    wfn = wfn or g.w_skirt
+    wfn = wfn or (w_gown if z_bottom < 0.45 else g.w_skirt)
     n = n or pleats * 5
     phase = m.rng.uniform(0.0, math.tau)
     zs = [z_top + (z_bottom - z_top) * i / steps for i in range(steps + 1)]
@@ -327,6 +347,8 @@ def pouch(m, table, a_deg, z=0.95, size=(0.09, 0.055, 0.10), col="leather_mid@Pa
 
 def fur_roll(m, path, wfn, radius=0.030, col="fur", tip="fur_tip", part=g.DRAPE, sides=8, sub=3, closed=False, tufts=True):
     """Futrzany wałek wzdłuż łamanej: nierówny przekrój i kępki włosia."""
+    if LIGHT[0] == 2:
+        sides, sub, tufts = min(sides, 6), min(sub, 2), False
     pts = [Vector(p) for p in path]
     if closed:
         pts.append(pts[0])
@@ -430,6 +452,7 @@ def badge(m, table, z, a_deg, grow, size, field=False, rim_col="gold_cloth", n=1
 
 def chain(m, pts, wfn, col="gold", link=0.017):
     """Łańcuch: ogniwa na przemian płasko i na sztorc."""
+    link *= 1.5 if LIGHT[0] == 2 else 1.0
     pts = [Vector(p) for p in pts]
     dense = []
     for a, b in zip(pts, pts[1:]):
@@ -475,7 +498,36 @@ def shag(m, t, col, z_low=1.66, length=0.05, n=26, grow=0.012):
 
 
 def tonsure(m, t, col, z_low=1.668, grow=0.009):
-    """Wieniec włosów wokół wygolonego ciemienia: czubek goły, brzegi postrzępione kosmykami."""
+    """Tonsura: gruby wianek włosów dookoła (nad czołem też), czubek goły."""
+    n = 34
+    lift = lambda a: max(0.0, math.cos(a)) ** 3  # z przodu brzeg nad czołem, z boków schodzi do z_low
+
+    def ring(z_back, z_front, gr, jag=0.0):
+        pts = []
+        for j in range(n):
+            a = math.tau * j / n
+            f = min(1.0, max(0.0, (math.cos(a) - 0.25) / 0.45))
+            z = z_back + (z_front - z_back) * f * f * (3 - 2 * f) + jag * (j % 2)
+            rx, ry, cy = g.interp(t, min(z, 1.812))
+            pts.append(Vector(((rx + gr) * math.sin(a), cy - (ry + gr) * math.cos(a), z)))
+        return pts
+
+    rings = [ring(z_low, 1.752, 0.003, -0.006), ring(z_low + 0.034, 1.764, grow + 0.008),
+             ring(1.752, 1.781, grow + 0.009), ring(1.779, 1.795, grow + 0.006, 0.004), ring(1.783, 1.797, 0.001)]
+    m.loft(rings, W_HEAD, col, g.HEADGEAR)
+    for i in range(30):  # kosmyki rozbijające gładki brzeg
+        a = math.tau * i / 30 + 0.05
+        f = max(0.0, math.cos(a)) ** 2
+        pts = []
+        for z, gr in ((1.784 + 0.008 * f, grow + 0.004), (1.752 + 0.022 * f, grow + 0.013 - 0.006 * f),
+                      (1.716 + 0.044 * f - 0.008 * (i % 3) * (1 - f), grow + 0.006 - 0.003 * f)):
+            rx, ry, cy = g.interp(t, z)
+            pts.append(Vector(((rx + gr) * math.sin(a), cy - (ry + gr) * math.cos(a), z)))
+        m.strap(pts, 0.014, 0.004, lambda p: Vector((p.x, p.y, 0.1)).normalized(), W_HEAD, col, g.HEADGEAR, sub=1)
+
+
+def balding(m, t, col, z_low=1.668, grow=0.009):
+    """Łysina pod czapką: cienki wieniec włosów wokół wygolonego ciemienia: czubek goły, brzegi postrzępione kosmykami."""
     rings = []
     for z, a0, gr in ((z_low, 100, grow), (1.700, 84, grow + 0.002), (1.728, 68, grow), (1.742, 54, 0.001)):
         rx, ry, cy = g.interp(t, z)
@@ -572,13 +624,65 @@ def kerchief(m, t, col, knot="nape", grow=0.014):
                     lambda p: Vector((0, 1, 0)), v._hair_weights, col, g.HEADGEAR, sub=3)
 
 
+def front_hair(m, t, col, z_side=1.700):
+    """Włosy z przedziałkiem, widoczne przed chustą: od czoła ku skroniom."""
+    for s in (1, -1):
+        for dz, w in ((0.0, 0.020), (-0.009, 0.016)):
+            pts = []
+            for a, z in ((2, 1.778), (24, 1.772), (44, 1.756), (58, 1.730), (68, z_side)):
+                z += dz
+                rx, ry, cy = g.interp(t, min(z, 1.812))
+                an = math.radians(a) * s
+                pts.append(Vector(((rx + 0.009) * math.sin(an), cy - (ry + 0.009) * math.cos(an), z)))
+            m.strap(pts, w, 0.006, lambda p: Vector((p.x, p.y, 0.25)).normalized(), W_HEAD, col, g.HEADGEAR, sub=3)
+
+
+def scarf(m, t, col, knot="nape"):
+    """Płócienna chusta: luźna, z fałdami, odsunięta z czoła; węzeł na karku albo luźno na piersi."""
+    def ring(z, gr, o, n=30):
+        rx, ry, cy = g.interp(t, min(max(z, 1.62), 1.812))
+        pts = g.ring_z(z, rx + gr, ry + gr, cy + 0.006, n, a0=math.radians(o), a1=math.radians(360 - o))
+        for j, p in enumerate(pts):
+            f = 1.0 + 0.055 * math.sin(j * 2.3 + z * 70.0) * min(1.0, (1.80 - z) * 9.0)
+            p.x *= f
+            p.y = cy + (p.y - cy) * f
+        return pts
+
+    rows = [ring(*r) for r in ((1.578, 0.052, 128), (1.625, 0.040, 112), (1.675, 0.028, 94), (1.720, 0.022, 80),
+                               (1.755, 0.021, 62), (1.782, 0.022, 40))]
+    m.loft(rows, v._hair_weights, col, g.HEADGEAR, closed=False)
+    top = []
+    for z, gr in ((1.782, 0.022), (1.808, 0.025), (1.828, 0.025), (1.840, 0.012)):
+        rx, ry, cy = g.interp(t, min(z, 1.812))
+        k = 1.0 if z < 1.80 else 0.94 if z < 1.82 else 0.74 if z < 1.835 else 0.30
+        top.append(g.ring_z(z, (rx + gr) * k, (ry + gr) * k, cy + 0.006, 30))
+    m.loft(top, W_HEAD, col, g.HEADGEAR, cap1=True)
+    edge = [r[0] for r in rows] + _front_arc(top[0], rows[-1][0].x, rows[-1][-1].x) + [r[-1] for r in reversed(rows)]
+    rim(m, edge, v._hair_weights, col, g.HEADGEAR, 0.005)
+    if knot == "nape":
+        c = Vector((0.0, 0.128, 1.640))
+        m.blob(c, (0.070, 0.048, 0.046), W_HEAD, col, g.HEADGEAR, sides=10)
+        for s in (1, -1):
+            m.strap([c, c + Vector((s * 0.050, 0.030, -0.070)), c + Vector((s * 0.085, 0.022, -0.165))], 0.058, 0.008,
+                    lambda p: Vector((0, 1, 0)), v._hair_weights, col, g.HEADGEAR, sub=3)
+    else:
+        c = Vector((0.014, -0.112, 1.530))  # węzeł pod brodą, końce krótkie (bez skrzyżowania na piersi)
+        for s in (1, -1):
+            rx, ry, cy = g.interp(t, 1.625)
+            m.strap([Vector((s * (rx + 0.030), cy - 0.010, 1.650)), Vector((s * 0.072, -0.066, 1.562)), c], 0.060, 0.009,
+                    lambda p: Vector((p.x * 3.0, -1, -0.2)).normalized(), g.w_torso, col, g.DRAPE, sub=4)
+        m.blob(c, (0.038, 0.028, 0.026), g.w_torso, col, g.DRAPE, sides=8)
+        m.strap([c, c + Vector((0.010, -0.022, -0.050)), c + Vector((0.014, -0.024, -0.095))], 0.046, 0.008,
+                lambda p: Vector((0, -1, 0)), g.w_torso, col, g.DRAPE, sub=3)
+
+
 def veil(m, t, col, z_to=1.36, grow=0.020):
     """Welon z czubka głowy na plecy."""
     n = 17
     rings = []
-    for z, half, back, gr in ((1.842, 40, 0.0, 0.004), (1.815, 75, 0.006, grow), (1.76, 100, 0.012, grow + 0.004),
-                              (1.68, 108, 0.028, grow + 0.010), (1.60, 110, 0.058, 0.034), (1.50, 104, 0.098, 0.064),
-                              (z_to, 96, 0.110, 0.085)):
+    for z, half, back, gr in ((1.842, 40, 0.0, 0.004), (1.815, 70, 0.006, grow), (1.76, 88, 0.012, grow + 0.004),
+                              (1.68, 90, 0.028, grow + 0.010), (1.60, 86, 0.058, 0.034), (1.50, 82, 0.098, 0.064),
+                              (z_to, 76, 0.110, 0.085)):
         rx, ry, cy = g.interp(t, min(max(z, 1.62), 1.815))
         ring = g.ring_z(z, rx + gr, ry + gr, cy + back, n, a0=math.radians(180 - half), a1=math.radians(180 + half))
         for j, p in enumerate(ring):
@@ -960,7 +1064,7 @@ def ladle(m, side="R", clip="Idle"):
     h.done()
 
 
-def cloak(m, col, z_bottom, half_top=0.21, half_bottom=0.34, clasp="bronze", hem=None):
+def cloak(m, col, z_bottom, half_top=0.21, half_bottom=0.34, clasp="bronze", hem=None, link=None):
     """Płaszcz na plecach z fałdami, spięty na piersi."""
     g.add_cloak(m, col, z_bottom, half_top, half_bottom, 0.015)
     pts = []
@@ -970,7 +1074,7 @@ def cloak(m, col, z_bottom, half_top=0.21, half_bottom=0.34, clasp="bronze", hem
         m.strap([Vector((s * 0.20, 0.055, 1.515)), Vector((s * 0.165, -0.055, 1.505)), q], 0.026, 0.010,
                 lambda p: Vector((p.x * 0.3, -0.5, 1)).normalized(), g.w_torso, "leather_dark@Woven", sub=3)
         pts.append(q)
-    chain(m, [pts[0], Vector((0, -0.150, 1.395)), pts[1]], g.w_torso, clasp, 0.020 if LIGHT[0] else 0.014)
+    chain(m, [pts[0], Vector((0, -0.150, 1.395)), pts[1]], g.w_torso, clasp, link or (0.028 if LIGHT[0] else 0.014))
 
 
 def scapular(m, table, col, z_bottom=0.34, half=0.115, grow=0.040, trim=None):

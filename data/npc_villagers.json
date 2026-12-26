@@ -175,7 +175,7 @@
    ]
   }
  },
- "folk_note": "Nowe postacie (25.12): imiona wg claude/npc-imiona-i-herb.md. TODO(blocker: B278): Radek dubluje imię mieszkańca. heraldry: odmiana godła Ala Solus, przypisanie robocze TODO(blocker: B280).",
+ "folk_note": "Nowe postacie (25.12): imiona wg claude/npc-imiona-i-herb.md. Smolarz zostaje Radkiem (decyzja użytkownika, id radek_smolarz). heraldry: odmiana godła Ala Solus, przypisanie robocze TODO(blocker: B280).",
  "folk": {
   "torsten": {
    "name": "Torsten",
@@ -232,7 +232,8 @@
     },
     {
      "parts": [
-      "spear"
+      "spear",
+      "patch"
      ],
      "tint": {
       "cloth": "#d6c6b0"

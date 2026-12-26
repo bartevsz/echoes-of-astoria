@@ -43,20 +43,26 @@ FACES = {
                     dirt=0.25, scars=[_s((-0.046, 1.652), (-0.036, 1.644), (-0.028, 1.640))]),
     "vit": dict(skin="#b5866c", age=0.05, hair="#8a6436", iris="#5a7488", frown=0.2, stubble=0.12, open=1.08,
                     droop=-0.0006, brow=0.0050, dirt=0.3, slant=0.0004),
-    "astrid": dict(skin="#b88a72", age=0.3, female=True, hair="#5a321c", iris="#4a5a3c", frown=0.2, open=1.05,
-                      lip="#9a5a50", droop=-0.0010, brow=0.0050, dirt=0.15),
+    "astrid": dict(skin="#c2957c", age=0.08, female=True, hair="#6a3818", iris="#4f7040", frown=0.0, open=1.22,
+                      eye_w=1.10, soft=1.0, folds=0.0, lip="#aa5750", lip_h=1.2, mouth_w=0.021, droop=-0.0016,
+                      brow=0.0060, brow_w=0.62, brow_shape=(0.001, 0.0028, 0.0034, 0.0004), brow_hairs=150, lashes=True,
+                      blush=0.22, freckles=0.8, slant=0.0006, dirt=0.08),
     "hajib": dict(skin="#b08872", age=0.55, hair="#2b1d16", iris="#3a3440", frown=0.75, open=0.80, slant=0.0024,
                     brow=0.0055, mouth_w=0.022, droop=0.0022, gaunt=0.7, dirt=0.0, lip="#8a5650"),
-    "sigrid": dict(skin="#c09a86", age=0.35, female=True, hair="#1f140e", iris="#46606a", frown=0.55, open=0.84,
-                        slant=0.0026, lip="#98504c", brow=0.0048, gaunt=0.5, dirt=0.0),
+    "sigrid": dict(skin="#c6a08c", age=0.12, female=True, hair="#1a110c", iris="#4a6a80", frown=0.25, open=0.92,
+                        eye_w=1.04, soft=0.9, folds=0.25, slant=0.0019, lip="#984448", lip_h=1.15, mouth_w=0.0185,
+                        brow=0.0050, brow_w=0.42, brow_shape=(0.0, 0.0022, 0.0062, 0.0006), brow_hairs=170, lashes=True,
+                        droop=0.0002, gaunt=0.35, dirt=0.0, moles=[(0.026, 1.640, 0.0016)]),
     "knut": dict(skin="#9c664a", age=0.45, hair="#4a2c18", iris="#4c3a22", frown=0.7, beard=True, brow=0.0080,
                       mouth_w=0.028, dirt=0.55, scars=[_s((0.036, 1.752), (0.046, 1.736), (0.052, 1.724))]),
     "matr": dict(skin="#a87256", age=0.18, hair="#7a4a22", iris="#566a60", frown=0.3, stubble=0.55, droop=-0.0014,
                  brow=0.0066, mouth_w=0.027, dirt=0.5),
     "radek_smolarz": dict(skin="#8a6250", age=0.65, hair="#38332e", iris="#5a4630", frown=0.6, beard=True, tired=0.9,
                       gaunt=0.8, dirt=1.0, brow=0.0064, open=0.9),
-    "biela": dict(skin="#a87860", age=0.62, female=True, hair="#6e5a48", iris="#54402c", frown=0.3, tired=0.6,
-                   lip="#8c5a50", dirt=0.35, droop=0.0004, brow=0.0052),
+    "biela": dict(skin="#a9775a", age=0.6, female=True, hair="#8a7c6c", brow_hair="#77685a", iris="#5a3c24", frown=0.1,
+                   tired=0.35, soft=0.5, folds=0.55, lip="#9a5c52", lip_h=0.78, mouth_w=0.027, droop=-0.0014,
+                   brow=0.0062, brow_w=0.95, brow_shape=(-0.0012, -0.0008, 0.0004, -0.0024), open=0.84, eye_w=0.96,
+                   blush=0.30, gaunt=0.2, freckles=0.3, dirt=0.3, moles=[(-0.040, 1.646, 0.0024)]),
     "sven": dict(skin="#a66c50", age=0.95, hair="#b4ada2", brow_hair="#a8a196", iris="#62747c", frown=0.3,
                    stubble=0.9, droop=0.0008, gaunt=0.9, dirt=0.3, open=0.82, brow=0.0068),
     "leif": dict(skin="#b07c5e", age=0.0, hair="#a27c46", iris="#4e6a7c", frown=0.1, open=1.15, droop=-0.0022,
@@ -93,10 +99,10 @@ def velvet(rng):
     """Aksamit: gęsty krótki włos, miękkie przebłyski na fałdach."""
     pile = P.noise(rng, 0.9)
     sheen = P.fbm(rng, 110, 3)
-    tone = 0.58 + 0.075 * sheen + 0.04 * pile
+    tone = 0.58 + 0.018 * sheen + 0.04 * pile
     rgb = np.clip(np.repeat(tone[..., None], 3, axis=2), 0, 1)
-    height = pile * 0.35 + P.noise(rng, 6.0) * 0.5
-    return rgb, P.normal_map(height, 1.3), np.clip(0.80 - 0.10 * sheen, 0.5, 0.95)
+    height = pile * 0.35 + P.noise(rng, 6.0) * 0.08
+    return rgb, P.normal_map(height, 1.3), np.clip(0.84 - 0.025 * sheen, 0.5, 0.95)
 
 
 def fur(rng):

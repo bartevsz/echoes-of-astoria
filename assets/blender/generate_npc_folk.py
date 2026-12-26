@@ -44,7 +44,8 @@ _CLOTH = {
     "earth": ("#6b5238", "TunicLinen"), "hose": ("#4a4038", "TunicLinen"), "turnip": ("#a58c9c", "TunicLinen"),
     "parchment": ("#b8a47c", "TunicLinen"), "clay_pot": ("#7d5238", "Burlap"), "rope_cloth": ("#9a8660", "Burlap"),
     "v_green": ("#24453a", "Velvet"), "v_wine": ("#5c1c2c", "Velvet"), "v_blue": ("#22305a", "Velvet"),
-    "v_black": ("#26222a", "Velvet"), "v_gold": ("#8c6c28", "Velvet"),
+    "v_black": ("#26222a", "Velvet"), "kerchief_white": ("#c2b79c", "Velvet"), "kerchief_blue": ("#5b6e80", "Velvet"),
+    "v_gold": ("#8c6c28", "Velvet"),
     "fur_brown": ("#4e3b2a", "Fur"), "fur_white": ("#b9ae98", "Fur"), "fur_grey": ("#6e675c", "Fur"),
     "fur": ("#4a3b2c", "Fur"), "fur_tip": ("#6e5a44", "Fur"), "straw": ("#a98c4c", "Straw"),
 }
@@ -62,14 +63,14 @@ PRESETS = {
     "torsten": _R(_P["heavy"], chest=1.17, hollow=0.7, nose=1.2, jaw=1.14, brow=1.4, hunch=0.008),
     "hyn": _R(_P["heavy"], chest=1.18, jaw=1.12, nose=1.05),
     "vit": _R(_P["lean"], chest=0.92, jaw=0.90, nose=0.92, brow=0.8, hollow=0.2, hunch=0.0),
-    "astrid": _R(_P["female"], waist=0.86, bust=0.030, jaw=0.90, nose=0.88),
+    "astrid": _R(_P["female"], waist=0.86, bust=0.030, jaw=0.88, nose=0.52, brow=0.10, hollow=0.0, head=0.965),
     "hajib": _R(_P["lean"], chest=0.98, head=0.96, jaw=0.93, nose=1.22, brow=0.8, hollow=0.8, hunch=0.0),
-    "sigrid": _R(_P["female"], waist=0.76, jaw=0.80, head=0.93, nose=0.95, hollow=0.5),
+    "sigrid": _R(_P["female"], waist=0.76, jaw=0.78, head=0.93, nose=0.70, brow=0.15, hollow=0.35),
     "knut": _R(_P["massive"], belly=0.012, muscle=1.6, nose=1.1, jaw=1.12),
     "matr": _R(_P["massive"], chest=1.24, waist=1.14, belly=0.0, arm=1.38, forearm=1.30, jaw=1.20, nose=0.95, brow=1.1,
                head=1.02, neck=0.076),
     "radek_smolarz": _R(_P["elderly"], chest=1.0, arm=0.98, forearm=1.0, jaw=1.0, nose=1.25, brow=1.3, hunch=0.040),
-    "biela": _R(_P["female"], waist=0.98, hips=1.12, chest=0.92, arm=0.98, forearm=0.96, jaw=0.96, nose=1.02, bust=0.028),
+    "biela": _R(_P["female"], waist=0.98, hips=1.12, chest=0.92, arm=0.98, forearm=0.96, jaw=0.97, nose=0.80, brow=0.30, hollow=0.05, head=1.02, bust=0.028),
     "sven": _R(_P["elderly"], jaw=0.90, nose=1.35, brow=1.1, hollow=1.0, hunch=0.060, head=0.96),
     "leif": _R(_P["lean"], chest=0.84, waist=0.84, hips=0.88, arm=0.80, forearm=0.80, leg=0.86, neck=0.047, hand=0.90,
                  head=1.03, jaw=0.84, nose=0.78, brow=0.5, hollow=0.0, hunch=0.0),
@@ -88,9 +89,25 @@ for _name, _preset in PRESETS.items():
 
 def start(name: str, seed: int):
     p = v.use(name)
-    k.LIGHT[0] = name in ("hyn", "alstr")
+    k.LIGHT[0] = 2 if name in ("hajib", "sigrid") else (1 if name in ("hyn", "alstr") else 0)
     parts = g.Parts(seed, name)
     return p, parts, parts.meshes["Body"]
+
+
+# Kształt twarzy kobiet: (pełność policzków, zwężenie żuchwy) jako ułamek szerokości.
+FACE_SHAPE = {"astrid": (0.075, 0.02), "biela": (0.085, -0.075), "sigrid": (-0.015, 0.085)}
+
+
+def woman_head(m, name: str, hair: str):
+    """v.head z własnym obrysem twarzy (tylko przesunięcie w poziomie, żeby rysunek trafiał w rzeźbę)."""
+    n0 = len(m.verts)
+    t = v.head(m, hair, bald=False)
+    cheek, taper = FACE_SHAPE[name]
+    for i in range(n0, len(m.verts)):
+        q = m.verts[i]
+        if m.parts[i] == g.HEAD and q.z > 1.585:
+            q.x *= 1.0 + cheek * hb.bump(q.z - 1.650, 0.024) - taper * hb.bump(q.z - 1.608, 0.024)
+    return t
 
 
 def hose_boots(m, hose, boot="leather_dark@Worn", top=0.40, cuff="leather_dark@Worn", z1=0.99, z0=0.11):
@@ -125,7 +142,7 @@ def build_torsten(bones):
     g.add_skirt(m, table, 0.90, 0.60, "mail", grow=0.020, flare=0.046, ragged=0.004, split_front=0.14)
     k.sleeves(m, "oxblood", grow=0.012, x1=0.56, wrinkle=0.12, fold=0.010)
     k.sleeves(m, "mail", grow=0.006, x0=0.50, x1=0.735, wrinkle=0.04, fold=0.0)
-    hb.hands(m, bones, p, "skin", "skin")
+    hb.hands(m, bones, p, "skin", "skin", thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "night", "leather_dark@Worn", top=0.46)
     g.add_boot_buckles(m, [0.20, 0.36])
     k.collar_stand(m, "oxblood", 1.522, h=0.055)
@@ -140,8 +157,9 @@ def build_torsten(bones):
     v.pauldron(m, 1, "iron", "bronze", 1.02)
     k.bracers(m, "leather_dark@DarkOiled", 0.57, 0.722)
     a = parts.acc("cloak")
-    k.cloak(a, "ash", 0.36, 0.22, 0.34, clasp="iron")
+    k.cloak(a, "ash", 0.36, 0.22, 0.34, clasp="iron", link=0.019)
     k.neck_fur(a, 1.515, 0.150, 0.110, 0.045, 0.032, front_gap=52)
+    k.badge(a, table, 1.33, -22.0, 0.048, 0.085, field=True, n=4)  # mały znak także w wariancie bez tabardu
     a = parts.acc("tabard")
     for a0, a1 in ((-32, 32), (148, 212)):
         k.herald_panel(a, table, [(1.41, 0.028), (1.26, 0.034), (1.10, 0.038), (1.05, 0.054), (0.90, 0.072), (0.72, 0.088),
@@ -162,7 +180,7 @@ def build_hyn(bones):
     k.sleeves(m, "mail", grow=0.006, x1=0.735, wrinkle=0.04, fold=0.0, sides=10)
     hb.legs(m, p, "hose", grow=0.006, wrinkle=0.05, sides=9, z0=0.11, z1=0.99)  # prawie całe pod płytą
     hb.boots(m, p, "leather_dark@Worn", top=0.30, cuff=None)
-    hb.hands(m, bones, p, "leather_dark@DarkOiled", "leather_dark@DarkOiled")
+    hb.hands(m, bones, p, "leather_dark@DarkOiled", "leather_dark@DarkOiled", thumb_r=0.0158, thumb_tip=0.62, web=True)
     k.plate_torso(m, table)
     k.tassets(m, table)
     k.plate_limbs(m)
@@ -207,7 +225,7 @@ def build_vit(bones):
             r = hb.arm_radius(p, x, 0.013)
             k.arm_tube(m, [(x - 0.008, r - 0.003), (x, r + 0.004), (x + 0.008, r - 0.003)], "gamb", g.GEAR,
                        sides_only=name)
-    hb.hands(m, bones, p, "skin", "skin")
+    hb.hands(m, bones, p, "skin", "skin", thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "forest", "leather@Patched", top=0.36)
     k.collar_stand(m, "gamb", 1.522, h=0.06)
     k.buttons(m, table, (1.14, 1.21, 1.28, 1.35, 1.42), "iron")
@@ -225,7 +243,8 @@ def build_vit(bones):
                 "leather_dark@Woven", g.HEADGEAR, sub=3)
     a = parts.acc("spear")
     k.spear(a, "R")
-    k.badge(m, table, 1.325, 27.0, 0.030, 0.095, field=True)  # mały znak na przeszywanicy
+    a = parts.acc("patch")  # mały znak na przeszywanicy: tylko w wariancie bez tabardu (inaczej przebija przez herb)
+    k.badge(a, table, 1.325, 27.0, 0.030, 0.095, field=True)
     a = parts.acc("tabard")
     for a0, a1 in ((-34, 34), (146, 214)):
         k.herald_panel(a, table, [(1.45, 0.028), (1.30, 0.038), (1.16, 0.040), (1.05, 0.056), (0.90, 0.078), (0.74, 0.094)],
@@ -240,13 +259,13 @@ def build_alstr(bones):
     """Kasztelan: ok. 50 lat, długa suknia z futrzanym obszyciem, pęk kluczy, księga rachunkowa."""
     p, parts, m = start("alstr", 218)
     t = v.head(m, "hair_steel", bald=True)
-    k.tonsure(m, t, "hair_steel", 1.650, 0.012)  # łysina z wieńcem włosów, zakryta czapką
+    k.balding(m, t, "hair_steel", 1.650, 0.012)  # łysina z wieńcem włosów, zakryta czapką
     v.beard(m, t, "hair_grey", 0.042, True, 1.601, spread=62.0)
     table = hb.torso_table(p, 0.018)
     hb.torso(m, p, "night", grow=0.018, sides=36, steps=22)
     k.pleated(m, table, 1.04, 0.44, "night", grow=0.018, flare=0.070, pleats=12, depth=0.080, hem="v_black", split=0.05)
     k.sleeves(m, "night", grow=0.015, x1=0.72, wrinkle=0.14, fold=0.010, cuff="fur_grey", cuff_w=0.055)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "v_black", "leather_dark@DarkOiled", top=0.36)
     k.collar_stand(m, "linen_white", 1.520, h=0.04, open_deg=26)
     for s in (1, -1):
@@ -285,7 +304,7 @@ def build_alstr(bones):
 def build_astrid(bones):
     """Służąca zamkowa: suknia ze sznurowanym gorsetem, fartuch, chustka, warkocz."""
     p, parts, m = start("astrid", 204)
-    t = v.head(m, "hair_auburn", bald=False)
+    t = woman_head(m, "astrid", "hair_auburn")
     table = hb.torso_table(p, 0.012)
     hb.torso(m, p, "rust", grow=0.008, sides=34, steps=22)
     hb.torso(m, p, "linen_white", grow=0.011, z0=1.385, z1=1.50, sides=34, steps=5)
@@ -293,7 +312,7 @@ def build_astrid(bones):
     k.pleated(m, table, 1.05, 0.13, "rust", grow=0.012, flare=0.12, pleats=15, depth=0.075, hem="earth")
     k.lacing(m, table, 1.10, 1.34, 6, 0.026, "leather_dark@Woven", 0.008)
     k.rolled_sleeves(m, "linen_white", to=0.53, grow=0.010)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     shoes_under_gown(m)
     k.belt(m, table, "leather_dark@Woven", "bronze", 0.032, 1.05, 0.024, tail=False)
     # Pęk kluczy na pasie.
@@ -302,12 +321,8 @@ def build_astrid(bones):
     for dx, ln in ((-0.014, 0.085), (0.002, 0.11), (0.017, 0.075)):
         k.rod(m, [q + Vector((dx * 0.4, -0.006, -0.015)), q + Vector((dx, -0.014, -ln))], 0.0045, "iron", g.w_skirt, mat=g.METAL, sides=6)
         m.blob(q + Vector((dx + 0.008, -0.014, -ln + 0.008)), (0.016, 0.006, 0.012), g.w_skirt, "iron", g.GEAR, g.METAL, sides=6)
-    k.kerchief(m, t, "linen_white", "nape")
-    for s in (1, -1):  # pasma włosów przy skroniach
-        rx, ry, cy = g.interp(t, 1.70)
-        m.strap([Vector((s * 0.052, cy - ry - 0.004, 1.752)), Vector((s * (rx + 0.006), cy - 0.05, 1.70)),
-                 Vector((s * (rx + 0.008), cy - 0.036, 1.63))], 0.014, 0.008, lambda q, s=s: Vector((s, -0.6, 0)).normalized(),
-                W_HEAD, "hair_auburn", g.HEADGEAR, sub=3)
+    k.scarf(m, t, "kerchief_white", "nape")
+    k.front_hair(m, t, "hair_auburn", 1.690)
     k.braid(m, [(0.0, 0.125, 1.63), (0.012, 0.150, 1.54), (0.026, 0.160, 1.44), (0.030, 0.165, 1.33)], "hair_auburn", 0.028)
     a = parts.acc("apron")
     k.panel(a, table, [(1.05, 0.040), (0.93, 0.072), (0.76, 0.108), (0.56, 0.138), (0.36, 0.165)], "linen_white",
@@ -327,25 +342,26 @@ def build_hajib(bones):
     p, parts, m = start("hajib", 205)
     t = v.head(m, "hair_black", bald=False)
     v.short_hair(m, t, "hair_black", 1.640, 0.012, 1.770)
-    k.shag(m, t, "hair_black", 1.625, n=22, grow=0.014)
-    v.beard(m, t, "hair_black", 0.052, True, 1.600, spread=30.0)
+    k.shag(m, t, "hair_black", 1.650, n=10, grow=0.006)
+    v.beard(m, t, "hair_black", 0.022, True, 1.602, spread=64.0)
     table = hb.torso_table(p, 0.022)
-    hb.torso(m, p, "v_green", grow=0.022, sides=36, steps=22)
-    k.pleated(m, table, 1.04, 0.36, "v_green", grow=0.022, flare=0.085, pleats=13, depth=0.090, split=0.07)
-    k.sleeves(m, "v_green", grow=0.014, x1=0.52, wrinkle=0.08, fold=0.008)
+    hb.torso(m, p, "v_green", grow=0.022, sides=22, steps=14)
+    k.pleated(m, table, 1.04, 0.36, "v_green", grow=0.022, flare=0.085, pleats=13, depth=0.090, split=0.07, steps=10, n=52)
+    k.sleeves(m, "v_green", grow=0.014, x1=0.52, wrinkle=0.08, fold=0.008, sides=10)
     # Szerokie, zwisające rękawy z futrzanym obszyciem.
     r = hb.arm_radius(p, 0.50, 0.016)
     k.arm_tube(m, [(0.44, r), (0.52, r + 0.018), (0.60, r + 0.034), (0.66, r + 0.040)], "v_green", droop=0.075,
-               edges=(False, True), trim="v_green", sides=20)
+               edges=(False, True), trim="v_green", sides=14)
     for s, name in ((1, "L"), (-1, "R")):
         x, rr = 0.66, r + 0.040
         ring = [Vector((s * x, 0.066 + math.cos(a) * rr, 1.441 + math.sin(a) * rr - 0.075 * max(0.0, -math.sin(a)) ** 2))
                 for a in (math.tau * i / 16 for i in range(16))]
         k.fur_roll(m, ring, lambda q, n=name: g.w_arm(q, n), 0.017, "fur_brown", "fur_brown", g.GEAR, sides=8, sub=1,
                    closed=True)
-    k.sleeves(m, "v_black", grow=0.004, x0=0.56, x1=0.735, wrinkle=0.08, fold=0.0, cuff="v_gold", cuff_w=0.04)
-    hb.hands(m, bones, p, "leather@Suede", "leather@Suede")
-    hose_boots(m, "v_black", "leather_dark@DarkOiled", top=0.46, cuff="leather_mid@Suede")
+    k.sleeves(m, "v_black", grow=0.004, x0=0.56, x1=0.735, wrinkle=0.08, fold=0.0, cuff="v_gold", cuff_w=0.04, sides=9)
+    hb.hands(m, bones, p, "leather@Suede", "leather@Suede", thumb_r=0.0158, thumb_tip=0.62, web=True)
+    hb.legs(m, p, "v_black", grow=0.006, wrinkle=0.10, sides=9, z0=0.11, z1=0.62)
+    hb.boots(m, p, "leather_dark@DarkOiled", top=0.46, cuff="leather_mid@Suede")
     for s in (1, -1):  # spiczaste noski
         k.rod(m, [(s * 0.093, -0.215, 0.040), (s * 0.093, -0.285, 0.032), (s * 0.095, -0.330, 0.050)], 0.02,
               "leather_dark@DarkOiled", lambda q, n="L" if s > 0 else "R": {"DEF-toe." + n: 1.0}, radii=[0.028, 0.014, 0.004])
@@ -368,7 +384,7 @@ def build_hajib(bones):
     k.badge(a, table, 1.190, 0.0, 0.072, 0.085, field=True, n=8)
     k.dome(a, t, [(1.756, 0.016), (1.800, 0.024), (1.850, 0.026), (1.880, 0.016), (1.894, 0.004)], "v_wine", centre_y=0.004)
     band = g.ring_z(1.766, 0.098, 0.118, 0.004, 26)
-    k.fur_roll(a, band, W_HEAD, 0.022, "fur_brown", "fur_brown", g.HEADGEAR, sides=9, sub=1, closed=True)
+    k.fur_roll(a, band, W_HEAD, 0.022, "fur_brown", "fur_brown", g.HEADGEAR, sides=8, sub=1, closed=True, tufts=False)
     k.disc(a, Vector((0.040, -0.128, 1.778)), (0.3, -1, 0.1), 0.016, "gold", W_HEAD, STEEL, part=g.HEADGEAR)
     k.rod(a, [(0.046, -0.122, 1.785), (0.085, -0.070, 1.870), (0.120, 0.030, 1.920)], 0.008, "linen_white", W_HEAD,
           g.HEADGEAR, radii=[0.004, 0.015, 0.003])
@@ -381,17 +397,17 @@ def build_hajib(bones):
 def build_sigrid(bones):
     """Szlachcianka: aksamitna suknia z wysokim stanem, długie zwisające rękawy, diadem i welon."""
     p, parts, m = start("sigrid", 206)
-    t = v.head(m, "hair_black", bald=False)
+    t = woman_head(m, "sigrid", "hair_black")
     table = hb.torso_table(p, 0.008)
-    hb.torso(m, p, "v_wine", grow=0.008, z1=1.425, sides=36, steps=20)
-    hb.torso(m, p, "skin", grow=0.001, z0=1.40, z1=1.54, sides=36, steps=7)
-    hb.torso(m, p, "linen_white", grow=0.006, z0=1.40, z1=1.442, sides=36, steps=2)
+    hb.torso(m, p, "v_wine", grow=0.008, z1=1.425, sides=24, steps=13)
+    hb.torso(m, p, "skin", grow=0.001, z0=1.40, z1=1.54, sides=24, steps=5)
+    hb.torso(m, p, "linen_white", grow=0.006, z0=1.40, z1=1.442, sides=24, steps=2)
     k.rim(m, k.ring_path(table, 1.428, 0.006, n=30), g.w_torso, "v_gold", g.BODY, 0.015)
-    k.pleated(m, table, 1.19, 0.035, "v_wine", grow=0.010, flare=0.190, pleats=14, depth=0.085, steps=20, hem="v_gold", hem_h=0.045)
+    k.pleated(m, table, 1.19, 0.035, "v_wine", grow=0.010, flare=0.190, pleats=14, depth=0.085, steps=12, hem="v_gold", hem_h=0.045, n=56)
     k.band(m, table, 1.20, 0.055, "v_gold", 0.016, wfn=g.w_torso)
     k.disc(m, g.surf(table, 1.20, 0.0, 0.026), (0, -1, 0), 0.026, "gold", g.w_torso, STEEL)
-    k.sleeves(m, "v_wine", grow=0.005, x1=0.52, wrinkle=0.06, fold=0.006)
-    k.sleeves(m, "v_black", grow=0.003, x0=0.48, x1=0.735, wrinkle=0.06, fold=0.004, cuff="v_gold", cuff_w=0.028)
+    k.sleeves(m, "v_wine", grow=0.005, x1=0.52, wrinkle=0.06, fold=0.006, sides=10)
+    k.sleeves(m, "v_black", grow=0.003, x0=0.48, x1=0.735, wrinkle=0.06, fold=0.004, cuff="v_gold", cuff_w=0.028, sides=10)
     for s, name in ((1, "L"), (-1, "R")):  # zwisające skrzydła rękawów z futrzanym brzegiem
         wa = lambda q, n=name: g.w_arm(q, n)
         rows = []
@@ -401,13 +417,13 @@ def build_sigrid(bones):
                          for a in (math.tau * i / 18 for i in range(18))])
         m.loft(rows, wa, "v_wine", g.BODY)
         k.fur_roll(m, rows[-1], wa, 0.014, "fur_white", "fur_white", g.GEAR, sides=7, sub=1, closed=True, tufts=False)
-    hb.hands(m, bones, p)
-    shoes_under_gown(m, "leather_dark@DarkOiled", "v_black")
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
+    hb.boots(m, p, "leather_dark@DarkOiled", top=0.20, cuff=None)  # nóg pod suknią do ziemi nie widać
     # Włosy w dwóch zwojach przy uszach, w złotej siatce; przedziałek i pasma.
     for s in (1.0, -1.0):
         rx = g.interp(t, 1.685)[0]
-        c = Vector((s * (rx + 0.030), 0.012, 1.686))
-        for i, rr in enumerate((0.044, 0.028, 0.012)):
+        c = Vector((s * (rx + 0.020), 0.014, 1.686))
+        for i, rr in enumerate((0.036, 0.022, 0.009)):
             loop = [c + Vector((s * 0.010 * i, math.cos(a) * rr, math.sin(a) * rr)) for a in (math.tau * j / 14 for j in range(15))]
             m.strap(loop, 0.022, 0.018, lambda q, s=s: Vector((s, 0, 0)), W_HEAD, "hair_black", g.HEADGEAR, sub=1)
         for a in (0.0, math.pi / 3, -math.pi / 3):
@@ -423,10 +439,11 @@ def build_sigrid(bones):
     rx, ry, cy = g.interp(t, 1.790)
     crown = g.ring_z(1.792, rx + 0.014, ry + 0.014, cy, 32)
     a.strap(crown + crown[:1], 0.020, 0.010, lambda q: Vector((q.x, q.y, 0)).normalized(), W_HEAD, "gold", g.HEADGEAR, STEEL, sub=1)
-    for i in range(-3, 4):
-        ang = i * 0.34
-        q = Vector(((rx + 0.016) * math.sin(ang), cy - (ry + 0.016) * math.cos(ang), 1.803))
-        a.cone(q, q + Vector((0, 0, 0.022 + (0.012 if i % 2 == 0 else 0.0))), 0.008, W_HEAD, "gold_cloth", g.HEADGEAR, g.CLOTH, 6)
+    for i in range(-2, 3):
+        ang = i * 0.38
+        q = Vector(((rx + 0.022) * math.sin(ang), cy - (ry + 0.022) * math.cos(ang), 1.793))
+        k.disc(a, q, (math.sin(ang), -math.cos(ang), 0.1), 0.010 if i else 0.014, "v_wine" if i % 2 else "gold", W_HEAD, STEEL,
+               part=g.HEADGEAR)
     k.veil(a, t, "linen_white", 1.30)
     k.chain(a, [g.surf(table, z, math.radians(ang), 0.012) for z, ang in
                 ((1.47, -30), (1.415, -14), (1.385, 0), (1.415, 14), (1.47, 30))], g.w_torso, "gold", 0.012)
@@ -459,7 +476,7 @@ def build_knut(bones):
     k.collar_stand(m, "earth", 1.508, h=0.032, open_deg=46.0, trim="leather_dark")
     g.add_skirt(m, table, 1.03, 0.74, "earth", grow=0.012, flare=0.040, ragged=0.010, split_front=0.06)
     k.rolled_sleeves(m, "earth", to=0.49, grow=0.012)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     k.bracers(m, "leather_dark@Patched", 0.63, 0.722)
     hose_boots(m, "hose", "leather@Patched", top=0.42)
     k.lacing(m, table, 1.28, 1.40, 3, 0.022, "leather_dark@Woven", 0.008)
@@ -499,8 +516,8 @@ def build_matr(bones):
     for z in (1.485, 1.002):
         k.rim(m, k.ring_path(table, z, 0.016, n=30), g.w_torso, "leather_dark@Worn", g.BODY, 0.012)
     g.add_skirt(m, table, 1.03, 0.80, "leather@Worn", grow=0.026, flare=0.035, ragged=0.012, split_front=0.20)
-    k.lacing(m, table, 1.12, 1.44, 6, 0.028, "strap@Woven", 0.020)
-    hb.hands(m, bones, p)
+    k.buttons(m, table, (1.14, 1.22, 1.30, 1.38), "bronze", grow=0.024)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     k.bracers(m, "leather_dark@Worn", 0.62, 0.722)
     hose_boots(m, "earth", "leather_dark@Patched", top=0.40)
     k.belt(m, table, "leather_dark@Worn", "iron", 0.065, 1.02, 0.046)
@@ -540,7 +557,7 @@ def build_radek_smolarz(bones):
     hb.torso(m, p, "char_black", grow=0.016, sides=36, steps=22)
     k.pleated(m, table, 1.03, 0.52, "char_black", grow=0.016, flare=0.055, pleats=9, depth=0.070, split=0.05)
     k.sleeves(m, "char_black", grow=0.014, x1=0.69, wrinkle=0.24, fold=0.012, cuff="rope_cloth")
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "habit_dark", "leather_dark@Patched", top=0.30, cuff=None)
     for s, name in ((1, "L"), (-1, "R")):  # onuce przewiązane rzemieniami
         wl = lambda q, n=name: g.w_leg(q, n)
@@ -581,7 +598,7 @@ def build_radek_smolarz(bones):
 def build_biela(bones):
     """Rolniczka w chuście wiązanej pod brodą, z sierpem albo koszem."""
     p, parts, m = start("biela", 210)
-    t = v.head(m, "hair_brown", bald=False)
+    t = woman_head(m, "biela", "hair_grey")
     table = hb.torso_table(p, 0.014)
     hb.torso(m, p, "linen_grey", grow=0.010, sides=34, steps=22)
     hb.torso(m, p, "leaf", grow=0.020, z0=1.02, z1=1.36, sides=40, steps=14)
@@ -589,10 +606,11 @@ def build_biela(bones):
     k.lacing(m, table, 1.10, 1.33, 5, 0.024, "leather_dark@Woven", 0.016)
     k.pleated(m, table, 1.05, 0.20, "madder", grow=0.016, flare=0.11, pleats=13, depth=0.080, hem="earth")
     k.rolled_sleeves(m, "linen_grey", to=0.52, grow=0.012)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     shoes_under_gown(m, "leather@Patched", "earth")
     k.belt(m, table, "rope_cloth", "iron", 0.030, 1.045, 0.028, tail=False)
-    k.kerchief(m, t, "linen_white", "chin")
+    k.scarf(m, t, "kerchief_blue", "chin")
+    k.front_hair(m, t, "hair_grey")
     a = parts.acc("apron")
     k.panel(a, table, [(1.04, 0.044), (0.90, 0.074), (0.72, 0.104), (0.52, 0.128), (0.40, 0.140)], "linen_white", -42, 42, 14,
             trim="linen_grey", fold=0.007)
@@ -616,7 +634,7 @@ def build_sven(bones):
     hb.torso(m, p, "linen_white", grow=0.016, sides=36, steps=22)
     k.pleated(m, table, 1.03, 0.60, "linen_white", grow=0.016, flare=0.050, pleats=10, depth=0.060, split=0.05)
     k.sleeves(m, "linen_white", grow=0.016, x1=0.70, wrinkle=0.24, fold=0.012, cuff="linen_grey")
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "earth", "leather@Patched", top=0.24, cuff=None)
     for s, name in ((1, "L"), (-1, "R")):
         wl = lambda q, n=name: g.w_leg(q, n)
@@ -654,13 +672,13 @@ def build_leif(bones):
     p, parts, m = start("leif", 212)
     t = v.head(m, "hair_sand", bald=False)
     v.short_hair(m, t, "hair_sand", 1.650, 0.014, 1.778)
-    k.shag(m, t, "hair_sand", 1.650, n=34, grow=0.020)
+    k.shag(m, t, "hair_sand", 1.670, n=22, grow=0.009)
     table = hb.torso_table(p, 0.020)
     hb.torso(m, p, "woad", grow=0.020, sides=36, steps=22)
     g.add_skirt(m, table, 1.03, 0.66, "woad", grow=0.020, flare=0.055, ragged=0.028, split_front=0.04)
     k.sleeves(m, "woad", grow=0.018, x1=0.66, wrinkle=0.30, fold=0.014, cuff="woad", cuff_w=0.06)
     g.add_elbow_patches(m, [(x, hb.arm_radius(p, x, 0.022)) for x in (0.38, 0.41, 0.46, 0.50)], "rope_cloth")
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "earth", "leather@Patched", top=0.24, cuff=None)
     for s, name in ((1, "L"), (-1, "R")):
         g.add_band_leg(m, s, 0.52, 0.07, "rope_cloth", p.leg, 0.016)
@@ -699,7 +717,7 @@ def habit(m, bones, col, hem=None, z0=0.10, wide=0.060, pleats=12):
     k.arm_tube(m, [(0.40, r), (0.50, r + 0.012), (0.60, r + wide * 0.55), (0.67, r + wide * 0.75), (0.705, r + wide * 0.8)],
                col, droop=0.090, edges=(False, True), trim=hem or col, sides=16, wrinkle=0.10)
     k.sleeves(m, "habit_dark", grow=0.002, x0=0.54, x1=0.735, wrinkle=0.1, fold=0.006, cuff="habit_dark", cuff_w=0.035)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     shoes_under_gown(m, "leather@Worn", "habit_dark")
     return table
 
@@ -732,7 +750,7 @@ def build_einar(bones):
     table = habit(m, bones, "habit_grey", hem="habit", wide=0.040, pleats=11)
     k.cord(m, table, "linen_white", 1.02, knots=2, grow=0.036)
     a = parts.acc("books")
-    k.tonsure(a, t, "hair_brown", 1.662, 0.012)
+    k.tonsure(a, t, "hair_brown", 1.650, 0.016)
     k.cowl(a, "habit_grey", False, t, z_bottom=1.38)
     k.book(a, "L", col="leather_dark@Worn", size=(0.055, 0.17, 0.22))
     k.book(a, "L", col="leather@Suede", size=(0.02, 0.19, 0.24))
@@ -802,13 +820,12 @@ def build_prokop(bones):
     p, parts, m = start("prokop", 216)
     t = v.head(m, "hair_brown", bald=False)
     v.short_hair(m, t, "hair_brown", 1.650, 0.008, 1.762)
-    k.shag(m, t, "hair_brown", 1.622, n=20, grow=0.012)
     table = hb.torso_table(p, 0.016)
     hb.torso(m, p, "scribe", grow=0.016, sides=36, steps=22)
     k.pleated(m, table, 1.04, 0.20, "scribe", grow=0.016, flare=0.085, pleats=12, depth=0.075, steps=20, hem="night")
     k.sleeves(m, "scribe", grow=0.014, x1=0.722, wrinkle=0.18, fold=0.012)
     k.sleeves(m, "v_black", grow=0.019, x0=0.53, x1=0.718, wrinkle=0.04, fold=0.0, cuff="leather_dark@Woven", cuff_w=0.022)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     shoes_under_gown(m, "leather_dark@Worn", "hose")
     k.collar_stand(m, "linen_white", 1.520, h=0.045, open_deg=16)
     g.add_capelet(m, "night", z_bottom=1.38, width=0.82, neck=p.neck + 0.026, ragged=0.002, seed=2)
@@ -848,7 +865,7 @@ def build_ulf(bones):
     hb.torso(m, p, "rust", grow=0.012, sides=40, steps=26)
     g.add_skirt(m, table, 1.03, 0.68, "rust", grow=0.014, flare=0.045, ragged=0.006, split_front=0.04)
     k.rolled_sleeves(m, "rust", to=0.50, grow=0.012)
-    hb.hands(m, bones, p)
+    hb.hands(m, bones, p, thumb_r=0.0158, thumb_tip=0.62, web=True)
     hose_boots(m, "hose", "leather@Patched", top=0.26, cuff="leather_dark@Worn")
     k.collar_stand(m, "linen_grey", 1.514, h=0.035, open_deg=40)
     k.belt(m, table, "leather_dark@Worn", "iron", 0.052, 1.02, 0.026)
@@ -911,7 +928,7 @@ def export(kind: str, variants: list):
         return mats[n]
 
     parts = BUILDERS[kind](bones)
-    hb.hunch(parts, PRESETS[kind])
+    v._hunch_torso(parts, PRESETS[kind])  # bez dłoni: kości zostają w miejscu
     objs = []
     for i, variant in enumerate(variants):
         obj = merged(parts, ["Body"] + ["Acc_" + n for n in variant.get("parts", [])]).to_object("Var_%d" % i, arm, mat)
