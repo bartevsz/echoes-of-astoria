@@ -20,4 +20,4 @@ Menu, pięć profili i ich realny wpływ, przełączanie w trakcie gry, zapis po
 Zmienione pliki; zoptymalizowane systemy; działanie każdego profilu; testy; nierozwiązane problemy; dalsze możliwości.
 
 ## Po zakończeniu
-Przywrócić `run/main_scene` = `res://scenes/world/world_map.tscn` (na czas prac ustawiona arena na prośbę użytkownika).
+Scena startowa: `run/main_scene` = mapa świata, przywrócona 26.12 na prośbę użytkownika.
