@@ -108,6 +108,7 @@ static func refresh_all() -> void:
 			old.get_parent().remove_child(old)
 			old.queue_free()
 		actor.fur = attach(actor, rig, row[2])
+	StrawCoat.refresh_all()  # stogi korzystają z tego samego przełącznika jakości
 
 
 ## Przy wczytaniu świata: buduje siatki i materiały gatunku (ok. 150 ms na wilka) i pokazuje je silnikowi

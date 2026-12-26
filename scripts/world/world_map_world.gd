@@ -42,6 +42,7 @@ func _ready() -> void:
 	LightingRig.apply_world(self)
 	Surroundings.build(self)  # przed LOD: najbliższy pas drzew dostaje te same trzy poziomy
 	LodPolicy.apply(self)
+	StrawCoat.apply(self)  # słoma na stogach (shaders/straw_*), bez zapisu do world_map.tscn
 	StepRamps.build(self)  # niewidoczne rampy przy progach klasztoru
 	place_player_at_spawn()
 	if player != null and player.fpp_camera != null and player.fpp_camera.camera != null:

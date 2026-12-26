@@ -305,3 +305,31 @@ func test_hair_spring_fps_teleport_and_death() -> void:
 		sim.simulate(Vector3(80.0, 1.6, 10.0), 1.0 / 60.0)
 	assert_eq(sim.sway, Vector3.ZERO, "po śmierci stoi")
 	await _end(made[0])
+
+
+func test_haystacks_share_straw_and_follow_quality() -> void:
+	FurCoat.quality_override = "high"
+	var world := Node3D.new()
+	tree.root.add_child(world)
+	var model := load(StrawCoat.MODEL) as PackedScene
+	var stacks: Array[Node] = []
+	for i in 2:
+		var stack := model.instantiate()
+		world.add_child(stack)
+		stacks.append(stack)
+	var bodies := world.find_children("*", "CollisionShape3D", true, false).size()
+	assert_eq(StrawCoat.apply(world), 2, "oba stogi w słomie")
+	var a: Array = stacks[0].get_meta(StrawCoat.META, [])
+	var b: Array = stacks[1].get_meta(StrawCoat.META, [])
+	assert_eq(a.size(), 3, "bliska, dalsza i kępki")
+	assert_true((a[0] as MeshInstance3D).mesh == (b[0] as MeshInstance3D).mesh, "jedna siatka na wszystkie stogi")
+	assert_true((a[2] as MeshInstance3D).material_override == (b[2] as MeshInstance3D).material_override, "wspólny materiał")
+	assert_gt((a[0] as MeshInstance3D).visibility_range_end, 0.0, "LOD z odległości")
+	assert_eq(world.find_children("*", "CollisionShape3D", true, false).size(), bodies, "kolizje bez zmian")
+	FurCoat.quality_override = "off"
+	StrawCoat.refresh_all()
+	assert_false(stacks[0].has_meta(StrawCoat.META), "niska jakość: dzisiejszy stóg")
+	assert_true(stacks[0].find_children("Straw*", "MeshInstance3D", true, false).is_empty(), "bez dodatkowych siatek")
+	FurCoat.quality_override = ""
+	world.queue_free()
+	await tree.process_frame
