@@ -27,6 +27,7 @@ from mathutils import Matrix, Quaternion, Vector
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from mathutils.bvhtree import BVHTree  # noqa: E402
 import wezoludz_glowa  # noqa: E402
+import wezoludz_chwyt  # noqa: E402
 import wezoludz_pancerz  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -567,7 +568,10 @@ def _shade_head(P, N):
         return _scales(u / size, v / size, 0, size, dark, lite)
 
     out = cells(0.092, theta, x)
-    top = smooth_np(z - np.interp(x, [-0.4, 0.2, 0.5, 0.7, 1.15], [1.80, 1.90, 1.66, 1.38, 1.18]), -0.02, 0.02)
+    # łuska rośnie ku czubkowi dwoma stopniami z miękką, lekko falującą granicą (bez ostrego poziomego szwu na skroni)
+    over = z - np.interp(x, [-0.4, 0.2, 0.5, 0.7, 1.15], [1.80, 1.90, 1.66, 1.38, 1.18]) + 0.022 * np.sin(x * 37 + theta * 23)
+    out = _blend(out, cells(0.119, theta, x), smooth_np(over, -0.11, -0.05))
+    top = smooth_np(over, 0.01, 0.07)
     out = _blend(out, cells(0.15, theta, x), top)
     d_eye = np.sqrt((x - ex - 0.04) ** 2 + (ay - ey) ** 2 + (z - ez) ** 2)
     cheek = np.sqrt(((x - 0.40) / 1.5) ** 2 + (z - 1.16) ** 2)
@@ -1439,7 +1443,8 @@ def clip_sweep(R, t):
     K = lambda pts, d=0.0: key(t - d, pts)
 
     f["pos"] = list(K([(0, (0, 0, 0)), (0.6, (0.04, -0.04, -0.13)), (0.95, (0.05, -0.05, -0.17)), (1.27, (0, 0, -0.20)), (1.8, (0, 0.02, -0.13)), (2.3, (0, 0, -0.02)), (end, (0, 0, 0))]))
-    f["pelvis"] = (0, float(K([(0, 0), (0.55, -22), (0.95, -28), (1.12, 22), (1.27, 62), (1.45, 76), (1.8, 40), (2.35, 0), (end, 0)])), 0)
+    # biodra skręcają mniej niż ogon: z oczu gracza nie widać przekręconego pasa (kierunki ogona są od bioder niezależne)
+    f["pelvis"] = (0, float(K([(0, 0), (0.55, -14), (0.95, -17), (1.12, 10), (1.27, 28), (1.45, 34), (1.8, 18), (2.35, 0), (end, 0)])), 0)
     chest = float(K([(0, 0), (0.55, -12), (0.95, -16), (1.12, -2), (1.27, 12), (1.45, 18), (1.8, 6), (2.3, 0), (end, 0)]))
     f["waist"] = (float(K([(0, 2), (0.6, 12), (0.95, 15), (1.27, 18), (1.8, 11), (2.3, 3), (end, 2)])), 0,
                   float(K([(0, 0), (0.9, -7), (1.27, 9), (1.8, 4), (end, 0)])))
@@ -1702,6 +1707,7 @@ def main():
                               export_tangents=True, export_image_format="AUTO", export_animations=True,
                               export_animation_mode="ACTIONS", export_force_sampling=True, export_frame_step=1,
                               export_optimize_animation_size=False, export_vertex_color="NONE")
+    wezoludz_chwyt.add(path)  # kształty docelowe „chwyt_R”, „chwyt_L”
     print("ZAPISANO", path)
 
 

@@ -26,6 +26,14 @@ const SWEEP_CLOSE := 1.2
 const SWEEP_STEP_FROM := 0.6
 const SWEEP_STEP_SPEED := 3.2
 const SIDE_REACH := 1.3
+## Klipy broni (assets/blender/wezoludz_walka.py) i podwójny miecz (wezoludz_bron.py).
+const CLIPS_FILE := "res://data/wezoludz_walka.json"
+const SWORD := "res://assets/models/monsters/wezoludz_miecz.glb"
+## Środek miecza względem nadgarstka prawej ręki w spoczynku [m] (oś chwytu dłoni i HOLD_R z wezoludz_walka.py).
+const SWORD_AT := Vector3(-0.035, -0.225, 0.09)
+## Klipy, w których lewa dłoń chwyta rękojeść: nazwa -> [od, do] w sekundach klipu.
+const TWO_HANDS := {&"miecz_ciezki": [0.3, 2.2], &"miecz_kombo": [0.3, 2.7]}
+const BLADE_ATTACKS: Array[StringName] = [&"miecz_lekki", &"miecz_ciezki", &"miecz_kombo"]
 const HISS := "res://assets/audio/telegraph/voice/hiss_1.wav"
 const SFX := {
 	&"claw": "res://assets/audio/telegraph/swish_mid.wav",
@@ -58,6 +66,8 @@ const LEAD_MAX := 0.9
 enum Mode { APPROACH, CIRCLE, COMMIT, WITHDRAW }
 
 var mode: Mode = Mode.APPROACH
+## Czy trzyma podwójny miecz (set_armed); bez broni walczy szponami.
+var armed: bool = false
 ## Wybrany atak, do którego właśnie podpełza.
 var commit_key: StringName = &""
 var anim: AnimationPlayer = null
@@ -84,6 +94,11 @@ var _path: PackedVector3Array = PackedVector3Array()
 var _path_i: int = 0
 var _path_t: float = 0.0
 
+static var _libraries: Dictionary = {}
+
+var _sword: BoneAttachment3D = null
+var _body: MeshInstance3D = null
+var _left_grip: float = 0.0
 var _idx: Dictionary = {}
 var _tail: PackedInt32Array = PackedInt32Array()
 var _len: PackedFloat32Array = PackedFloat32Array()
@@ -137,6 +152,8 @@ func _build_part_nodes(model: Node3D) -> void:
 	_len.resize(TAIL_COUNT)
 	for i in TAIL_COUNT:
 		_len[i] = skeleton.get_bone_rest(_tail[i + 1]).origin.length() if i + 1 < TAIL_COUNT else LAST_LEN
+	_add_clips()
+	_add_sword(model)
 	_light_skin(model)
 	_ground.resize(TAIL_COUNT + 1)
 	_joints.resize(TAIL_COUNT + 1)
@@ -146,6 +163,88 @@ func _build_part_nodes(model: Node3D) -> void:
 			continue
 		markers[StringName(n.name)] = n
 		_marker_local[StringName(n.name)] = [skeleton.find_bone(attach.bone_name), (n as Node3D).transform]
+
+
+## Do kopii biblioteki klipów modelu dokłada klipy z CLIPS_FILE (klip o tej samej nazwie, np. sweep, zastępuje).
+## Kopia jest jedna dla wszystkich wężoludów.
+func _add_clips() -> void:
+	var source := anim.get_animation_library(&"")
+	if not _libraries.has(source):
+		var lib := source.duplicate() as AnimationLibrary
+		var sample := source.get_animation(&"idle")
+		var prefix := String(sample.track_get_path(0)).get_slice(":", 0)
+		var data := JSON.parse_string(FileAccess.get_file_as_string(CLIPS_FILE)) as Dictionary
+		var fps := float(data["fps"])
+		for key: String in data["clips"]:
+			var c := data["clips"][key] as Dictionary
+			var a := Animation.new()
+			a.length = float(c["length"])
+			a.loop_mode = Animation.LOOP_LINEAR if bool(c["loop"]) else Animation.LOOP_NONE
+			for bone: String in c["rot"]:
+				var t := a.add_track(Animation.TYPE_ROTATION_3D)
+				a.track_set_path(t, NodePath(prefix + ":" + bone))
+				var rows := c["rot"][bone] as Array
+				for i in rows.size():
+					a.rotation_track_insert_key(t, i / fps, Quaternion(rows[i][0], rows[i][1], rows[i][2], rows[i][3]).normalized())
+			for bone: String in c["pos"]:
+				var t := a.add_track(Animation.TYPE_POSITION_3D)
+				a.track_set_path(t, NodePath(prefix + ":" + bone))
+				var rows := c["pos"][bone] as Array
+				for i in rows.size():
+					a.position_track_insert_key(t, i / fps, Vector3(rows[i][0], rows[i][1], rows[i][2]))
+			if lib.has_animation(key):
+				lib.remove_animation(key)
+			lib.add_animation(key, a)
+		_libraries[source] = lib
+	anim.remove_animation_library(&"")
+	anim.add_animation_library(&"", _libraries[source])
+
+
+func _add_sword(model: Node3D) -> void:
+	for n in model.find_children("*", "MeshInstance3D", true, false):
+		if (n as MeshInstance3D).find_blend_shape_by_name(&"chwyt_R") >= 0:
+			_body = n as MeshInstance3D
+	var hand: int = _idx[&"HandR"]
+	_sword = BoneAttachment3D.new()
+	_sword.name = "Miecz"
+	skeleton.add_child(_sword)
+	_sword.bone_name = "HandR"
+	var sword := (load(SWORD) as PackedScene).instantiate() as Node3D
+	var rest := skeleton.get_bone_global_rest(hand)
+	sword.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, rest.origin + SWORD_AT)
+	_sword.add_child(sword)
+	set_armed(bool(kind_cfg.get("armed", false)))
+
+
+func set_armed(on: bool) -> void:
+	armed = on
+	_left_grip = 0.0
+	if _sword != null:
+		_sword.visible = on
+	_set_grip(&"chwyt_R", 1.0 if on else 0.0)
+	_set_grip(&"chwyt_L", 0.0)
+	if anim != null and clip != &"":
+		var current := clip
+		clip = &""
+		_play(current, 0.0)
+
+
+func _set_grip(shape: StringName, value: float) -> void:
+	if _body == null:
+		return
+	var i := _body.find_blend_shape_by_name(shape)
+	if i >= 0:
+		_body.set_blend_shape_value(i, value)
+
+
+## Nazwa klipu w bibliotece: uzbrojony bierze wersję „miecz_”, jeśli jest (spoczynek w zwoju zastępuje postawa).
+func _clip_name(anim_name: StringName) -> StringName:
+	if not armed:
+		return anim_name
+	if anim_name == &"coil":
+		return &"miecz_idle"
+	var with_sword := StringName("miecz_" + String(anim_name))
+	return with_sword if anim.has_animation(with_sword) else anim_name
 
 
 func _light_skin(model: Node3D) -> void:
@@ -300,7 +399,7 @@ func _tick_chase(delta: float) -> void:
 			if dist <= _preferred_distance() + 0.9 and has_line_of_sight(target):
 				_enter(Mode.CIRCLE)
 				return
-			if _may_attack() and dist <= float(attack_cfg(&"bite").get("range_max", 5.0)) and cooldown_ready(&"bite") and _rng.randf() < 0.6 * delta * 4.0 and _clear_to_target():
+			if not armed and _may_attack() and dist <= float(attack_cfg(&"bite").get("range_max", 5.0)) and cooldown_ready(&"bite") and _rng.randf() < 0.6 * delta * 4.0 and _clear_to_target():
 				start_attack(&"bite")
 				return
 			_steer_to(target.global_position, float(kind_cfg.get("run_speed", 4.4)))
@@ -404,7 +503,9 @@ func _slot_free() -> bool:
 
 func _choose_attack(dist: float) -> StringName:
 	var pool: Array[StringName] = []
-	for key: StringName in [&"claws", &"bite", &"sweep"]:
+	var keys: Array[StringName] = BLADE_ATTACKS.duplicate() if armed else ([&"claws", &"bite"] as Array[StringName])
+	keys.append(&"sweep")
+	for key: StringName in keys:
 		var c := attack_cfg(key)
 		if not cooldown_ready(key) or dist < float(c.get("range_min", 0.0)) or dist > float(c.get("range_max", 5.0)):
 			continue
@@ -517,8 +618,8 @@ func _tick_attack(delta: float) -> void:
 		_abort_attack()
 		return
 	match attack_key:
-		&"claws":
-			_tick_claws(delta)
+		&"claws", &"miecz_lekki", &"miecz_ciezki", &"miecz_kombo":
+			_tick_cuts(attack_key, delta)
 		&"bite":
 			_tick_bite(delta)
 		&"sweep":
@@ -582,9 +683,10 @@ func _note_hit(res: Dictionary, c: Dictionary) -> void:
 		target.knockback(global_position, push, false)
 
 
-func _tick_claws(delta: float) -> void:
-	var c := attack_cfg(&"claws")
-	var hits := hit_times(&"claws")
+## Cięcia (szpony i klingi): celuje, przed chwilą ciosu zamyka kierunek, robi krok i bije z `hit_times`.
+func _tick_cuts(key: StringName, delta: float) -> void:
+	var c := attack_cfg(key)
+	var hits := hit_times(key)
 	var dir := flat_dir_to_target()
 	var next := hits[_strikes_done] if _strikes_done < hits.size() else INF
 	var to_hit := next - attack_t
@@ -605,7 +707,7 @@ func _tick_claws(delta: float) -> void:
 			set_telegraph(false)
 		_strikes_done += 1
 		_sound(&"claw", -2.0, 0.85)
-		_strike(&"claws", _strikes_done == hits.size())
+		_strike(key, _strikes_done == hits.size())
 		if _strikes_done >= hits.size():
 			attack_phase = &"recover"
 
@@ -749,17 +851,18 @@ func _start_ragdoll() -> void:
 # --- animacja ---------------------------------------------------------------------------------------
 
 func _clip_length(anim_name: StringName) -> float:
-	return anim.get_animation(anim_name).length if anim != null and anim.has_animation(anim_name) else 1.0
+	return anim.get_animation(_clip_name(anim_name)).length if anim != null and anim.has_animation(_clip_name(anim_name)) else 1.0
 
 
 func _play(anim_name: StringName, blend: float, speed: float = 1.0) -> void:
 	if anim == null:
 		return
-	var restart := not anim.get_animation(anim_name).loop_mode == Animation.LOOP_LINEAR
+	var real := _clip_name(anim_name)
+	var restart := not anim.get_animation(real).loop_mode == Animation.LOOP_LINEAR
 	if clip != anim_name or restart:
 		if restart and clip == anim_name:
 			anim.stop(true)
-		anim.play(anim_name, blend)
+		anim.play(real, blend)
 		clip = anim_name
 	anim.speed_scale = speed
 
@@ -782,6 +885,12 @@ func _animate(delta: float) -> void:
 	if not is_dead and state != State.ATTACK and _shot_t <= 0.0:
 		_play_locomotion(delta)
 	anim.advance(delta)
+	if armed:
+		var span: Array = TWO_HANDS.get(clip, [])
+		var at := anim.current_animation_position if not span.is_empty() and anim.is_playing() else -1.0
+		var want := 1.0 if not span.is_empty() and at >= span[0] and at <= span[1] else 0.0
+		_left_grip = move_toward(_left_grip, want, 6.0 * delta)
+		_set_grip(&"chwyt_L", _left_grip)
 	if is_dead:
 		_solve_tail(delta, 0.0)
 		return

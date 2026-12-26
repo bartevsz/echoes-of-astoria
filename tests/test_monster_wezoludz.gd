@@ -287,6 +287,28 @@ func test_fight_circles_strikes_and_withdraws() -> void:
 	await _close(a)
 
 
+# --- miecz ------------------------------------------------------------------------------------------
+
+## Uzbrojony: miecz w prawej dłoni, chwyt kształtem docelowym, klipy z bronią; wybiera cięcia zamiast szponów.
+func test_armed_variant_holds_sword_and_uses_its_clips() -> void:
+	var a := await _arena(Vector3(0.0, 0.0, 9.0))
+	(a["p"] as PlayerController).god_mode = true
+	var m := await _spawn(a, Vector3.ZERO, PI, true)
+	var sword := m.skeleton.get_node("Miecz") as Node3D
+	assert_false(m.armed, "w zwykłej grze szpony")
+	assert_false(sword.visible)
+	m.set_armed(true)
+	assert_true(sword.visible)
+	var body := m.visual.find_children("Wezoludz", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	assert_eq(body.get_blend_shape_value(body.find_blend_shape_by_name(&"chwyt_R")), 1.0, "chwyt prawej dłoni")
+	for i in 60 * 25:
+		await tree.physics_frame
+	for key: StringName in m.attacks_started:
+		assert_true(key == &"sweep" or String(key).begins_with("miecz_"), "uzbrojony nie bije szponami (%s)" % key)
+	assert_gt(m.attacks_started.size(), 0, "atakuje: %s" % m.attacks_started)
+	await _close(a)
+
+
 # --- przodem do gracza ------------------------------------------------------------------------------
 
 ## Kąt w poziomie [st.] między przodem kości (w spoczynku -Z węzła) a kierunkiem do gracza.
@@ -302,7 +324,8 @@ func _bone_angle(m: MonsterWezoludz, p: Node3D, bone: String) -> float:
 
 ## Wiersz: atak, odstęp, pierś w chwili trafienia [st.], pierś przez cały atak [st.].
 func test_chest_and_face_stay_on_player_through_attacks() -> void:
-	for row: Array in [[&"claws", 2.1, 20.0, 35.0], [&"bite", 3.6, 20.0, 35.0], [&"sweep", 2.0, 35.0, 45.0]]:
+	for row: Array in [[&"claws", 2.1, 20.0, 35.0], [&"bite", 3.6, 20.0, 35.0], [&"sweep", 2.0, 35.0, 45.0],
+			[&"miecz_lekki", 2.2, 20.0, 40.0], [&"miecz_ciezki", 2.2, 20.0, 40.0], [&"miecz_kombo", 2.2, 20.0, 40.0]]:
 		var key: StringName = row[0]
 		var a := await _arena(Vector3(0.0, 0.0, row[1]))
 		var p := a["p"] as PlayerController
@@ -310,6 +333,7 @@ func test_chest_and_face_stay_on_player_through_attacks() -> void:
 		p.current_hp = 100000.0
 		var m := await _spawn(a, Vector3.ZERO)
 		m.target = p
+		m.set_armed(String(key).begins_with("miecz_"))
 		await _frames(20)
 		assert_true(m.start_attack(key), "%s: start" % key)
 		var hits := m.hit_times(key)
@@ -345,8 +369,8 @@ func test_chest_and_face_stay_on_player_through_attacks() -> void:
 ## W żadnej klatce ataku pierś ani twarz nie odwracają się dalej niż na bok (90 st.), a po urwanym albo skończonym
 ## ciosie potwór obraca się do gracza w ciągu 1,5 s.
 func test_never_strikes_with_back_to_a_moving_player() -> void:
-	for key: StringName in [&"claws", &"bite", &"sweep"]:
-		var dist := {&"claws": 2.1, &"bite": 3.6, &"sweep": 2.0}[key] as float
+	for key: StringName in [&"claws", &"bite", &"sweep", &"miecz_lekki", &"miecz_ciezki", &"miecz_kombo"]:
+		var dist := {&"claws": 2.1, &"bite": 3.6, &"sweep": 2.0}.get(key, 2.2) as float
 		for how: StringName in [&"krazy", &"przebiega", &"unik", &"przewrot"]:
 			for sg: float in [1.0, -1.0]:
 				var a := await _arena(Vector3(0.0, 0.0, dist))
@@ -355,6 +379,7 @@ func test_never_strikes_with_back_to_a_moving_player() -> void:
 				p.set_physics_process(false)
 				var m := await _spawn(a, Vector3.ZERO)
 				m.target = p
+				m.set_armed(String(key).begins_with("miecz_"))
 				await _frames(20)
 				assert_true(m.start_attack(key), "%s: start" % key)
 				var r := await _run_around(m, p, m.hit_times(key)[0], how, sg)
@@ -418,9 +443,11 @@ func test_castle_garrison_faces_and_strikes_the_player() -> void:
 		m.autonomous = false
 		m.director = null
 		m.target = p
+		var key: StringName = &"claws" if i < 2 else &"miecz_kombo"
+		m.set_armed(i >= 2)
 		await _frames(60)
 		assert_lt(_bone_angle(m, p, "Torso"), 30.0, "strona %d: stoi przodem" % i)
-		assert_true(m.start_attack(&"claws"), "strona %d: atak rusza" % i)
+		assert_true(m.start_attack(key), "strona %d: atak rusza" % i)
 		var worst := 0.0
 		while m.state == ArenaMonster.State.ATTACK:
 			p.global_position = at + side + Vector3(0.0, 0.05, 0.0)

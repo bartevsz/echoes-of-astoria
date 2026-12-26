@@ -37,7 +37,7 @@ SKULL_RING = [(0.0, 0.085, True), (0.42, 0.07, True), (0.76, 0.035, True), (0.93
 JAW_RING = [(0.0, 0.83, True), (0.45, 0.87, True), (0.78, 0.95, True), (0.93, 1.0, False), (1.0, 0.91, False),
             (1.0, 0.72, False), (0.95, 0.50, False), (0.83, 0.28, False), (0.63, 0.12, False), (0.35, 0.03, False), (0.0, 0.0, False)]
 # udział głowy użytkownika w miksie (0 = sama nowa czaszka, 1 = jego sylwetka i proporcje); domyślnie 0, jak wezoludz.glb w grze (użytkownik jeszcze nie wybrał)
-MIX = float(os.environ.get("WEZ_MIX", "0.0"))
+MIX = float(os.environ.get("WEZ_MIX", "0.5"))
 _PROFILE = None  # (wysokości nowej, wysokości jego, stosunek przodu, stosunek szerokości); ustawia build_head
 
 
@@ -358,6 +358,35 @@ def _mouth(M):
         throat.append(M.add((x, FY + y, z), w))
     M.face(throat[::-1], 1, 1, 0.05)
     M.face([M.add(M.v[i] - Vector((0.03, 0, 0)), M.w[i]) for i in throat])  # od tyłu łuska, nie wnętrze paszczy
+
+    # kącik paszczy: fałda skóry od brzegu wargi czaszki do brzegu żuchwy (bez niej z boku widać na wylot);
+    # środek cofnięty do wnętrza, więc przy zamkniętej paszczy się chowa, a przy otwartej naciąga
+    def at(table, x):
+        xs = [row[0] for row in table]
+        return _catmull(table, float(np.interp(x, xs, range(len(xs)))))
+
+    for sg in (-1, 1):
+        rows = []
+        for x in (-0.04, 0.08, 0.20, 0.32, 0.42, 0.50):
+            _x, w, top, line = at(SKULL, x)
+            _x, jw, jline, under = at(JAW, x)
+            j = _smooth(x, 0.0, 0.40)
+            up = Vector((x, FY + sg * w * 0.965, line + (top - line) * 0.045))
+            low = Vector((x, FY + sg * jw * 0.965, under + (jline - under) * 0.95))
+            mid = (up + low) * 0.5
+            mid.y = FY + (mid.y - FY) * 0.90
+            rows.append((up, mid, low, {"Head": 1.0}, {"Jaw": j * 0.5, "Head": 1.0 - j * 0.5}, {"Jaw": j, "Head": 1.0 - j}))
+        for inner in (False, True):  # z zewnątrz łuska, od środka wnętrze paszczy
+            ids = []
+            for row in rows:
+                off = Vector((0, -sg * 0.008 if inner else 0.0, 0))
+                ids.append([M.add(row[k] + off, row[3 + k]) for k in range(3)])
+            for a, b in zip(ids, ids[1:]):
+                for k in range(2):
+                    q = [a[k], b[k], b[k + 1], a[k + 1]]
+                    if (sg < 0) != inner:
+                        q = q[::-1]
+                    M.face(q, 1 if inner else 0, 1 if inner else None, 0.1)
 
     def tooth(x, y, z, length, radius, upper, curl):
         d = -1.0 if upper else 1.0
