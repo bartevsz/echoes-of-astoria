@@ -136,7 +136,7 @@ func stand_up() -> bool:
 		anim.cancel_action_clip(true)
 		var exit_len := anim.play_action_clip("Sitting_Exit", 1.0, false, CharacterAnimator.P_EVADE)
 		if exit_len > 0.0:
-			var tm := get_tree().create_timer(exit_len)
+			var tm := get_tree().create_timer(exit_len, false)
 			tm.timeout.connect(func() -> void:
 				if not _seated and anim != null and is_instance_valid(anim):
 					anim.cancel_action_clip(true)

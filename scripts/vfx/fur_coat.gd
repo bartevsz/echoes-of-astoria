@@ -21,6 +21,8 @@ enum Tier { OFF, FULL, HALF }
 static var quality_override: String = ""
 static var _data: Dictionary = {}
 static var _materials: Dictionary = {}
+## Wszystkie wywołania attach(), by zmiana jakości w trakcie gry przebudowała futro: [aktor, model, gatunek].
+static var _attached: Array = []
 
 var shell: MeshInstance3D = null
 var fins: MeshInstance3D = null
@@ -65,6 +67,7 @@ static func clear_caches() -> void:
 
 ## Dokłada futro do modelu zwierzęcia; null, gdy gatunek go nie ma albo jakość = off.
 static func attach(actor: WildlifeActor, rig: Node3D, species: StringName) -> FurCoat:
+	_attached.append([weakref(actor), weakref(rig), species])
 	var parts := _prepare(rig, species)
 	if parts.is_empty():
 		return null
@@ -85,6 +88,26 @@ static func attach(actor: WildlifeActor, rig: Node3D, species: StringName) -> Fu
 	actor.add_child(coat)
 	coat.set_tier(Tier.OFF)
 	return coat
+
+
+## Po zmianie quality_override: zdejmuje futro i zakłada je w nowej jakości.
+static func refresh_all() -> void:
+	var list := _attached
+	_attached = []
+	for row: Array in list:
+		var actor := (row[0] as WeakRef).get_ref() as WildlifeActor
+		var rig := (row[1] as WeakRef).get_ref() as Node3D
+		if actor == null or rig == null:
+			continue
+		var old := actor.fur
+		if old != null and is_instance_valid(old):
+			for mi in old.instances():
+				if mi != null and is_instance_valid(mi):
+					mi.get_parent().remove_child(mi)
+					mi.queue_free()
+			old.get_parent().remove_child(old)
+			old.queue_free()
+		actor.fur = attach(actor, rig, row[2])
 
 
 ## Przy wczytaniu świata: buduje siatki i materiały gatunku (ok. 150 ms na wilka) i pokazuje je silnikowi

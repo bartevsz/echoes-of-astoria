@@ -11,6 +11,7 @@ extends CanvasLayer
 ## - obok paska staminy znaczniki uników (W1), w prawym dolnym rogu mikstura z klawiszem (G7).
 ## HUD wyłącznie odbiera sygnały i dane — nie liczy obrażeń, combo, staminy ani HP i nie reaguje na wejście.
 
+const GameClock := preload("res://scripts/settings/game_clock.gd")
 const Style := preload("res://scripts/ui/hud_style.gd")
 const ForgedBar := preload("res://scripts/ui/forged_bar.gd")
 const HitPopups := preload("res://scripts/ui/hit_popups.gd")
@@ -599,7 +600,7 @@ func _on_potion_used(healed: float, remaining: int) -> void:
 
 
 func _on_stamina_insufficient(_required: float, _current: float) -> void:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if now - _last_no_stamina_msec >= 1200:
 		_last_no_stamina_msec = now
 		feed.push("Brak kondycji", Style.DANGER)

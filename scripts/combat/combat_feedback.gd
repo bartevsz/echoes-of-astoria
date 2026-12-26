@@ -281,7 +281,7 @@ func spawn_hit_vfx(world_pos: Vector3, is_heavy: bool = false, opts: Dictionary 
 
 	get_tree().current_scene.add_child(flash)
 	flash.global_position = world_pos
-	var timer := get_tree().create_timer(0.10 if not crit else 0.14, true, false, true)
+	var timer := get_tree().create_timer(0.10 if not crit else 0.14, false, false, true)
 	timer.timeout.connect(func() -> void:
 		if is_instance_valid(flash):
 			flash.queue_free()
@@ -316,7 +316,7 @@ func _spawn_particles(world_pos: Vector3, dir: Vector3, metal: bool, strength: f
 	get_tree().current_scene.add_child(p)
 	p.global_position = world_pos
 	p.emitting = true
-	var t := get_tree().create_timer(p.lifetime + 0.4, true, false, true)
+	var t := get_tree().create_timer(p.lifetime + 0.4, false, false, true)
 	t.timeout.connect(func() -> void:
 		if is_instance_valid(p):
 			p.queue_free()

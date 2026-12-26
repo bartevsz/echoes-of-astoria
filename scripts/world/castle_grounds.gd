@@ -13,6 +13,7 @@ extends Node3D
 ## Skrypt nie jest @tool: w edytorze widać zamek, a teren i drzewa użytkownika bez żadnej zmiany.
 ## TODO(blocker: B270): miejsce zamku i mostek przez rzekę to propozycja (użytkownik nie wybrał jeszcze wariantu mapy).
 
+const Gfx := preload("res://scripts/settings/graphics_settings.gd")
 const PLAN := "res://data/world/castle_plan.json"
 const PATHS := "res://data/world/castle_grounds.json"
 const PATH_MATERIAL := "res://data/world/path_material.tres"
@@ -125,6 +126,7 @@ func fell_below(p: Vector3) -> bool:
 # --- wstawienie --------------------------------------------------------------------------------------------------------
 func install(w: WorldMapWorld) -> void:
 	world = w
+	add_to_group(Gfx.GROUP)
 	_read_outline()
 	_data = w.terrain3d.get("data") if w.terrain3d != null else null
 	var spec := JSON.parse_string(FileAccess.get_file_as_string(PATHS)) as Dictionary
@@ -628,6 +630,7 @@ func _apply_under(cam: Camera3D, f: float) -> void:
 			return
 		_env_base = env_node.environment
 		_env = _env_base.duplicate() as Environment
+		Gfx.adopt_environment(_env)
 	if _camera != cam:
 		_release_camera()
 		if cam.environment != null:
@@ -642,6 +645,15 @@ func _apply_under(cam: Camera3D, f: float) -> void:
 	_env.volumetric_fog_ambient_inject = lerpf(_env_base.volumetric_fog_ambient_inject, 0.0, f)
 	_env.ambient_light_energy = lerpf(_env_base.ambient_light_energy, 0.25, f)
 	_env.background_energy_multiplier = _env_base.background_energy_multiplier
+
+
+## Zmiana profilu grafiki: oddaje słońce przed zmianą i liczy mieszanie od nowa po niej.
+func graphics_release() -> void:
+	_limit_sun(0.0)
+
+
+func graphics_changed() -> void:
+	_under = -1.0 if _under > 0.001 else _under
 
 
 ## Zasięg cienia słońca skrócony do `limit` metrów; 0 przywraca poprzedni.

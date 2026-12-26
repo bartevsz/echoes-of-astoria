@@ -208,6 +208,14 @@ func build() -> int:
 			var xforms: Array = d[kind]
 			if xforms.is_empty():
 				continue
+			# Losowa (stała) kolejność: niska jakość roślinności rysuje początek listy, więc przerzedza równo.
+			var order := RandomNumberGenerator.new()
+			order.seed = hash([ck, kind])
+			for i in range(xforms.size() - 1, 0, -1):
+				var j := order.randi_range(0, i)
+				var swap: Variant = xforms[i]
+				xforms[i] = xforms[j]
+				xforms[j] = swap
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
 			mm.mesh = mesh_by_kind[kind]

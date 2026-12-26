@@ -10,6 +10,7 @@ extends Node3D
 ## Klimat: pochodnie, ognisko z cieniem, poświata kryształów, ReflectionProbe we wnętrzu, a kamera
 ## wewnątrz dostaje własne Environment (bez mgły wysokościowej i światła nieba) płynnie wg głębokości.
 
+const Gfx := preload("res://scripts/settings/graphics_settings.gd")
 const CODE := "J-17"
 const GLB_PATH := "res://assets/models/caves/cave_j17.glb"
 const LAYOUT_PATH := "res://assets/models/caves/cave_j17_layout.json"
@@ -851,6 +852,7 @@ func _update_camera_environment() -> void:
 		if _base_env == null:
 			return
 		_env = _base_env.duplicate() as Environment
+		Gfx.adopt_environment(_env)
 	if cam.environment != _env:
 		_env_prev = cam.environment
 		cam.environment = _env

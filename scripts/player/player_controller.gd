@@ -23,6 +23,7 @@ signal died()
 ## Mikstura lecząca (E): ile HP odda w czasie działania (0 = nic, np. pełne HP) i ile zostało (-1 = nieskończenie).
 signal potion_used(healed: float, remaining: int)
 
+const GameClock := preload("res://scripts/settings/game_clock.gd")
 const WEAPON_SLOT_ACTIONS: Array[StringName] = [&"bron_1", &"bron_2", &"bron_3", &"bron_4", &"bron_5"]
 
 const DEFAULT_GRAVITY: float = 14.5
@@ -655,7 +656,7 @@ static func _potions_infinite() -> bool:
 func drink_potion() -> float:
 	if is_dead or is_healing():
 		return 0.0
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if now < _potion_cooldown_until_msec:
 		return 0.0
 	if not _potions_infinite() and potions_left == 0:
@@ -690,7 +691,7 @@ func potion_ready_ratio() -> float:
 	var cooldown_ms := CombatTuning.value("potion", "cooldown_sec", 1.0) * 1000.0
 	var ratio := 1.0
 	if cooldown_ms > 0.0:
-		ratio = clampf(1.0 - float(_potion_cooldown_until_msec - Time.get_ticks_msec()) / cooldown_ms, 0.0, 1.0)
+		ratio = clampf(1.0 - float(_potion_cooldown_until_msec - GameClock.msec()) / cooldown_ms, 0.0, 1.0)
 	if is_healing():
 		ratio = minf(ratio, 1.0 - _potion_heal_left / maxf(_potion_heal_total, 0.001))
 	return ratio

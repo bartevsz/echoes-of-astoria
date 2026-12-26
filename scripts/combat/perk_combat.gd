@@ -15,6 +15,7 @@ extends RefCounted
 ## - Doświadczenie za pokonanie celu (CharacterProgression.kill_xp).
 
 ## Losowanie (testy: ustaw seed albo force_rolls[klucz] = true/false; klucze: crit, ice, freeze, fire, explosion, intimidate).
+const GameClock := preload("res://scripts/settings/game_clock.gd")
 static var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 static var force_rolls: Dictionary = {}
 
@@ -30,7 +31,7 @@ static func roll(key: String, chance: float) -> bool:
 
 
 static func _now_sec() -> float:
-	return float(Time.get_ticks_msec()) / 1000.0
+	return float(GameClock.msec()) / 1000.0
 
 
 static func _ph(key: String, fallback: Variant) -> Variant:
@@ -262,7 +263,7 @@ static func _explosion_visual(attacker: PlayerController, center: Vector3, radiu
 	var tw := light.create_tween()
 	tw.tween_property(light, "light_energy", 0.0, 0.45)
 	tw.tween_callback(light.queue_free)
-	p.get_tree().create_timer(1.2).timeout.connect(p.queue_free)
+	p.get_tree().create_timer(1.2, false).timeout.connect(p.queue_free)
 
 
 ## Zastraszenie (Aparycja C): jeden rzut na grupę wokół trafionego celu (ponowny po intimidate_reroll_sec).

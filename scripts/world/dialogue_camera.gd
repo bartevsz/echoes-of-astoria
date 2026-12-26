@@ -11,6 +11,7 @@ extends Node3D
 ## Plan od pasa w górę i zbliżenie zapasowe. Kąt = odchylenie kamery od osi twarzy mówiącego, zawsze po
 ## stronie osi rozmowy (twarz w trzech czwartych: oboje oczu i usta); kolejność = preferencja (kaptur lubi
 ## mniejszy kąt), odległość od oczu mówiącego.
+const Gfx := preload("res://scripts/settings/graphics_settings.gd")
 const ANGLES := [24.0, 21.0, 28.0, 32.0, 35.0]
 const MID := [1.6, 1.75, 1.5, 1.95]
 const CLOSE := [1.25, 1.1]
@@ -144,8 +145,9 @@ func _set_quality(high: bool) -> void:
 		return
 	_quality_set = high
 	var base := "rendering/camera/depth_of_field/depth_of_field_"
-	var shape := RenderingServer.DOF_BOKEH_CIRCLE if high else int(ProjectSettings.get_setting_with_override(base + "bokeh_shape"))
-	var quality := RenderingServer.DOF_BLUR_QUALITY_HIGH if high else int(ProjectSettings.get_setting_with_override(base + "bokeh_quality"))
+	var profile: Dictionary = Gfx.dof_quality()
+	var shape: int = RenderingServer.DOF_BOKEH_CIRCLE if high else int(profile["ksztalt"])
+	var quality: int = RenderingServer.DOF_BLUR_QUALITY_HIGH if high else int(profile["jakosc"])
 	var jitter := true if high else bool(ProjectSettings.get_setting_with_override(base + "use_jitter"))
 	RenderingServer.camera_attributes_set_dof_blur_bokeh_shape(shape)
 	RenderingServer.camera_attributes_set_dof_blur_quality(quality, jitter)

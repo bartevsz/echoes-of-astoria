@@ -7,6 +7,9 @@ const BACK := Color(0.035, 0.045, 0.07, 0.66)
 const BRONZE := Color(0.52, 0.38, 0.2, 0.95)
 const BRONZE_DIM := Color(0.52, 0.38, 0.2, 0.55)
 
+## Skala ornamentu; 0 = z wysokości okna (pasek rozmowy). Wysokie panele (menu pauzy) ustawiają stałą.
+var unit: float = 0.0
+
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -15,7 +18,7 @@ func _init() -> void:
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
-	var u := maxf(h / 150.0, 0.5)  # jednostka ornamentu
+	var u := unit if unit > 0.0 else maxf(h / 150.0, 0.5)  # jednostka ornamentu
 	draw_rect(Rect2(Vector2.ZERO, size), BACK)
 	draw_rect(Rect2(Vector2.ZERO, size), BRONZE, false, 1.4 * u)
 	draw_rect(Rect2(Vector2.ONE * 4.0 * u, size - Vector2.ONE * 8.0 * u), BRONZE_DIM, false, 0.8 * u)
