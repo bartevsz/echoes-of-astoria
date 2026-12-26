@@ -6,7 +6,7 @@
 - Niczego z istniejących systemów nie usuwać; jakość zależy od profilu.
 
 ## Etapy
-1. 🔄 Woda: odbicia ekranowe w shaderze, wygląd, parametry jakości.
+1. ✅ Woda: odbicia ekranowe w shaderze, spokojniejsze fale, ciemniejsza głębia (test_world_water 4/4). Koszt na Wysokich +0,7–1,35 ms (cel 0,8 przekroczony przy pół ekranu wody). 🔄 Tańszy wariant dla Wyłączone i czytelniejsze kręgi potworów. Niesprawdzone: Windows (D3D12).
 2. 🔄 Menu ESC (Wznów, Ustawienia, Wyjdź), prawdziwa pauza, pięć profili (Wyłączone, Niskie, Średnie, Wysokie, Ultra), ustawienia ręczne (limit FPS 30/60/90/120/144/bez, V-Sync, skala renderowania, tekstury, cienie, zasięg, efekty, roślinność), zapis lokalny, przywracanie domyślnych, odporność na zły zapis. Ręcznych zmian nic nie nadpisuje, dopóki ktoś nie wybierze profilu.
 3. ⏳ Audyt i optymalizacja całej gry, po etapach 1–2 oraz po futrze, włosach i wężoludziu.
 
@@ -14,7 +14,7 @@
 Główna mapa, środowisko, wszystkie aktywne shadery, światła i cienie, mgła, woda, roślinność, drzewa i LOD, postacie, futro, włosy, efekty walki, ragdoll. Cele: koszt GPU i CPU, zbędne wywołania rysowania, zbędne aktualizacje, obiekty poza kadrem, LOD, doczytywanie, VRAM, przycięcia przy kompilacji shaderów. Najpierw mechanizmy silnika, dopiero potem własne systemy. Pomiar przed i po każdej zmianie.
 
 ## Sprawdzenie
-Menu, pięć profili i ich realny wpływ, przełączanie w trakcie gry, zapis po restarcie, mapa, zamek, jaskinia, arena, błędy shaderów, walka i perfect block. Nic nie jest „naprawione” bez testu.
+Menu, pięć profili i ich realny wpływ, przełączanie w trakcie gry, zapis po restarcie, mapa, zamek, jaskinia, błędy shaderów, walka i perfect block. Nic nie jest „naprawione” bez testu.
 
 ## Raport końcowy
 Zmienione pliki; zoptymalizowane systemy; działanie każdego profilu; testy; nierozwiązane problemy; dalsze możliwości.

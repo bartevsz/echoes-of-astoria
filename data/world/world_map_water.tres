@@ -3,13 +3,17 @@
 [ext_resource type="Shader" path="res://shaders/world_map_water.gdshader" id="1_water"]
 
 [resource]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("1_water")
-shader_parameter/shallow_color = Color(0.15, 0.24, 0.23, 0.5)
-shader_parameter/deep_color = Color(0.04, 0.085, 0.12, 0.9)
-shader_parameter/depth_fade_m = 2.2
+shader_parameter/shallow_color = Color(0.1, 0.17, 0.165, 0.5)
+shader_parameter/deep_color = Color(0.022, 0.052, 0.072, 0.94)
+shader_parameter/depth_fade_m = 1.4
 shader_parameter/roughness_value = 0.28
 shader_parameter/wave_strength = 0.3
 shader_parameter/foam_color = Color(0.55, 0.58, 0.56, 1)
 shader_parameter/foam_width_m = 0.22
 shader_parameter/foam_strength = 0.3
+shader_parameter/ssr_steps = 24
+shader_parameter/ssr_strength = 1.0
+shader_parameter/ssr_max_distance = 120.0
+shader_parameter/wave_quality = 1
