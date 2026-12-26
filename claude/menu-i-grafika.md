@@ -6,7 +6,7 @@
 - Niczego z istniejących systemów nie usuwać; jakość zależy od profilu.
 
 ## Etapy
-1. ✅ Woda: odbicia ekranowe w shaderze, spokojniejsze fale, ciemniejsza głębia (test_world_water 4/4). Koszt na Wysokich +0,7–1,35 ms (cel 0,8 przekroczony przy pół ekranu wody). 🔄 Tańszy wariant dla Wyłączone i czytelniejsze kręgi potworów. Niesprawdzone: Windows (D3D12).
+1. ✅ Woda: odbicia ekranowe w shaderze, spokojniejsze fale, ciemniejsza głębia. Wyłączone i Niskie: lekki shader bez odczytu ekranu, koszt jak stara woda. Wysokie +0,6–1,16 ms (cel 0,8 nieosiągnięty tylko przy dużej ilości wody w kadrze), Ultra do +1,52 ms. Kręgi topielca znów czytelne. Niesprawdzone: Windows (D3D12).
 2. ✅ Menu ESC i zapis ustawień (autoload `UstawieniaGry`; test_pause_menu 8/8, test_graphics_settings 10/10). 🔄 Sprawdzenie wyglądu i kosztu profili. Zakres: menu ESC (Wznów, Ustawienia, Wyjdź), prawdziwa pauza, pięć profili (Wyłączone, Niskie, Średnie, Wysokie, Ultra), ustawienia ręczne (limit FPS 30/60/90/120/144/bez, V-Sync, skala renderowania, tekstury, cienie, zasięg, efekty, roślinność), zapis lokalny, przywracanie domyślnych, odporność na zły zapis. Ręcznych zmian nic nie nadpisuje, dopóki ktoś nie wybierze profilu.
 3. ⏳ Audyt i optymalizacja całej gry, po etapach 1–2 oraz po futrze, włosach i wężoludziu.
 
